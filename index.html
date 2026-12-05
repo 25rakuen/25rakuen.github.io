@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#25楽園 資料集</title>
+<meta name="description" content="進行型シェアード・ワールドの創作百合「#25楽園」の非公式資料集。作品の概要、世界観、年表、キャラクター、物語の構成をまとめています。">
+<meta property="og:title" content="#25楽園 資料集">
+<meta property="og:description" content="楽園×恋×狂気。恋が全てを狂わせる――#25楽園の世界観・年表・キャラクターをまとめた非公式資料集。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d13'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23ec5a8c' font-family='serif' font-weight='700'%3E25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d13;
+  --bg-2:#16131c;
+  --panel:#1b1722;
+  --panel-2:#221d2b;
+  --line:#352e40;
+  --line-soft:#2a2433;
+  --text:#ece6ef;
+  --text-2:#b9b0c2;
+  --text-3:#857b90;
+  --accent:#ec5a8c;
+  --accent-soft:rgba(236,90,140,.14);
+  --blood:#c8323f;
+  --policy:#7fa8ff;
+  --pop:#9bd58a;
+  --incident:#ec5a8c;
+  --c-zero:#e8b93a;
+  --c-nagi:#f29bb8;
+  --c-haku:#f08a3c;
+  --c-sakura:#7fb0f0;
+  --c-m:#b9b0c2;
+  --c-meari:#e0524f;
+  --serif:"Shippori Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
+  --sans:"Zen Kaku Gothic New","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* faint grain */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:#ff86ad}
+img{max-width:100%}
+.wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(15,13,19,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.nav .brand{font-family:var(--serif);font-weight:800;color:var(--text);text-decoration:none;font-size:18px;white-space:nowrap;letter-spacing:.02em}
+.nav .brand span{color:var(--accent)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{display:block;padding:6px 11px;border-radius:6px;color:var(--text-2);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a.l:hover,.nav a.l.on{color:var(--text);background:var(--panel-2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:1;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(800px 380px at 82% 18%, rgba(236,90,140,.16), transparent 60%),
+    radial-gradient(600px 400px at 8% 100%, rgba(127,168,255,.08), transparent 60%);
+}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;padding-top:72px;padding-bottom:64px;align-items:end}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--text-3);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,8vw,92px);line-height:1.05;margin:14px 0 10px;letter-spacing:.01em}
+.hero h1 .hash{color:var(--accent)}
+.tagline{font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:700;margin:0 0 6px;letter-spacing:.06em}
+.tagline em{font-style:normal;color:var(--accent)}
+.lede{color:var(--text-2);max-width:40em;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--text-2);background:rgba(255,255,255,.02)}
+.dossier{
+  border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px 18px 8px;
+  font-size:14px;position:relative
+}
+.dossier::before{
+  content:"FILE No.25 — 観察記録";position:absolute;top:-10px;left:14px;padding:0 8px;background:var(--bg);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text-3)
+}
+.dossier dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.dossier dt{color:var(--text-3);white-space:nowrap}
+.dossier dd{margin:0 0 6px;color:var(--text)}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:1;padding:76px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;border-bottom:1px solid var(--line-soft);padding-bottom:14px}
+.sec-head .no{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.1em}
+.sec-head h2{font-family:var(--serif);font-weight:800;font-size:clamp(26px,4vw,36px);margin:0;line-height:1.2}
+.sec-head .sub{color:var(--text-3);font-size:14px;margin-left:auto;text-align:right}
+h3{font-family:var(--serif);font-weight:700;font-size:21px;margin:36px 0 12px;line-height:1.4}
+p{margin:0 0 1em}
+.muted{color:var(--text-3)}
+.note{font-size:13px;color:var(--text-3)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;padding:18px 20px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p:last-child{margin-bottom:0}
+.quote{
+  font-family:var(--serif);font-size:19px;line-height:1.8;border-left:3px solid var(--accent);
+  padding:4px 0 4px 18px;margin:26px 0;color:var(--text)
+}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:13px;color:var(--text-3);margin-top:6px}
+.redact{background:#000;color:#000;border-radius:2px;padding:0 .2em;user-select:none}
+.tag{font-family:var(--sans);color:#e9c46a}
+.badge{display:inline-block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;padding:1px 7px;border-radius:4px;border:1px solid currentColor;vertical-align:2px}
+.spec{color:var(--text-3);font-size:12px;border:1px dashed var(--line);border-radius:4px;padding:0 6px;margin-left:6px;white-space:nowrap}
+
+
+.synopsis p{font-family:var(--serif);font-size:17.5px;line-height:2;margin-bottom:1.1em}
+.synopsis-end{color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:1.4em}
+.cast ul{list-style:none;margin:6px 0 0;padding:0}
+.cast li{padding:9px 0;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column}
+.cast li:last-child{border-bottom:0}
+.cast a{color:var(--text);text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px}
+.cast a:hover{color:var(--accent)}
+.cast a i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.cast li span{font-size:13px;color:var(--text-3);margin-left:18px}
+.about-grid{grid-template-columns:1.45fr .8fr;align-items:start}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- world ---------- */
+.place{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.place .card strong{color:var(--accent)}
+.class-list{display:grid;gap:12px}
+.class{display:grid;grid-template-columns:120px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px}
+.class .rank{font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.3}
+.class .rank small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--text-3)}
+.class:nth-child(1) .rank{color:#e9c46a}
+.class:nth-child(3){border-color:rgba(200,50,63,.5);background:linear-gradient(90deg,rgba(200,50,63,.10),var(--panel) 60%)}
+.class:nth-child(3) .rank{color:var(--blood)}
+.class ul{margin:6px 0 0;padding-left:1.2em}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rules li{counter-increment:r;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px 12px 50px;position:relative}
+.rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:14px;top:12px;font-family:var(--mono);color:var(--accent);font-size:13px}
+
+/* ---------- timeline ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filter{
+  font:inherit;font-size:13px;cursor:pointer;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--text-2);display:inline-flex;align-items:center;gap:7px
+}
+.filter i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.filter[aria-pressed="true"]{background:var(--panel-2);color:var(--text);border-color:var(--text-3)}
+.filter[aria-pressed="false"]{opacity:.5}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl>li{display:grid;grid-template-columns:72px 1fr;gap:28px;padding:9px 0;position:relative}
+.tl>li.hide{display:none}
+.tl .yr{font-family:var(--mono);font-size:15px;color:var(--text-2);text-align:right;padding-top:1px}
+.tl .ev{position:relative}
+.tl .ev::before{content:"";position:absolute;left:-19px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--text-3)}
+.tl li[data-k="policy"] .ev::before{border-color:var(--policy)}
+.tl li[data-k="pop"] .ev::before{border-color:var(--pop)}
+.tl li[data-k="incident"] .ev::before{border-color:var(--incident);background:var(--incident)}
+.tl .ev .k{font-size:11px;font-family:var(--mono);letter-spacing:.08em;margin-right:8px}
+.tl li[data-k="policy"] .k{color:var(--policy)}
+.tl li[data-k="pop"] .k{color:var(--pop)}
+.tl li[data-k="incident"] .k{color:var(--incident)}
+.tl b{font-weight:700}
+.tl>li.era{display:block;padding:0}
+.tl .era{margin:22px 0 4px 100px;font-family:var(--serif);font-weight:700;color:var(--text-3);font-size:14px;letter-spacing:.1em}
+.tl li.now{margin-top:12px}
+.tl li.now .ev{background:linear-gradient(90deg,rgba(200,50,63,.22),transparent 80%);border-left:2px solid var(--blood);padding:10px 14px;border-radius:0 8px 8px 0}
+.tl li.now .ev::before{display:none}
+.tl li.now .yr{color:var(--blood);font-weight:500}
+.tl-hidden{margin-top:22px}
+
+/* ---------- characters ---------- */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.char{
+  --c:var(--text-3);
+  background:var(--panel);border:1px solid var(--line-soft);border-top:3px solid var(--c);border-radius:10px;
+  padding:20px 22px 18px;display:flex;flex-direction:column
+}
+.char.main{grid-column:1/-1}
+.char .top{display:flex;gap:16px;align-items:flex-start}
+.mono-av{
+  flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:800;font-size:24px;color:var(--bg);background:var(--c);
+  box-shadow:0 0 0 4px var(--panel),0 0 0 5px var(--c)
+}
+.char .role{font-size:12px;font-family:var(--mono);letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+.char h3{margin:2px 0 2px;font-size:24px}
+.char .romaji{font-family:var(--mono);font-size:12px;color:var(--text-3);letter-spacing:.12em}
+.char .line{font-family:var(--serif);font-size:17px;margin:14px 0 10px;color:var(--text)}
+.char .line.kill{color:var(--blood);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 10px;font-size:14px}
+.stats span{color:var(--text-3)}
+.stats b{font-weight:500;color:var(--text);margin-left:4px}
+.char .tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 10px;font-size:14px}
+.char ul.pts{margin:0 0 10px;padding-left:1.1em;color:var(--text-2);font-size:15px}
+.char ul.pts li{margin:2px 0}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;font-size:14px}
+.lk div{background:var(--bg-2);border-radius:8px;padding:9px 12px}
+.lk h5{margin:0 0 2px;font-size:12px;font-weight:500;color:var(--text-3)}
+.palette{display:flex;gap:6px;margin-top:6px}
+.palette i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(255,255,255,.15)}
+
+
+
+details.memo{margin:2px 0 12px;background:var(--bg-2);border-radius:8px;padding:8px 12px}
+details.memo summary{cursor:pointer;font-size:14px;color:var(--text-2)}
+details.memo[open] summary{margin-bottom:6px}
+details.spoiler{margin-top:28px;border:1px solid rgba(200,50,63,.5);border-radius:10px;background:linear-gradient(90deg,rgba(200,50,63,.08),var(--panel) 70%)}
+details.spoiler summary{cursor:pointer;padding:14px 18px;font-family:var(--serif);font-weight:700;font-size:17px;color:#ff8f99}
+.spoiler-body{padding:0 18px 18px}
+.flow{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flow li{background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:15px}
+.flow b{font-family:var(--serif);color:var(--accent)}
+@media (max-width:560px){.flow li{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- relations ---------- */
+.rel-wrap{background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:16px}
+.rel-wrap svg{display:block;width:100%;height:auto}
+.rel-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rel-hint{display:none;font-size:12px;color:var(--text-3);margin-top:6px}
+.rel-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rel-key{display:flex;gap:16px;font-size:13px;color:var(--text-2);flex-wrap:wrap}
+.rel-key i{display:inline-block;width:26px;height:0;border-top:2px dashed var(--text-2);vertical-align:middle;margin-right:6px}
+.rel-key i.x{border-color:var(--accent);border-top-style:dotted}
+svg .node rect{fill:var(--bg-2);stroke-width:1.5}
+svg .node text{fill:var(--text);font-family:var(--serif);font-weight:700;font-size:17px}
+svg .group{fill:none;stroke:var(--line);stroke-dasharray:6 6}
+svg .glabel{fill:var(--text-3);font-family:var(--sans);font-size:12px}
+svg .edge{stroke:var(--text-2);stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+svg .edge.x{stroke:var(--accent);stroke-dasharray:2 5;stroke-width:2}
+svg .elabel{font-family:var(--sans);font-size:12.5px;fill:var(--text);paint-order:stroke;stroke:var(--panel);stroke-width:7px;stroke-linejoin:round}
+svg .elabel.x{fill:#ff9cbe}
+svg .extra{transition:opacity .25s}
+.rel-wrap.noextra svg .extra{opacity:0}
+.rel-table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.rel-table th,.rel-table td{border-bottom:1px solid var(--line-soft);padding:10px 8px;text-align:left;vertical-align:top}
+.rel-table th{font-weight:500;color:var(--text-3);font-size:13px}
+.rel-table td:first-child{white-space:nowrap;font-weight:700}
+.src{font-size:11px;font-family:var(--mono);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.src.o{color:var(--text-2);border:1px solid var(--line)}
+.src.t{color:#ff9cbe;border:1px solid rgba(236,90,140,.5)}
+
+/* ---------- glossary / docs ---------- */
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;margin:0}
+.gloss div{border-bottom:1px solid var(--line-soft);padding:12px 0}
+.gloss dt{font-family:var(--serif);font-weight:700;font-size:17px}
+.gloss dd{margin:2px 0 0;color:var(--text-2);font-size:15px}
+.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs a{display:flex;gap:12px;align-items:baseline;padding:11px 14px;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;color:var(--text);text-decoration:none}
+.docs a:hover{border-color:var(--accent)}
+.docs .d{font-family:var(--mono);font-size:12px;color:var(--text-3);flex:none;width:44px}
+.docs .t{flex:1}
+.docs .w{font-size:12px;color:var(--text-3);flex:none}
+.sched{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sched li{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:12px 16px}
+.sched .when{font-family:var(--mono);font-size:14px;color:var(--accent)}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--line-soft);padding:36px 0 60px;color:var(--text-3);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+footer h4{color:var(--text-2);margin:0 0 8px;font-size:14px}
+.totop{position:fixed;right:18px;bottom:18px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text-2);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;gap:30px}
+  .grid-2,.grid-3,.place,.chars,.gloss,.docs,.rules{grid-template-columns:1fr}
+  .char.main{grid-column:auto}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .nav .brand{font-size:16px}
+  .sec-head{flex-wrap:wrap}
+  .sec-head .sub{margin-left:0;text-align:left;width:100%}
+  .class{grid-template-columns:1fr;gap:4px}
+  .tl::before{left:58px}
+  .tl>li{grid-template-columns:46px 1fr;gap:24px}
+  .tl .yr{font-size:13px}
+  .tl .era{margin-left:70px}
+  .lk{grid-template-columns:1fr}
+  .sched li{grid-template-columns:1fr;gap:2px}
+  .rel-scroll svg{min-width:640px}
+  .rel-hint{display:block}
+  .rel-table thead{display:none}
+  .rel-table,.rel-table tbody,.rel-table tr,.rel-table td{display:block;width:100%}
+  .rel-table tr{border-bottom:1px solid var(--line-soft);padding:12px 0}
+  .rel-table td{border:0;padding:2px 0}
+  .rel-table td:first-child{white-space:normal;color:var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="ページ内メニュー">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>#</span>25楽園</a>
+    <ul>
+      <li><a class="l" href="#about">作品概要</a></li>
+      <li><a class="l" href="#howto">遊び方</a></li>
+      <li><a class="l" href="#world">世界観</a></li>
+      <li><a class="l" href="#timeline">年表</a></li>
+      <li><a class="l" href="#characters">キャラクター</a></li>
+      <li><a class="l" href="#story">物語</a></li>
+      <li><a class="l" href="#relations">相関図</a></li>
+      <li><a class="l" href="#glossary">用語</a></li>
+      <li><a class="l" href="#sources">資料・予定</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Unofficial Archive — 非公式資料集</div>
+      <h1><span class="hash">#</span>25楽園</h1>
+      <p class="tagline">「恋が全てを狂わせる」</p>
+      <p class="tagline" style="font-size:clamp(17px,2.4vw,22px);color:var(--text-2)">楽園<em>×</em>恋<em>×</em>狂気。</p>
+      <p class="lede">1999年、この国は少しだけ違う道を選んだ。少子化を食い止めるため、東京・立川は<strong>「不立川特区」</strong>に作り変えられ、国家による<strong>【楽園実験】</strong>が始まる。食べるものにも住む場所にも困らない街で、それから半世紀。満ち足りているはずの楽園で、少女たちは恋に落ち、静かに狂っていく。</p>
+      <div class="chips">
+        <span class="chip">創作百合</span><span class="chip">近未来SF</span><span class="chip">流血</span><span class="chip">シェアード・ワールド</span><span class="chip">推奨15歳以上程度</span>
+      </div>
+    </div>
+    <aside class="dossier" aria-label="作品データ">
+      <dl>
+        <dt>原作</dt><dd>野良犬アンタッチャブル<br><span class="muted" style="font-size:13px">サークル Re:ROCHICA</span></dd>
+        <dt>形式</dt><dd>コミック・小説・SNS資料の多メディア縦断</dd>
+        <dt>舞台</dt><dd>不立川特区/聖ユニバース学院</dd>
+        <dt>時代</dt><dd>2050年ごろ <span class="spec">推定</span></dd>
+        <dt>始動</dt><dd>2026年10月27日 構想/11月5日 公開</dd>
+        <dt>期限</dt><dd>2029年11月末まで(原作者が中心となる期間)</dd>
+        <dt>状況</dt><dd>プロローグ作画中(12月公開目標)</dd>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>作品概要</h2><span class="sub">Story</span></div>
+
+    <div class="grid-2 about-grid">
+      <div class="synopsis">
+        <p>2050年、東京・不立川特区。半世紀にわたる【楽園実験】の果てに、飢えも不自由もないはずの街は、ゆっくりと息を止めかけている。</p>
+        <p>聖ユニバース学院に通う<strong>渡辺・シャングリラ・凪</strong>は、甘い声で笑い、誰からも好かれてしまう少女。ある夜、路地裏で襲われた彼女の前に、血と空腹にまみれた黒猫のような少女が現れる。<strong>山田ゼロ</strong>――国に飼われた【狩人】であり、凪を殺すために送り込まれた刺客だった。</p>
+        <p>殺すはずの相手と、殺しに来た相手。出会うはずのなかったふたりの恋を軸に、家と国の重さを背負う風紀委員の恋人たち、すべてを見ていたという保健室の天才ハッカー、地下室にまつわる噂、そして50年続いた実験の行く末が交錯していく。</p>
+        <p class="synopsis-end">楽園と、恋と、狂気。<br>恋は、すべてを狂わせる。</p>
+      </div>
+      <div class="card cast">
+        <h4>主な登場人物</h4>
+        <ul>
+          <li><a href="#nagi"><i style="background:var(--c-nagi)"></i>渡辺・シャングリラ・凪</a><span>主人公。誰からも好かれてしまう少女</span></li>
+          <li><a href="#zero"><i style="background:var(--c-zero)"></i>山田ゼロ</a><span>凪を殺しに来た【狩人】</span></li>
+          <li><a href="#hakujitsu"><i style="background:var(--c-haku)"></i>早生白日</a><span>風紀委員。剣道を修める</span></li>
+          <li><a href="#sakura"><i style="background:var(--c-sakura)"></i>明六サクラ</a><span>風紀委員。白日の恋人</span></li>
+          <li><a href="#miss-m"><i style="background:var(--c-m)"></i>ミス・M</a><span>保健医。天才ハッカー</span></li>
+          <li><a href="#basement"><i style="background:var(--c-meari)"></i>地下室の●●</a><span>噂の中の少女</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 HOW TO PLAY ============ -->
+<section id="howto">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>この作品の遊び方</h2><span class="sub">Progressive Shared World</span></div>
+
+    <div class="grid-2">
+      <div>
+        <p>#25楽園は、ひとつの物語を一冊の本として差し出す作品ではない。コミック、小説、設定資料、そして作中の誰かが残したブログや日記といった断片が、SNSやpixivに少しずつ散らされていく。原作者はこの形を<strong>「進行型シェアード・ワールド」</strong>と呼んでいる。</p>
+        <p>物語には、あえて語られない空白が残されている。読み手は散らばったピースを拾い集め、年表と照らし合わせ、足りない部分を自分の想像で埋めていく。そうして世界を組み上げていく営みを、この作品は<strong>〈編纂〉</strong>と名付け、その担い手を<strong>編纂者(へんさんしゃ)</strong>と呼んだ。</p>
+      </div>
+      <div>
+        <blockquote class="quote">わたしの脳内にあるストーリーの全てを描くことはありません。空白の部分をあえて用意します。【自由に編纂】するための空白を。<cite>— 原作者(2026年11月6日の投稿)</cite></blockquote>
+        <div class="card">
+          <h4>ひとつの作品の中に</h4>
+          <p class="muted" style="margin:0">コミックを読み、小説で補い、設定を考察する。人狼ゲームのように疑い、ARGのように手がかりを追い、TRPGのように自分の物語を差し込む。そのすべてを遊べる場所として作られている。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>3つの遊び方</h3>
+    <div class="grid-3">
+      <div class="card"><h4>① 断片を拾う</h4><p class="muted">既出の情報は、ハッシュタグ <a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a> でX・pixivから追える。まずは散らばった断片を拾うところから。</p></div>
+      <div class="card"><h4>② 空白を埋める</h4><p class="muted">年表や資料を照らし合わせ、語られていない部分を自由に想像していい。考察や小話は <span class="tag">#25楽園_編纂</span> で共有できる。</p></div>
+      <div class="card"><h4>③ 声を届ける</h4><p class="muted">反応の多いキャラクターやペアほど、情報が濃く明かされていく。編纂者の想像が本編に取り込まれる〈逆輸入〉もある。取り込まれたくないものには <span class="tag">#25楽園_学習不可</span> を。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 WORLD ============ -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>世界観</h2><span class="sub">The Paradise Experiment</span></div>
+
+    <p>舞台は、ありえたかもしれない少し先の日本。きらびやかな非日常でも、儚い美少女だけが住む箱庭でもない。いま私たちが立っている場所から地続きの、<strong>「われわれに関係ある世界」</strong>だ。街には1990年代から2000年代初頭の空気がタイムカプセルのように残り、懐かしいJ-POPが流行している。</p>
+
+    <div class="place" style="margin-top:22px">
+      <div class="card">
+        <h4>人類存続庁</h4>
+        <p class="muted">1999年に設立された国の機関。大国から人口の維持、あるいは減少の歯止めを求められた政府が、どこか的外れなまま生み出した。都市まるごとを使った実験の行く末を、いまも見守っている。</p>
+      </div>
+      <div class="card">
+        <h4>不立川(ふたちかわ)特区</h4>
+        <p class="muted">2000年、東京・立川市をまるごと置き換えて生まれた特区。立ち退きや住民の入れ替えを経て、<strong>【楽園実験】</strong>の舞台となった。子づくりの支援金、教育費や税の免除と、優遇は次々に重ねられた。だが2034年以降は外への出入りが事実上閉ざされ、2035年からは外の世界と切り離されたイントラネットしか使えない。</p>
+      </div>
+      <div class="card">
+        <h4>聖ユニバース学院</h4>
+        <p class="muted">2020年ごろ、既存の学校を合併して生まれた共学校。2038年に男子校と女子高のキャンパスへ分かれた。物語の主要人物は、みなこの学院に関わっている。</p>
+      </div>
+      <div class="card">
+        <h4>【狩人】</h4>
+        <p class="muted">2050年、特区に送り込まれた数名の刺客。山田ゼロもそのひとりで、多くは第三号国民から選ばれている。任務に失敗した狩人を待つのは「処分」だ。</p>
+      </div>
+      <div class="card">
+        <h4>2050年の暮らし</h4>
+        <p class="muted">支払いの8〜9割は、国内や地域でしか使えない電子マネーで済まされる。紙幣は日常からほぼ姿を消し、現金お断りの店も珍しくない。特区の住人には、半ばベーシックインカムのようなポイントが自動で振り込まれる。</p>
+      </div>
+      <div class="card">
+        <h4>特区の外</h4>
+        <p class="muted">表現の自由は一部で規制されているとみられる。発禁、黒塗り、改ざん――かつての戦争の時代に行われたようなことが、静かに繰り返されている世界だ。</p>
+      </div>
+      <div class="card">
+        <h4>反政府レジスタンス(仮)</h4>
+        <p class="muted">首都圏の各地では、それぞれに色を持った反政府集団がひそかに活動している。<strong>渋谷ピストンズ、新宿大歌舞伎連合、池袋チアーズ</strong>、ほか多数。電子マネーの履歴から足がつくのを避け、いまも紙のお金を使い続けている。</p>
+      </div>
+    </div>
+
+    <h3>2050年時点の国民の区分</h3>
+    <div class="class-list">
+      <div class="class">
+        <div class="rank">第一号国民<small>いわゆる上級国民</small></div>
+        <div>政治家や高額納税者など、国が有益と認めた人々。一部は納税の義務が事実上免除されている。
+          <ul><li>明六サクラの父とその一親等の血族がこれにあたる。</li></ul></div>
+      </div>
+      <div class="class">
+        <div class="rank">第二号国民<small>一般市民</small></div>
+        <div>国民の大多数を占める普通の市民。納税の義務がある。</div>
+      </div>
+      <div class="class">
+        <div class="rank">第三号国民<small>「規格外」とされた市民</small></div>
+        <div>一定以上の重罪人、孤児、国の義務や基準を満たさない人など。福祉などのセーフティネットを切り捨てたような扱いで、<strong>基本的人権がない</strong>(2050年には憲法も改憲済み)。
+          <ul>
+            <li>働ける者は除染作業や介護に回され、公にはされないが要人暗殺に使われることもある。税率は80%を超え、事実上搾取されている。</li>
+            <li>位置情報はGPSで管理され、<strong>「首輪付き」</strong>と蔑まれることがある。</li>
+            <li>山田ゼロをはじめとする【狩人】の多くがこれにあたる(山田は第三号と明言されている)。</li>
+            <li>不満の矛先をそらすため、「ああはなるまい」と思わせる下の層をつくる――そんな抑止力としての役割もあるとみられる。</li>
+          </ul></div>
+      </div>
+    </div>
+
+    <h3>作中世界の大前提 <span class="badge" style="color:var(--accent)">改変不可</span></h3>
+    <p class="muted" style="font-size:15px">編纂にあたって、次の条件とオリジン(原作者が示した一次資料)の設定は変えてはならない。</p>
+    <ol class="rules">
+      <li>奇跡は起きない</li>
+      <li>死者の肉体は蘇らない</li>
+      <li>全ての物事は関与しあっている(バタフライエフェクト)</li>
+      <li>主観、客観、登場人物はそれぞれの受け取り方により異なるものを考える</li>
+      <li>語り手は全てを語らない</li>
+      <li>口から出た言葉は取り消せない</li>
+      <li>超技術は急には開発されない</li>
+      <li>【追記】原作者(野良犬)はオリジン設定の改変権を行使することがある</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 03 TIMELINE ============ -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>作中年表</h2><span class="sub">公開されている一部のみ</span></div>
+    <p class="muted" style="font-size:15px">完全版の年表は、2027年に頒布予定のスターターキット(コミック+資料集)に収められる。下のボタンで種類ごとに絞り込める。</p>
+
+    <div class="legend" role="group" aria-label="年表の絞り込み">
+      <button class="filter" data-k="policy" aria-pressed="true"><i style="background:var(--policy)"></i>政策・制度</button>
+      <button class="filter" data-k="pop" aria-pressed="true"><i style="background:var(--pop)"></i>人口・社会の動向</button>
+      <button class="filter" data-k="incident" aria-pressed="true"><i style="background:var(--incident)"></i>事件・転換点</button>
+    </div>
+
+    <ol class="tl" id="tl">
+      <li class="era" aria-hidden="true">― 楽園の誕生</li>
+      <li data-k="policy"><span class="yr">1999</span><div class="ev"><span class="k">政策</span><b>人類存続庁</b> 設立</div></li>
+      <li data-k="incident"><span class="yr">2000</span><div class="ev"><span class="k">転換</span>立川改め、<b>不立川特区</b>に。通称<b>【楽園実験】</b>開始</div></li>
+      <li data-k="pop"><span class="yr">2000</span><div class="ev"><span class="k">人口</span>18歳の健康な男女が集められる(<b>第一世代</b>)</div></li>
+      <li data-k="policy"><span class="yr">2000</span><div class="ev"><span class="k">政策</span>子づくり推進キャンペーン(tachipay 100,000ポイント配布)</div></li>
+      <li data-k="pop"><span class="yr">2004</span><div class="ev"><span class="k">人口</span>出生率 5年連続増加傾向</div></li>
+      <li data-k="policy"><span class="yr">2005</span><div class="ev"><span class="k">政策</span>幼稚園〜大学の無償化(特区内に限る)/子育て応援キャンペーン(tachipay 10,000ポイント配布)</div></li>
+      <li data-k="pop"><span class="yr">2009</span><div class="ev"><span class="k">人口</span>出生率 10年連続増加傾向</div></li>
+      <li data-k="policy"><span class="yr">2010</span><div class="ev"><span class="k">政策</span>住居などにおける税金の全額免除</div></li>
+      <li data-k="pop"><span class="yr">2016</span><div class="ev"><span class="k">人口</span><b>第二世代</b>誕生(第一次ベビーブーム)</div></li>
+      <li data-k="policy"><span class="yr">2020</span><div class="ev"><span class="k">政策</span>既存の学校の合併により<b>聖ユニバース学院</b>(共学)設立</div></li>
+      <li data-k="policy"><span class="yr">2021</span><div class="ev"><span class="k">政策</span>特区内の消費税の廃止</div></li>
+      <li data-k="policy"><span class="yr">2022</span><div class="ev"><span class="k">政策</span>特区内の全ての納税義務の免除</div></li>
+
+      <li class="era" aria-hidden="true">― 停滞と閉鎖</li>
+      <li data-k="pop"><span class="yr">2028</span><div class="ev"><span class="k">人口</span>無気力な個体が増加しはじめる。出生率やや低下</div></li>
+      <li data-k="policy"><span class="yr">2029</span><div class="ev"><span class="k">政策</span>娯楽への助成金が投入される</div></li>
+      <li data-k="pop"><span class="yr">2032</span><div class="ev"><span class="k">人口</span>出生率 5年連続減少傾向</div></li>
+      <li data-k="incident"><span class="yr">2034</span><div class="ev"><span class="k">事件</span><b>【立飛の反乱】</b>が起こる。事実上、特区外への出入りが制限される</div></li>
+      <li data-k="policy"><span class="yr">2034</span><div class="ev"><span class="k">政策</span>子づくり推進キャンペーン第2弾(tachipay 162,000ポイント配布)</div></li>
+      <li data-k="incident"><span class="yr">2035</span><div class="ev"><span class="k">転換</span><b>【不立川特区における情報制限条例】</b>施行。特区内は外部と遮断されたイントラネットのみ使用可に</div></li>
+      <li data-k="pop"><span class="yr">2036</span><div class="ev"><span class="k">人口</span><b>第三世代</b>誕生(第二次ベビーブーム)。出生率はややマイナス</div></li>
+      <li data-k="incident"><span class="yr">2037</span><div class="ev"><span class="k">転換</span><b>【世代交代交配の義務化】</b></div></li>
+      <li data-k="policy"><span class="yr">2038</span><div class="ev"><span class="k">政策</span>聖ユニバース学院が男子校・女子高キャンパスに別れる</div></li>
+      <li data-k="policy"><span class="yr">2040</span><div class="ev"><span class="k">政策</span>教科書の内容の大幅改定</div></li>
+
+      <li class="era" aria-hidden="true">― 崩壊の兆し</li>
+      <li data-k="pop"><span class="yr">2042</span><div class="ev"><span class="k">人口</span>学級崩壊が増加しはじめる。人口マイナス</div></li>
+      <li data-k="policy"><span class="yr">2043</span><div class="ev"><span class="k">政策</span>医療用大麻などが一部規制緩和される</div></li>
+      <li data-k="pop"><span class="yr">2046</span><div class="ev"><span class="k">人口</span>病気・異常行動の個体が増加しはじめる</div></li>
+      <li data-k="pop"><span class="yr">2047</span><div class="ev"><span class="k">人口</span>ダウナー系・アッパー系ともに違法薬物の検挙率が増える</div></li>
+      <li data-k="pop"><span class="yr">2048</span><div class="ev"><span class="k">人口</span>自殺率の増加が5年連続上昇。人口は大きくマイナスに/(会議)</div></li>
+      <li data-k="policy"><span class="yr">2049</span><div class="ev"><span class="k">政策</span>(会議)</div></li>
+      <li data-k="incident" class="now"><span class="yr">2050</span><div class="ev"><span class="k">事件</span><b>特区内に数名の【狩人】が投入される</b><br><span class="muted" style="font-size:14px">物語の「現在」はこのあたりと見られます(第一世代はこの年に68歳)。</span></div></li>
+    </ol>
+
+    <div class="card tl-hidden">
+      <h4>年表の見切れている部分</h4>
+      <p class="muted" style="margin:0;font-size:15px">公開された年表画像の右端、2034〜2050年の行には「主…」「凪の…」「ミス・…」「7歳の…」「サクラ…」「白日、…」と、登場人物にまつわるらしい記述が続いているが、画面の外に切れて読めない。2050年の行には「(2名の…」。管理表には「第一世代(読者に非公開情報)一部公開可能」という列もある。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 CHARACTERS ============ -->
+<section id="characters">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">05</span><h2>キャラクター</h2><span class="sub">メインは「凪とゼロ」「白日とサクラ」「ミス・M側」の3ペア</span></div>
+    <p class="muted" style="font-size:15px"><span class="tag">黄色の#タグ</span>は原作者が定めたオリジンハッシュタグ、<span class="redact">伏字</span>は未公開の情報。<span class="spec">メモ</span>は公開された手書きメモや制作メモによるもので、本編では変わることもある。</p>
+
+    <div class="chars">
+
+      <article class="char main" style="--c:var(--c-nagi)" id="nagi">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">凪</div>
+          <div>
+            <div class="role">Protagonist / 主人公</div>
+            <h3>渡辺・シャングリラ・凪</h3>
+            <div class="romaji">WATANABE SHANGRI-LA NAGI</div>
+          </div>
+        </div>
+        <p class="line">パステルカラーの世界を生きる、この物語の主人公。</p>
+        <div class="stats"><div><span>年齢</span><b>16歳</b></div><div><span>身長</span><b>152cm</b></div><div><span>所属</span><b>聖ユニバース学院</b></div><div><span>ルーツ</span><b>フィリピンのクォーター</b></div></div>
+        <div class="tags"><span class="tag">#さいごのビューティフルズ</span><span class="tag">#究極の恋愛依存遺伝子</span><span class="spec">手書きメモより</span></div>
+        <ul class="pts">
+          <li>ふわふわの金髪(毛先にピンク、謎のキラキラエフェクト)、アホ毛、青い瞳。髪は背中〜腰の上くらい。<strong>左手首にシュシュ</strong>。「女の子のかわいい所を全部つめこんだ」ゆるふわ愛され系。想定ボイスは甘々で少し舌っ足らず。</li>
+          <li>ゼロの黒×赤と対になるデザインで、凪は<strong>「少女まんが」</strong>の世界観を表すキャラ。凪には世界がパステルカラーに見えている。</li>
+          <li><strong>相手が勝手に好きになってしまう</strong>体質で、本人は全て無自覚(「なんでかわからないけど、みんなわたしのこと勝手に好きになっちゃうんだよね…?」)。ある意味では悪い女、あるいは罪な女なのかもしれない。</li>
+          <li>ルーツはわりとカトリック寄りで、その考え方が女同士の恋への抵抗として少しだけ描かれる予定。両親とは現在会っていない。</li>
+          <li>路地裏で男に襲われたところを「黒猫みたいな女の子」に助けられ、ゼロと出会う。傷を心配し、手作りのお菓子で餌付けしている。</li>
+          <li>呼び方:ゼロ→「ゼロちゃん」、白日→「早生せんぱい」。</li>
+        </ul>
+        <details class="memo"><summary>手書きメモ・つぶやきからの情報 <span class="spec">メモ</span></summary>
+          <ul class="pts">
+            <li>母は14歳で凪を産んだ。</li>
+            <li>「最初の第一世代の愛人」の血筋。</li>
+            <li>相手が勝手に好きになるが、凪自身は相手を心から好きなわけではない。</li>
+            <li>腹違いのきょうだいが、どこかにいるかもしれない。</li>
+          </ul>
+        </details>
+        <div class="lk">
+          <div><h5>好きなもの</h5>フルーツタルト、シュークリーム、パステルカラー、ぬいぐるみ(かわいいもの)、お菓子作り</div>
+          <div><h5>嫌いなもの</h5>虫全般</div>
+        </div>
+      </article>
+
+      <article class="char main" style="--c:var(--c-zero)" id="zero">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">ゼ</div>
+          <div>
+            <div class="role">Hunter / 狩人</div>
+            <h3>山田ゼロ</h3>
+            <div class="romaji">YAMADA ZERO</div>
+          </div>
+        </div>
+        <p class="line kill">凪を殺しに来た。</p>
+        <div class="stats"><div><span>年齢</span><b>16歳</b></div><div><span>身長</span><b>156cm</b></div><div><span>区分</span><b>第三号国民</b></div><div><span>武器</span><b>クナイ(ネコのチャーム付き)</b></div></div>
+        <div class="tags"><span class="tag">#クロアシネコ</span><span class="tag">#流血</span></div>
+        <ul class="pts">
+          <li>背中くらいまでの黒髪ロング(編み込み)、黄色い瞳、顔を横切る傷。オーバーサイズの猫耳パーカー、<strong>赤い首輪</strong>、赤ラインの黒セーラー、黒ソックス、黒ローファー。出べそ。</li>
+          <li>凪と対になる<strong>「少年漫画」</strong>(バトル、めし)の世界観を表すキャラ。ゼロには世界が「クソッタレで空腹と血のドブ」に見えている。</li>
+          <li><strong>やたら血を流す</strong>。食べることが大好きで、いつも空腹。成長期に必要なカロリーをとれずガリガリで、アバラが少し浮いている。</li>
+          <li>戦い方は暗器で急所を狙う、必要最小限のスタイル。瞬発力とスピードはあるが、持久力はない。</li>
+          <li>三つ編みは師匠ナターシャに教わった。素直で「チョロい」。好きな女の前ではカッコつけたい。</li>
+          <li>白日のことは「ケンドー野郎」と呼ぶ。</li>
+        </ul>
+        <details class="memo"><summary>山田ゼロ(16歳)の生い立ちと半生</summary>
+          <ul class="pts">
+            <li>国分寺市のボロアパートに生まれる。母親は未婚のまま自宅のトイレでゼロを産み落とした。望まれていなかったため「ナンバーゼロ(存在していてほしくない、の意味)」で適当に名付けられる。</li>
+            <li>1歳のころに事実上の父親が蒸発(のちに獄中死)。4歳のころには母親が男を作って家を空けがちになった。</li>
+            <li>隣の住民の通報で、餓死寸前のところを保護される。母親の電話番号はすでにつながらず、以降は施設育ち。愛を知らない。</li>
+            <li>小学校卒業間近に国の極秘の養成施設へ移され、暗器や格闘、人の壊し方を叩き込まれる。本人いわく「結果を出せば少しマシなメシが食えた。なんでもよかった」。</li>
+            <li>そこから今回、【狩人】として抜擢された。</li>
+          </ul>
+        </details>
+        <div class="lk">
+          <div><h5>好きなもの</h5>食べ物全般なんでも。特に凪の作ったチョコ系のお菓子(ブラウニー、フォンダンショコラ)</div>
+          <div><h5>嫌いなもの</h5>空腹、寒いところ、ドライヤー</div>
+        </div>
+      </article>
+
+      <article class="char" style="--c:var(--c-haku)" id="hakujitsu">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">白</div>
+          <div>
+            <div class="role">Disciplinary Committee</div>
+            <h3>早生白日</h3>
+            <div class="romaji">WASE HAKUJITU</div>
+          </div>
+        </div>
+        <div class="stats"><div><span>身長</span><b>168cm</b></div><div><span>所属</span><b>風紀委員・剣道</b></div></div>
+        <div class="tags"><span class="tag">#質実剛健</span></div>
+        <ul class="pts">
+          <li>紺色のボブ、オレンジの瞳。鍛えていてゴツめの体。胸にサラシを巻き、ボクサーパンツを着用。手のひらは豆がつぶれて硬い。</li>
+          <li><strong>パワータイプ</strong>。巻き藁を3本まとめて薙ぎ切れる。</li>
+          <li>父は<strong>早生次郎</strong>。サクラの父・明六角正の右腕で第一秘書だった。「男が漢に惚れる」ような父の忠義を見て育ち、サクラの覚悟を見て「この人に一緒について行きたい」という気持ちの意味を知る。</li>
+          <li>結婚・出産・周囲の視線を含めた社会的な意味で「男の立場」を求めてしまう女性として造形されている。</li>
+          <li>一人称は「ワタシ」。サクラからは「ハク」と呼ばれる。</li>
+        </ul>
+        <div class="lk">
+          <div><h5>好きなもの</h5>煮豆、剣道、サクラの生けた花、料理、緑茶</div>
+          <div><h5>嫌いなもの</h5>無駄なもの</div>
+        </div>
+      </article>
+
+      <article class="char" style="--c:var(--c-sakura)" id="sakura">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">桜</div>
+          <div>
+            <div class="role">Disciplinary Committee</div>
+            <h3>明六サクラ</h3>
+            <div class="romaji">AKEMUTSU SAKURA</div>
+          </div>
+        </div>
+        <div class="stats"><div><span>身長</span><b>163cm</b></div><div><span>所属</span><b>風紀委員</b></div><div><span>区分</span><b>第一号国民の家系</b></div></div>
+        <div class="tags"><span class="tag">#花鳥風月</span></div>
+        <ul class="pts">
+          <li>オレンジのロングヘアにリボン、青い瞳。着物姿の設定画もある。</li>
+          <li>華道・茶道の家元をもとにした「自然のありのままの美しさ」という考え方の持ち主。</li>
+          <li>父は<strong>明六角正</strong>。政府の要人で、「鬼の明六」と呼ばれる手腕で数々の政策を実現した政治家。<strong>双子の兄が「いた」</strong>(過去形)。</li>
+          <li>一人称は「わたくし」で、お嬢様口調。</li>
+          <li>白日とサクラは、家・国・男女の役割に悩む「一般誌/青年誌」の世界観で生きている。</li>
+        </ul>
+        <div class="lk">
+          <div><h5>好きなもの</h5><span class="muted">未公開</span></div>
+          <div><h5>嫌いなもの</h5><span class="muted">未公開</span></div>
+        </div>
+      </article>
+
+      <article class="char" style="--c:var(--c-m)" id="miss-m">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">M</div>
+          <div>
+            <div class="role">School Doctor / 保健医</div>
+            <h3>ミス・M</h3>
+            <div class="romaji">本名 <span class="redact">●●● ●●●</span></div>
+          </div>
+        </div>
+        <div class="stats"><div><span>年齢</span><b>32歳</b></div><div><span>身長</span><b>165cm</b></div><div><span>所属</span><b>聖ユニバース学院 保健室</b></div></div>
+        <div class="tags"><span class="tag">#空前絶後の天才ハッカー</span><span class="tag">#<span class="redact">●●●●●●</span></span></div>
+        <ul class="pts">
+          <li>お団子ヘアに眼鏡、白衣。ヘビースモーカー。</li>
+          <li>相関図で「ミス・M」とされている場所には、実は3人がいるという。詳しいことは、まだDiscordのネタバレ用チャンネルでしか明かされていない。</li>
+          <li>資料「mの口述より」:「わたしは全てを見ていました」「あの時期にあそこで起きたことは全て把握しています。わたしは天才ハッカーなので」「知っているからといって、語るかどうかはまた別の話ですよね」。</li>
+          <li>ゼロには苦手がられている。地下室の少女にとっては「ママ」。</li>
+        </ul>
+        <details class="memo"><summary>制作メモからの情報 <span class="spec">メモ</span></summary>
+          <ul class="pts">
+            <li>「カナぴー」と一緒に撮ったプリクラやチェキを大事にしている、というアイデアがある。「カナぴー」は資料「●●●のブログ」に出てくる名前。</li>
+            <li>Discordには、ネタバレ情報として「ミス・Mにとってのハッピーエンド」(エピローグのようなもの)が置かれている。</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="char" style="--c:var(--c-meari)" id="basement">
+        <div class="top">
+          <div class="mono-av" aria-hidden="true">●</div>
+          <div>
+            <div class="role">The Girl in the Basement</div>
+            <h3>地下室の<span class="redact">●●</span></h3>
+            <div class="romaji">めあり?</div>
+          </div>
+        </div>
+        <div class="stats"><div><span>見た目</span><b>10歳程度</b></div></div>
+        <div class="tags"><span class="tag">#地下室のブラッディーメアリー</span><span class="spec">制作メモより</span></div>
+        <ul class="pts">
+          <li>ぼさぼさの赤髪で、長らく手入れされていない。ギザ歯。</li>
+          <li>資料「インターネットの幽霊」の語り手は「めあり」。自分は「ふりょうひん」として弾かれ、何もない部屋にずっとひとりでいた。迎えに来てくれた人を「まま」だと思い、がんばったが、ままが急に怖い顔をするようになって一緒にいられなくなった。</li>
+          <li>メインストーリーでは「ただの噂」にすぎず、その正体はあえて謎のまま残される。真相が語られるのは、のちのサブストーリーになりそうだ。</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <h3 style="margin-top:44px">サブキャラクター</h3>
+    <div class="chars subs">
+      <article class="char" style="--c:#9aa6b5" id="natasha">
+        <div class="top"><div class="mono-av" aria-hidden="true">ナ</div><div><div class="role">Spin-off / ゼロの師匠</div><h3>ナターシャ・ペロフスカヤ</h3><div class="romaji">享年28〜30?</div></div></div>
+        <ul class="pts">
+          <li>ロシア人の美しい女性。山田ゼロに殺しと戦闘、考え方の根本、<strong>三つ編み</strong>を教えた師匠筋のひとり。ゼロのことは「ノーリ(ноль=ゼロ)」と呼んでいた。</li>
+          <li>口癖は「やっぱり『パン・土地・平和』がなくちゃ」と「あんたもレモン食わせてやろうか?」(レモン型のF1手榴弾のこと)。大酒飲みで、酔うとゼロを抱きしめてコサックの子守歌を歌った。愛銃はAK-47。</li>
+          <li>死産を経験している。自分の信じる正義と愛の闘士。</li>
+          <li><strong>ゼロが10歳のころに死亡</strong>。日記帳の最後のページには「こいつの為なら狂ってもいいと思えるくらいの愛だの恋だのがさ」とある。</li>
+          <li>サブストーリー/スピンオフの位置づけで、メインストーリーには登場しない。三つ編みの由来は、編纂者の二次創作が本編に取り込まれた〈逆輸入〉の設定だ。</li>
+        </ul>
+      </article>
+      <article class="char" style="--c:#c9705a" id="mac">
+        <div class="top"><div class="mono-av" aria-hidden="true">元</div><div><div class="role">General of the Army / 元帥</div><h3>ダグラス・マッケンチーズ</h3><div class="romaji">アラフォー</div></div></div>
+        <ul class="pts">
+          <li>追加人物の元帥。人類存続庁にも関わる存在らしく、メモには「さらにこの黒幕の上位存在が歴史をゆがめて…」とある。</li>
+          <li>長身・大柄の美人で、パイプを吸う。「私は死んでも必ず帰ってくる」復讐系の脳筋軍人。</li>
+          <li>部下の<strong>アイクちゃん</strong>(毒舌でかわいい冷笑系美少女)と2人1組で行動する。</li>
+          <li>メインストーリーの最初と最後にちらっと出る程度の予定。</li>
+        </ul>
+      </article>
+      <article class="char" style="--c:#8c7fb0" id="eiko">
+        <div class="top"><div class="mono-av" aria-hidden="true">A</div><div><div class="role">Mob / 最初のモブ</div><h3>A子(えいこ)<span class="muted" style="font-size:15px">(仮)</span></h3><div class="romaji">凪のクラスメイト</div></div></div>
+        <ul class="pts">
+          <li>ごく普通の凪のクラスメイト。</li>
+          <li>ものすごく普通の視点を持ち、不立川特区で生まれ、暮らし、おそらく死んでいく、<strong>「我々のような」</strong>キャラクター。</li>
+          <li>「A子だってA子の世界だけでは主人公」――そんな言葉とともに生まれた。</li>
+        </ul>
+      </article>
+      <article class="char" style="--c:#6b8f71" id="fathers">
+        <div class="top"><div class="mono-av" aria-hidden="true">父</div><div><div class="role">Fathers / 父親たち</div><h3>明六角正・早生次郎</h3><div class="romaji">AKEMUTSU KAKUSEI / WASE JIRO</div></div></div>
+        <ul class="pts">
+          <li><strong>明六角正</strong>(サクラの父):政府の要人。「鬼の明六」と呼ばれる手腕で数々の政策を実現した。制作メモのサイドストーリー案には「失脚した明六角正について」とある。</li>
+          <li><strong>早生次郎</strong>(白日の父):明六角正の右腕で第一秘書(私設秘書だが、公設秘書と同様の業務をしていた)。明六派の火を絶やさないために議員として出馬し、現在は永田町の議員宿舎に妻と暮らしている。白日には「明六せんせいのおじょうさんを、たのんだぞ」と言っている。明六角正を「推し超えてもうわしの宗教みたいなもん」と語る。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05b STORY ============ -->
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">06</span><h2>物語の構成</h2><span class="sub">公開された制作メモより</span></div>
+    <p class="muted" style="font-size:15px">物語は三組を軸に進む。凪とゼロ、白日とサクラ、そしてミス・Mの側。それぞれ単独でも読める物語が、やがて一堂に会して交錯していく。キャラクターも世界も、最後には「恋が全てを狂わせる」というひとつのテーマへと収束していく。</p>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="card"><h4 style="color:var(--c-nagi)">凪</h4><p class="muted">少女まんが(恋♡)の世界</p></div>
+      <div class="card"><h4 style="color:var(--c-zero)">ゼロ</h4><p class="muted">少年漫画(バトル、めし)の世界</p></div>
+      <div class="card"><h4 style="color:var(--c-haku)">白日・サクラ</h4><p class="muted">一般誌・青年誌(家が、国が、男女の役割が…)の世界</p></div>
+    </div>
+
+    <h3>プロローグ【雨と血と死体】</h3>
+    <p>コミックパートの幕開けとなる、フルカラー5〜6ページ。2026年12月現在、12月中のweb公開に向けて作画が進んでいる。制作メモには、このプロローグで伝えたいことが次のように整理されている。</p>
+    <div class="grid-2">
+      <div class="card"><h4>感じ取ってほしい情報</h4><p class="muted" style="margin:0">女が2人いる/なんか男を殺したらしい/凪の顔/ゼロの顔/なんか間違えて殺しちゃったらしい/「#死体を埋める百合」への期待/渡辺・シャングリラ・凪という女の子が主人公らしい</p></div>
+      <div class="card"><h4>まだわからなくていい情報</h4><p class="muted" style="margin:0">山田ゼロの名前/男を殺した理由/世界観その他すべて</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">続く場面では、死体を埋め、食べ物を分け合ったあとで、ゼロがようやく名を明かす――そんなイメージも公開されている(「は…? 天使かよ」)。</p>
+
+    <details class="spoiler">
+      <summary>メインストーリーの大まかな流れ(ネタバレ注意・制作途中のメモ)</summary>
+      <div class="spoiler-body">
+        <p class="note">2026年11月21日・27日に公開された構成メモと、構成アプリの画面から整理した。制作途中のため、今後変わる可能性がある。</p>
+        <ol class="flow">
+          <li><b>起</b>凪とゼロが出会う。ミス・M、白日、サクラの説明。めありの匂わせ。</li>
+          <li><b>深刻化</b>ミス・Mから「あんたやらかしたわね。失敗した狩人は処分されるわよ」と言われ、<strong>凪がゼロを匿い、同室で暮らす</strong>ことになる。</li>
+          <li><b>承</b>もだもだする(はたから見るとラブだが、凪はゼロの気持ちに気づいていない)。ブラフ、人狼のような駆け引き。</li>
+          <li><b>危機</b>自分を狙う狩人や、失敗したゼロを処分しようとする狩人に襲われる。</li>
+          <li><b>VS 白日・サクラ?</b>楽園での満ち足りた今の生活と恋。ゼロが勝てば2人とも追われ、今の生活を失ってしまう白日とのバトル。<strong>ゼロとの恋を選ぶ</strong>。</li>
+          <li><b>エンディング</b>凪とゼロが自由を求めて楽園を出ていく……(以下、画面外で読めず)</li>
+        </ol>
+        <h4 style="margin:18px 0 6px">サイドストーリー(小説?)の予定</h4>
+        <p class="muted" style="margin:0">ゼロの生い立ち/凪とその親、祖父母?について/白日・サクラの過去/ミス・Mの過去/めありについて/世界観、もしくは失脚した明六角正について/ゼロの師、ナターシャについて/レジスタンスと立飛の反乱について/不立川特区以外の世界について</p>
+        <h4 style="margin:18px 0 6px">その他の制作メモ</h4>
+        <ul class="pts" style="color:var(--text-2)">
+          <li>「#鬼の明六」を開放したあとに、白日とサクラのハッピーエンドとしての解決がある。サクラは、次の登場時には足を怪我した状態で出てくる。</li>
+          <li>説明用の資料として、年表、日記などの個人的なもの、特区の条例など、グラフなどを用意する予定。</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 05 RELATIONS ============ -->
+<section id="relations">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">07</span><h2>人物相関図</h2><span class="sub">暫定版</span></div>
+
+    <div class="rel-wrap" id="relWrap">
+      <div class="rel-toolbar">
+        <div class="rel-key"><span><i></i>公式相関図の関係</span><span><i class="x"></i>作中テキストから読み取れる関係</span></div>
+        <button class="filter" id="extraBtn" aria-pressed="true">作中テキストの関係も表示</button>
+      </div>
+      <div class="rel-scroll"><svg viewBox="0 0 780 450" role="img" aria-labelledby="relTitle">
+        <title id="relTitle">#25楽園 人物相関図</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9b0c2"/></marker>
+          <marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ec5a8c"/></marker>
+        </defs>
+        <rect class="group" x="14" y="20" width="752" height="412" rx="16"/>
+        <text class="glabel" x="30" y="40">聖ユニバース学院</text>
+
+        <!-- extra (from texts) -->
+        <g class="extra">
+          <path class="edge x" d="M410,56 Q285,-6 168,56" marker-end="url(#ahx)"/>
+          <text class="elabel x" x="288" y="34" text-anchor="middle">心配・餌付け</text>
+          <path class="edge x" d="M352,350 Q215,262 140,108" marker-end="url(#ahx)" marker-start="url(#ahx)"/>
+          <text class="elabel x" x="214" y="268" text-anchor="middle">まるで兄弟?(犬猿)</text>
+          <path class="edge x" d="M150,108 Q95,230 112,342" marker-end="url(#ahx)"/>
+          <text class="elabel x" x="98" y="232" text-anchor="middle">膝で寝る</text>
+        </g>
+
+        <!-- official edges -->
+        <line class="edge" x1="197" y1="80" x2="363" y2="80" marker-end="url(#ah)"/>
+        <text class="elabel" x="280" y="85" text-anchor="middle">ターゲット</text>
+        <line class="edge" x1="182" y1="106" x2="563" y2="222" marker-end="url(#ah)"/>
+        <text class="elabel" x="345" y="160" text-anchor="middle">苦手</text>
+        <line class="edge" x1="615" y1="204" x2="565" y2="108" marker-end="url(#ah)"/>
+        <text class="elabel" x="640" y="160" text-anchor="middle">保健室の先生</text>
+        <line class="edge" x1="432" y1="344" x2="485" y2="108" marker-end="url(#ah)"/>
+        <text class="elabel" x="474" y="236" text-anchor="middle">風紀委員</text>
+        <line class="edge" x1="198" y1="370" x2="342" y2="370" marker-end="url(#ah)" marker-start="url(#ah)"/>
+        <text class="elabel" x="270" y="396" text-anchor="middle">幼馴染・恋人同士</text>
+        <line class="edge" x1="650" y1="344" x2="645" y2="258" marker-end="url(#ah)"/>
+        <text class="elabel" x="672" y="306" text-anchor="middle">ママ</text>
+
+        <!-- nodes -->
+        <g class="node"><rect x="45" y="55" width="150" height="50" rx="6" stroke="#e8b93a"/><text x="120" y="86" text-anchor="middle">山田ゼロ</text></g>
+        <g class="node"><rect x="365" y="55" width="270" height="50" rx="6" stroke="#f29bb8"/><text x="500" y="86" text-anchor="middle">渡辺・シャングリラ・凪</text></g>
+        <g class="node"><rect x="565" y="205" width="150" height="50" rx="6" stroke="#b9b0c2"/><text x="640" y="236" text-anchor="middle">ミス・M</text></g>
+        <g class="node"><rect x="45" y="345" width="150" height="50" rx="6" stroke="#7fb0f0"/><text x="120" y="376" text-anchor="middle">明六サクラ</text></g>
+        <g class="node"><rect x="345" y="345" width="150" height="50" rx="6" stroke="#f08a3c"/><text x="420" y="376" text-anchor="middle">早生白日</text></g>
+        <g class="node"><rect x="565" y="345" width="170" height="50" rx="6" stroke="#e0524f"/><text x="650" y="376" text-anchor="middle">地下室の●●</text></g>
+      </svg></div>
+      <p class="rel-hint">← 図は横にスクロールできます →</p>
+    </div>
+
+    <table class="rel-table">
+      <thead><tr><th>関係</th><th>内容</th><th>出典</th></tr></thead>
+      <tbody>
+        <tr><td>ゼロ → 凪</td><td><b>ターゲット</b>。殺しに来たはずが、出会った直後に空腹で倒れ、凪の手作りお菓子に「天使かよ」となる。</td><td><span class="src o">相関図</span></td></tr>
+        <tr><td>凪 → ゼロ</td><td>助けてくれた「黒猫みたいな女の子」。傷や保健室通いを心配し、チョコ系のお菓子を作ってあげている。</td><td><span class="src t">凪の日記</span></td></tr>
+        <tr><td>白日 ⇔ サクラ</td><td><b>幼馴染で恋人同士</b>。「風紀委員のおしどり夫婦」とも称される。キングサイズのベッドで一緒に眠る。同じ夜に「サクラが赤ん坊を抱いて微笑む夢」を見て、白日は「最悪だ」とつぶやき、サクラは「夢でも嬉しいのに」と言った。</td><td><span class="src o">相関図</span> <span class="src t">哀歌/恋歌</span></td></tr>
+        <tr><td>白日 → 凪</td><td>風紀委員として関わる先輩。凪からは「早生せんぱい」と呼ばれる。</td><td><span class="src o">相関図</span></td></tr>
+        <tr><td>白日 ⇔ ゼロ</td><td>「まるで兄弟のようなそれ」。ゼロがサクラの首すじを嗅いだことで白日が竹刀を抜いて激怒し、ゼロはへらへら煽り、サクラは微笑ましく眺め、凪が仲裁する修羅場に。</td><td><span class="src t">短編</span></td></tr>
+        <tr><td>ゼロ → サクラ</td><td>日向ぼっこ中のサクラの膝で丸くなって寝る(サクラ「ハク、おかえりなさい♡」/ゼロ「あ、ケンドー野郎だ」/白日「山田ァ!!」)。</td><td><span class="src t">原作者の投稿</span></td></tr>
+        <tr><td>ゼロ → ミス・M</td><td><b>苦手</b>。</td><td><span class="src o">相関図</span></td></tr>
+        <tr><td>ミス・M → 凪</td><td><b>保健室の先生</b>。ゼロもたびたび保健室に通い、薬をもらっているらしい。</td><td><span class="src o">相関図</span> <span class="src t">凪の日記</span></td></tr>
+        <tr><td>地下室の●● → ミス・M</td><td><b>ママ</b>。</td><td><span class="src o">相関図</span></td></tr>
+        <tr><td>早生次郎 → 明六角正</td><td>白日の父は、サクラの父「鬼の明六」の右腕で第一秘書。「推し超えてもうわしの宗教みたいなもん」。白日には「明六せんせいのおじょうさんを、たのんだぞ」と言っている。</td><td><span class="src t">設定メモ・小説</span></td></tr>
+        <tr><td>ナターシャ → ゼロ</td><td><b>師匠</b>(故人)。戦い方、考え方、三つ編みを教えた。疑似的な母子のような関係。ゼロが10歳のころに死亡。</td><td><span class="src t">設定・小説</span></td></tr>
+        <tr><td>凪 ⇔ ゼロ</td><td>食べることが何より好きなゼロが、自分で食べずに凪へ食べ物を差し出す――それは「かなりのラブ」なのだという。ふたりはまだ付き合っていない。</td><td><span class="src t">原作者の投稿</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 06 GLOSSARY ============ -->
+<section id="glossary">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">08</span><h2>用語集</h2><span class="sub">作中用語・作外用語</span></div>
+
+    <h3 style="margin-top:0">作中用語</h3>
+    <dl class="gloss">
+      <div><dt>楽園実験</dt><dd>2000年に不立川特区で始まった、国による少子化対策の実験の通称。</dd></div>
+      <div><dt>人類存続庁</dt><dd>1999年に設立された国の機関。特区の実験を主導する。</dd></div>
+      <div><dt>不立川特区</dt><dd>東京・立川を改めた特区。2034年以降は事実上閉鎖されている。</dd></div>
+      <div><dt>tachipay</dt><dd>特区内のポイント。子づくり推進キャンペーンなどで配布される。</dd></div>
+      <div><dt>第一〜第三世代</dt><dd>2000年に集められた18歳の男女(第一世代)、2010年代の第一次ベビーブーム(第二世代)、2036年の第二次ベビーブーム(第三世代)。</dd></div>
+      <div><dt>立飛の反乱</dt><dd>2034年に起きた事件。これをきっかけに特区外への出入りが制限された。詳細は未公開。</dd></div>
+      <div><dt>情報制限条例</dt><dd>2035年施行。特区内では外部と遮断されたイントラネットしか使えない。</dd></div>
+      <div><dt>世代交代交配の義務化</dt><dd>2037年に施行された制度。詳細は未公開。</dd></div>
+      <div><dt>第一〜第三号国民</dt><dd>2050年時点の国民の区分(<a href="#world">世界観</a>を参照)。</dd></div>
+      <div><dt>狩人</dt><dd>2050年に特区内に投入された数名。山田ゼロもそのひとり。</dd></div>
+      <div><dt>首輪付き</dt><dd>GPSで位置を管理されている第三号国民に対する蔑称。</dd></div>
+      <div><dt>反政府レジスタンス</dt><dd>渋谷ピストンズ、新宿大歌舞伎連合、池袋チアーズなど、首都圏で秘密裏に活動する集団(仮)。</dd></div>
+      <div><dt>鬼の明六</dt><dd>サクラの父・明六角正の異名。制作メモではハッシュタグとしても登場する。</dd></div>
+      <div><dt>地下室のブラッディーメアリー</dt><dd>メインストーリーでは噂として語られる存在(制作メモ)。</dd></div>
+    </dl>
+
+    <h3>作外用語</h3>
+    <dl class="gloss">
+      <div><dt>オリジン</dt><dd>原作者が提示した一次資料(作中で語られた情報、世界観、キャラクター、年表など)。発表済みのものは改変できない。</dd></div>
+      <div><dt>編纂者(へんさんしゃ)</dt><dd>各媒体に散らばった情報を集めて整理し、考察や創作をする人。#25楽園タグをつけた二次創作は、オリジンを補う「派生」として扱われる。</dd></div>
+      <div><dt>ウォッチャー</dt><dd>web上で無料公開されるコミックや小説を受け取って楽しむ読者。</dd></div>
+      <div><dt>スターターキット</dt><dd>コミック+編纂用資料集のセット。未公開の年表、手記、キャラクター視点のサブストーリーなどが入る予定。</dd></div>
+      <div><dt>オリジン/編纂ハッシュタグ</dt><dd>原作者が固定するキャラクタータグと、読者が自由につけるタグ。読者の声で、キャラの描かれ方が柔軟に変わる可能性がある。</dd></div>
+      <div><dt>幻覚</dt><dd>それぞれの考察や妄想。「各自幻覚をやっておいてください」は、この作品の合言葉のようなもの。</dd></div>
+      <div><dt>#25楽園_編纂</dt><dd>考察、疑問、キャラ遊び、小話などの二次創作を共有するためのタグ(11月16日に開放)。</dd></div>
+      <div><dt>#25楽園_学習不可</dt><dd>このタグがついた二次創作は、オリジンに取り込まれない。</dd></div>
+      <div><dt>逆輸入</dt><dd>読者の二次創作のアイデアを、原作者がオリジンに取り込むこと(例:ゼロの三つ編みはナターシャ仕込み)。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 07 SOURCES ============ -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">09</span><h2>公開資料・今後の予定</h2><span class="sub">一次情報はこちらから</span></div>
+
+    <h3 style="margin-top:0">今後の予定</h3>
+    <ul class="sched">
+      <li><span class="when">2026.10.27</span><span>構想が始まった日。ここが作品の「ゼロ地点」とされている。</span></li>
+      <li><span class="when">2026.11.05</span><span>作品アカウント開設、ティザーイラストと設定資料を公開。Discordで編纂者の募集を開始。</span></li>
+      <li><span class="when">2026.11.16</span><span>#25楽園_編纂 タグを開放。</span></li>
+      <li><span class="when">2026.11.17</span><span>外注予定を発表(タイトルロゴ、一部の背景美術、学校の校章)。それ以外は本編もwebサイトも全て自前の予定。</span></li>
+      <li><span class="when">2026.11.25</span><span>BOOTHで「凪とゼロ」の資料を無料配布。基本情報は随時、無料でダウンロードできるようにしていく方針。</span></li>
+      <li><span class="when">2026.11.27</span><span>プロローグの絵コンテを一部公開。今回はコンテ方式で、初のオールデジタル作画。</span></li>
+      <li><span class="when">2026年12月中</span><span>コミックパートのプロローグ(フルカラー5〜6ページ)のweb公開を目指して作画中。公開までは更新頻度が下がる予定。</span></li>
+      <li><span class="when">2027年</span><span>スターターキット(コミック+資料集)をコミティアで頒布予定。Discordは発行までは無料で、発行後はキット購入者のみ参加できる形に変わる予定。R18作品にするかどうかも検討中。</span></li>
+      <li><span class="when">〜2029.11末</span><span>原作者が中心となって関わるのは、成功しても失敗しても3年間。その先の世界は編纂者たちに託される(12月1日時点で残り2年11か月)。</span></li>
+    </ul>
+
+    <h3>公開資料(原作者の投稿)</h3>
+    <p class="note">X・pixiv・BOOTHで公開された主な資料。</p>
+    <ul class="docs">
+      <li><a href="https://x.com/norainu_unt/status/2118249132313985397" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">ティザーイラスト</span><span class="w">X / pixiv</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118254700273569830" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">作中年表(一部)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118260739744174577" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">キャラクター紹介</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118268662037860649" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">作外用語解説</span><span class="w">X</span></a></li>
+      <li><a href="https://www.pixiv.net/artworks/151707094" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">人物相関図</span><span class="w">pixiv</span></a></li>
+      <li><a href="https://www.pixiv.net/artworks/151707253" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">キャラクター身長一覧(仮)</span><span class="w">pixiv</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118272282468692080" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">【資料】●●●の個人ブログ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118280840140796303" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">【資料】インターネットの幽霊</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118340570934542401" target="_blank" rel="noopener"><span class="d">11/05</span><span class="t">【資料】凪の日記</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118498039161897276" target="_blank" rel="noopener"><span class="d">11/06</span><span class="t">好きなもの・嫌いなもの(4人分)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118743800642404848" target="_blank" rel="noopener"><span class="d">11/07</span><span class="t">作中世界の大前提</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118838550548611092" target="_blank" rel="noopener"><span class="d">11/07</span><span class="t">小説「凪とゼロ 出会いの少し後」</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2118925592548827589" target="_blank" rel="noopener"><span class="d">11/07</span><span class="t">小説「白日とゼロ まるで兄弟のようなそれ」</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2119417749688721759" target="_blank" rel="noopener"><span class="d">11/08</span><span class="t">世界観についてのメモ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2119749751415755196" target="_blank" rel="noopener"><span class="d">11/09</span><span class="t">設定:作中の国民の区分</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2119853019173146630" target="_blank" rel="noopener"><span class="d">11/10</span><span class="t">小説「哀歌/恋歌」白日とサクラ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2120099835806367775" target="_blank" rel="noopener"><span class="d">11/10</span><span class="t">ハッシュタグ機能の説明</span><span class="w">X</span></a></li>
+      <li><a href="https://www.pixiv.net/artworks/151626234" target="_blank" rel="noopener"><span class="d">11/03</span><span class="t">イメージイラスト「風紀委員のおしどり夫婦」</span><span class="w">pixiv</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2120626613322920307" target="_blank" rel="noopener"><span class="d">11/11</span><span class="t">2050年 反政府レジスタンス(仮)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2120987423639580688" target="_blank" rel="noopener"><span class="d">11/12</span><span class="t">やや不穏な情報のかけら(凪の手書きメモ)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2120916520054534640" target="_blank" rel="noopener"><span class="d">11/12</span><span class="t">謎の資料の断片「mの口述より」</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2121747332878451157" target="_blank" rel="noopener"><span class="d">11/14</span><span class="t">山田ゼロ(16歳)の生い立ちと半生</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2121963203915927722" target="_blank" rel="noopener"><span class="d">11/15</span><span class="t">未公開パート(白日と父)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2121963762030956678" target="_blank" rel="noopener"><span class="d">11/15</span><span class="t">設定追加:明六角正・早生次郎</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122147549301944357" target="_blank" rel="noopener"><span class="d">11/16</span><span class="t">ゼロと凪の対比</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122154402824003842" target="_blank" rel="noopener"><span class="d">11/16</span><span class="t">ゼロと白日の戦闘スタイル</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122202104546881714" target="_blank" rel="noopener"><span class="d">11/16</span><span class="t">キャラ設定画:山田ゼロ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122321623592370194" target="_blank" rel="noopener"><span class="d">11/16</span><span class="t">#25楽園_編纂 タグ開放</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122603351905018180" target="_blank" rel="noopener"><span class="d">11/17</span><span class="t">キャラクター:ナターシャ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122614316432310433" target="_blank" rel="noopener"><span class="d">11/17</span><span class="t">山田ゼロから見たナターシャの記憶</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122979892824526857" target="_blank" rel="noopener"><span class="d">11/18</span><span class="t">ナターシャの日記帳の最後のページ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2122569671056806172" target="_blank" rel="noopener"><span class="d">11/17</span><span class="t">大前提の追記(改変権)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2123967212658790447" target="_blank" rel="noopener"><span class="d">11/21</span><span class="t">メインストーリーの大まかな流れ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2124243299666190595" target="_blank" rel="noopener"><span class="d">11/21</span><span class="t">構成メモ(ストーリープロッター)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2124246663258915161" target="_blank" rel="noopener"><span class="d">11/21</span><span class="t">凪ゼロ同室の理由</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2124336949544771855" target="_blank" rel="noopener"><span class="d">11/22</span><span class="t">ミス・Mは実質3人</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2124358504828043405" target="_blank" rel="noopener"><span class="d">11/22</span><span class="t">3つの世界線(少女まんが/少年漫画/青年誌)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2124600113196847267" target="_blank" rel="noopener"><span class="d">11/22</span><span class="t">モブキャラクター:A子</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2125051394008994102" target="_blank" rel="noopener"><span class="d">11/24</span><span class="t">山田ゼロの発言まとめ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2125381078534009133" target="_blank" rel="noopener"><span class="d">11/25</span><span class="t">渡辺・シャングリラ・凪の発言まとめ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2125372011677675951" target="_blank" rel="noopener"><span class="d">11/24</span><span class="t">キャラ設定画:凪(改)</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2126465550490705983" target="_blank" rel="noopener"><span class="d">11/27</span><span class="t">プロローグ絵コンテ一部公開</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2127464964898365756" target="_blank" rel="noopener"><span class="d">11/30</span><span class="t">追加人物:元帥マッケンチーズ</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2127947591950413883" target="_blank" rel="noopener"><span class="d">12/02</span><span class="t">プロローグ【雨と血と死体】の意図</span><span class="w">X</span></a></li>
+      <li><a href="https://x.com/norainu_unt/status/2129208967465468057" target="_blank" rel="noopener"><span class="d">12/05</span><span class="t">凪のルーツ(フィリピンのクォーター)</span><span class="w">X</span></a></li>
+      <li><a href="https://santouka.booth.pm/items/9217431" target="_blank" rel="noopener"><span class="d">11/25</span><span class="t">凪とゼロ(無料DL)</span><span class="w">BOOTH</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>このサイトについて</h4>
+      <p>このページは、#25楽園の公開情報(X・pixiv・BOOTH)をもとにした<strong>非公式の資料集</strong>。最新の情報、正確な情報は、原作者の発信で確かめてほしい。掲載内容は <time datetime="2026-12-05">2026年12月5日</time> 時点のもの。</p>
+      <p>「<span class="spec">推定</span>」「<span class="spec">推測</span>」はまとめる側の読み取り、「<span class="spec">メモ</span>」は原作者の制作メモによる情報。手書き文字の読み取りには誤りが含まれるかもしれない。Discord限定の情報は載せていない。</p>
+    </div>
+    <div>
+      <h4>原作</h4>
+      <p>野良犬アンタッチャブル(サークル Re:ROCHICA)<br>
+        X:<a href="https://x.com/norainu_unt" target="_blank" rel="noopener">@norainu_unt</a><br>
+        pixiv:<a href="https://www.pixiv.net/users/130712400" target="_blank" rel="noopener">野良犬アンタッチャブル</a><br>
+        ハッシュタグ:<a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></p>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="totop" id="totop" aria-label="ページの先頭へ">↑</a>
+
+<script>
+(function(){
+  // timeline filters
+  var btns = document.querySelectorAll('.legend .filter');
+  var items = document.querySelectorAll('#tl > li[data-k]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      var on = {};
+      btns.forEach(function(x){ on[x.dataset.k] = x.getAttribute('aria-pressed') === 'true'; });
+      items.forEach(function(li){ li.classList.toggle('hide', !on[li.dataset.k]); });
+    });
+  });
+
+  // relation extra toggle
+  var eb = document.getElementById('extraBtn'), rw = document.getElementById('relWrap');
+  eb.addEventListener('click', function(){
+    var p = eb.getAttribute('aria-pressed') === 'true';
+    eb.setAttribute('aria-pressed', p ? 'false' : 'true');
+    rw.classList.toggle('noextra', p);
+  });
+
+  // nav highlight + to-top
+  var links = document.querySelectorAll('.nav a.l');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  var tt = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY + 90, cur = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+    tt.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
