@@ -1,0 +1,10 @@
+# #25楽園 資料集 — GitHub Pages(Jekyll)設定
+title: "#25楽園 資料集"
+description: "進行型シェアード・ワールドの創作百合「#25楽園」の非公式資料集"
+url: "https://25rakuen.github.io"
+baseurl: ""
+lang: ja
+
+# sitemap.xml を自動生成するプラグイン(GitHub Pages標準対応)
+plugins:
+  - jekyll-sitemap
