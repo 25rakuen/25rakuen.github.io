@@ -33,7 +33,6 @@ layout: default
     <div class="grid-2 about-grid">
       <div class="synopsis">
         {% capture t %}{% include text/synopsis.md %}{% endcapture %}{{ t | markdownify }}
-        <p class="synopsis-end">楽園と、恋と、狂気。<br>恋は、すべてを狂わせる。</p>
       </div>
       <div class="card cast">
         <h4>主な登場人物</h4>
@@ -91,7 +90,7 @@ layout: default
     </div>
 
     <h3>作中世界の大前提 <span class="badge" style="color:var(--accent)">改変不可</span></h3>
-    <p class="muted" style="font-size:15px">編纂にあたって、次の条件とオリジン(原作者が示した一次資料)の設定は変えてはならない。</p>
+    <p class="muted" style="font-size:15px">編纂するときは、次の条件とオリジン(原作者が示した一次資料)の設定を変えてはいけません。</p>
     <ol class="rules">
       {% for r in site.data.world.rules %}<li>{{ r }}</li>
       {% endfor %}
@@ -103,7 +102,7 @@ layout: default
 <section id="timeline">
   <div class="wrap">
     <div class="sec-head"><span class="no">04</span><h2>作中年表</h2><span class="sub">公開されている一部のみ</span></div>
-    <p class="muted" style="font-size:15px">完全版の年表は、2027年に頒布予定のスターターキット(コミック+資料集)に収められる。下のボタンで種類ごとに絞り込める。</p>
+    <p class="muted" style="font-size:15px">完全版の年表は、2027年に頒布予定のスターターキット(コミック+資料集)に収められる。下のボタンで種類ごとに絞り込めます。</p>
     <div class="legend" role="group" aria-label="年表の絞り込み">
       <button class="filter" data-k="policy" aria-pressed="true"><i style="background:var(--policy)"></i>政策・制度</button>
       <button class="filter" data-k="pop" aria-pressed="true"><i style="background:var(--pop)"></i>人口・社会の動向</button>
@@ -198,7 +197,7 @@ layout: default
       {% endfor %}
     </ul>
     <h3>公開資料(原作者の投稿)</h3>
-    <p class="note">X・pixiv・BOOTHで公開された主な資料。種類で絞り込める。</p>
+    <p class="note">X・pixiv・BOOTHで公開された主な資料。種類で絞り込めます。</p>
     {% assign doc_types = "設定,作中資料,小説,キャラクター,イラスト,お知らせ" | split: "," %}
     <div class="legend doc-filter" role="group" aria-label="資料の絞り込み">
       <button class="filter" data-t="all" aria-pressed="true">すべて</button>

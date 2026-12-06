@@ -15,7 +15,7 @@ plugins:
 exclude:
   - README.md
 
-# Search Consoleの確認用ファイルはサイトマップに載せない
+# Search Consoleの確認用ファイルはサイトマップに載せません
 defaults:
   - scope:
       path: "google8cf03ec250a3924b.html"
