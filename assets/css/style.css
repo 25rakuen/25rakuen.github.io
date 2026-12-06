@@ -299,3 +299,10 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
   .docs .w{justify-self:end}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- language switch / untranslated note ---------- */
+.nav .lang{flex:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text-2);text-decoration:none;font-size:13px;white-space:nowrap}
+.nav .lang:hover{color:var(--text);border-color:var(--accent)}
+.untr{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--text-3, var(--text-2));font-size:13px}
+:lang(en) .dossier::before{content:"FILE No.25 — Observation Log"}
+.more-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:14px 0 0}.more-list a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none}.more-list a:hover{border-color:var(--accent)}

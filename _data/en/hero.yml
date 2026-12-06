@@ -1,0 +1,27 @@
+# 英語版:トップ(いちばん上)の表示
+# translated: true のあいだ、英語版ではこのファイルの内容が使われます。
+translated: true
+chips:
+  - "Original yuri"
+  - "Near-future SF"
+  - "Blood"
+  - "Shared world"
+  - "Recommended 15+"
+
+dossier:
+  - label: "Author"
+    value: "野良犬アンタッチャブル (Norainu Untouchable)"
+    sub: "Circle Re:ROCHICA"
+  - label: "Format"
+    value: "Comics, novels, and social-media materials across multiple media"
+  - label: "Setting"
+    value: "Futachikawa Tokku / St. Universe Academy"
+  - label: "Era"
+    value: "Around 2050"
+    note: "Estimated"
+  - label: "Launched"
+    value: "Concept: Oct 27, 2026 / Public: Nov 5, 2026"
+  - label: "Period"
+    value: "Until the end of Nov 2029 (the author-led period)"
+  - label: "Status"
+    value: "Prologue in production (aiming for December release)"

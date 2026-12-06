@@ -1,0 +1,14 @@
+# 英語版:物語の構成
+# まだ英語に訳していないので、translated: false になっています(英語版では日本語版の内容が出ます)。
+# 訳すときは、下の日本語を英語に書き換えてから translated: true にしてください。
+translated: false
+worlds:
+  - name: "凪"
+    color: "#f29bb8"
+    text: "少女まんが(恋♡)の世界"
+  - name: "ゼロ"
+    color: "#e8b93a"
+    text: "少年漫画(バトル、めし)の世界"
+  - name: "白日・サクラ"
+    color: "#f08a3c"
+    text: "一般誌・青年誌(家が、国が、男女の役割が…)の世界"

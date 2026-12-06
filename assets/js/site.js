@@ -13,7 +13,7 @@
 
   // relation extra toggle
   var eb = document.getElementById('extraBtn'), rw = document.getElementById('relWrap');
-  eb.addEventListener('click', function(){
+  if (eb && rw) eb.addEventListener('click', function(){
     var p = eb.getAttribute('aria-pressed') === 'true';
     eb.setAttribute('aria-pressed', p ? 'false' : 'true');
     rw.classList.toggle('noextra', p);

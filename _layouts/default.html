@@ -1,25 +1,29 @@
-<!DOCTYPE html>
-<html lang="ja">
+{% assign L = page.lang | default: 'ja' %}{% assign ui = site.data.ui[L] %}<!DOCTYPE html>
+<html lang="{{ ui.html_lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ site.page_title | default: site.title }}</title>
-<meta name="description" content="{{ site.description }}">
+<title>{{ ui.page_title }}</title>
+<meta name="description" content="{{ ui.description }}">
 <meta property="og:title" content="{{ site.title }}">
-<meta property="og:description" content="{{ site.og_description }}">
+<meta property="og:description" content="{{ ui.og_description }}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="{% if L == 'en' %}en_US{% else %}ja_JP{% endif %}">
 <meta name="application-name" content="{{ site.title }}">
-<link rel="canonical" href="{{ site.url }}/">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" hreflang="ja" href="{{ site.url }}/">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "{{ site.title }}",
-  "alternateName": ["25楽園 資料集", "#25楽園"],
+  "alternateName": ["25楽園 資料集", "#25楽園", "25 Rakuen Archive"],
   "url": "{{ site.url }}/",
-  "inLanguage": "ja"
+  "inLanguage": ["ja", "en"]
 }
 </script>
 <meta name="theme-color" content="#0f0d13">
@@ -31,20 +35,14 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="ページ内メニュー">
+<nav class="nav" aria-label="{{ ui.nav_aria }}">
   <div class="wrap">
     <a class="brand" href="#top"><span>#</span>25楽園</a>
     <ul>
-      <li><a class="l" href="#about">作品概要</a></li>
-      <li><a class="l" href="#howto">遊び方</a></li>
-      <li><a class="l" href="#world">世界観</a></li>
-      <li><a class="l" href="#timeline">年表</a></li>
-      <li><a class="l" href="#characters">キャラクター</a></li>
-      <li><a class="l" href="#story">物語</a></li>
-      <li><a class="l" href="#relations">相関図</a></li>
-      <li><a class="l" href="#glossary">用語</a></li>
-      <li><a class="l" href="#sources">資料・予定</a></li>
+      {% assign ids = "about,howto,world,timeline,characters,story,relations,glossary,sources" | split: "," %}{% assign E = site.data.en %}{% assign anyhidden = false %}{% for id in ids %}{% assign show = true %}{% if L == 'en' %}{% if id == 'timeline' or id == 'story' or id == 'relations' or id == 'glossary' %}{% unless E[id].translated %}{% assign show = false %}{% endunless %}{% elsif id == 'sources' %}{% unless E.schedule.translated or E.sources.translated %}{% assign show = false %}{% endunless %}{% endif %}{% endif %}{% unless show %}{% assign anyhidden = true %}{% endunless %}{% if show %}<li><a class="l" href="#{{ id }}">{{ ui.nav[forloop.index0] }}</a></li>
+      {% endif %}{% endfor %}{% if anyhidden %}<li><a class="l" href="#more">More</a></li>{% endif %}
     </ul>
+    <a class="lang" href="{{ ui.switch_url | relative_url }}" hreflang="{% if L == 'en' %}ja{% else %}en{% endif %}">{{ ui.switch_label }}</a>
   </div>
 </nav>
 
@@ -53,26 +51,26 @@
 <footer>
   <div class="wrap foot">
     <div class="foot-about">
-      <div class="foot-title"><span>#</span>25楽園 資料集</div>
-      {% capture footer_text %}{% include text/footer.md %}{% endcapture %}{{ footer_text | markdownify }}
+      <div class="foot-title"><span>#</span>{{ ui.foot_title }}</div>
+      {% capture ja %}{% include text/footer.md %}{% endcapture %}{% capture en %}{% include text/en/footer.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L quiet="1" %}
     </div>
     <div class="foot-links">
-      <h4>原作</h4>
+      <h4>{{ ui.foot_orig }}</h4>
       <dl>
-        <dt>原作者</dt><dd>野良犬アンタッチャブル<span class="muted">(サークル Re:ROCHICA)</span></dd>
+        <dt>{{ ui.foot_author }}</dt><dd>{{ ui.foot_author_name }}<span class="muted">{{ ui.foot_circle }}</span></dd>
         <dt>X</dt><dd><a href="https://x.com/norainu_unt" target="_blank" rel="noopener">@norainu_unt</a></dd>
         <dt>pixiv</dt><dd><a href="https://www.pixiv.net/users/130712400" target="_blank" rel="noopener">野良犬アンタッチャブル</a></dd>
-        <dt>タグ</dt><dd><a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></dd>
+        <dt>{{ ui.foot_tag }}</dt><dd><a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></dd>
       </dl>
-      <h4>このサイト</h4>
+      <h4>{{ ui.foot_site }}</h4>
       <dl>
-        <dt>編集</dt><dd><a href="https://github.com/25rakuen/25rakuen.github.io" target="_blank" rel="noopener">GitHub</a>(編集の手順は<a href="https://github.com/25rakuen/25rakuen.github.io/wiki" target="_blank" rel="noopener">Wiki</a>に)</dd>
+        <dt>{{ ui.foot_edit }}</dt><dd><a href="https://github.com/25rakuen/25rakuen.github.io" target="_blank" rel="noopener">GitHub</a>{{ ui.foot_edit_note }}</dd>
       </dl>
     </div>
   </div>
 </footer>
 
-<a href="#top" class="totop" id="totop" aria-label="ページの先頭へ">↑</a>
+<a href="#top" class="totop" id="totop" aria-label="{{ ui.totop }}">↑</a>
 <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
 </body>
 </html>

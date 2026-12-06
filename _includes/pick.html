@@ -1,0 +1,5 @@
+{% comment %}
+  文章(.md)を日本語版・英語版で出し分ける部品。
+  英語版で、英語のファイルにまだ「<!-- untranslated -->」が残っていれば、
+  id があるときは日本語版へのリンクの一行を、ないときは日本語を出します。
+{% endcomment %}{% assign __t = include.ja %}{% assign __fb = false %}{% if include.L == 'en' %}{% if include.en contains '<!-- untranslated -->' %}{% assign __fb = true %}{% else %}{% assign __t = include.en %}{% endif %}{% endif %}{% if __fb and include.id %}{% include untr.html id=include.id %}{% else %}{{ __t | markdownify }}{% endif %}

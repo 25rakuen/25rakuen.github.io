@@ -1,0 +1,246 @@
+{% comment %}
+  トップページの中身(日本語版・英語版で共通)。
+  日本語版は index.html、英語版は en/index.html から呼び出されます。
+  英語版では _data/en と _includes/text/en を使い、まだ訳していない部分は日本語を出します。
+{% endcomment %}{% assign L = include.lang | default: 'ja' %}{% assign ui = site.data.ui[L] %}{% assign D = site.data %}{% assign E = site.data.en %}
+{% assign hero = D.hero %}{% assign howto = D.howto %}{% assign world = D.world %}{% assign timeline = D.timeline %}{% assign story = D.story %}{% assign relations = D.relations %}{% assign glossary = D.glossary %}{% assign schedule = D.schedule %}
+{% assign hero_fb = false %}{% assign howto_fb = false %}{% assign world_fb = false %}{% assign timeline_fb = false %}{% assign story_fb = false %}{% assign relations_fb = false %}{% assign glossary_fb = false %}{% assign schedule_fb = false %}{% assign subs_fb = false %}{% assign sources = D.sources %}{% assign sources_fb = false %}{% assign srcsec_fb = false %}
+{% if L == 'en' %}
+  {% if E.hero.translated %}{% assign hero = E.hero %}{% else %}{% assign hero_fb = true %}{% endif %}
+  {% if E.howto.translated %}{% assign howto = E.howto %}{% else %}{% assign howto_fb = true %}{% endif %}
+  {% if E.world.translated %}{% assign world = E.world %}{% else %}{% assign world_fb = true %}{% endif %}
+  {% if E.timeline.translated %}{% assign timeline = E.timeline.items %}{% else %}{% assign timeline_fb = true %}{% endif %}
+  {% if E.story.translated %}{% assign story = E.story %}{% else %}{% assign story_fb = true %}{% endif %}
+  {% if E.relations.translated %}{% assign relations = E.relations.items %}{% else %}{% assign relations_fb = true %}{% endif %}
+  {% if E.glossary.translated %}{% assign glossary = E.glossary %}{% else %}{% assign glossary_fb = true %}{% endif %}
+  {% if E.schedule.translated %}{% assign schedule = E.schedule.items %}{% else %}{% assign schedule_fb = true %}{% endif %}
+  {% if E.sources.translated %}{% assign sources = E.sources.items %}{% else %}{% assign sources_fb = true %}{% endif %}
+  {% if schedule_fb and sources_fb %}{% assign srcsec_fb = true %}{% endif %}
+  {% unless E.subcharacters.translated %}{% assign subs_fb = true %}{% endunless %}
+{% endif %}
+{% assign n = 0 %}
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">{{ ui.kicker }}</div>
+      <h1><span class="hash">#</span>25楽園</h1>
+      <p class="tagline">{{ ui.tagline }}</p>
+      <p class="tagline" style="font-size:clamp(17px,2.4vw,22px);color:var(--text-2)">{{ ui.tagline2 }}</p>
+      {% capture ja %}{% include text/hero.md %}{% endcapture %}{% capture en %}{% include text/en/hero.md %}{% endcapture %}<div class="lede">{% include pick.html ja=ja en=en L=L id="top" %}</div>
+      <div class="chips">
+        {% for c in hero.chips %}<span class="chip">{{ c }}</span>{% endfor %}
+      </div>
+    </div>
+    <aside class="dossier" aria-label="{{ ui.dossier_aria }}">
+      <dl>
+        {% for d in hero.dossier %}<dt>{{ d.label }}</dt><dd>{{ d.value }}{% if d.sub %}<br><span class="muted" style="font-size:13px">{{ d.sub }}</span>{% endif %}{% if d.note %} <span class="spec">{{ d.note }}</span>{% endif %}</dd>
+        {% endfor %}
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 作品概要 -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.about_h }}</h2><span class="sub">{{ ui.about_sub }}</span></div>
+    <div class="grid-2 about-grid">
+      <div class="synopsis">
+        {% capture ja %}{% include text/synopsis.md %}{% endcapture %}{% capture en %}{% include text/en/synopsis.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="about" %}
+      </div>
+      <div class="card cast">
+        <h4>{{ ui.cast_h }}</h4>
+        <ul>
+          {% for c in D.characters %}{% assign e = nil %}{% if L == 'en' and E.characters.translated %}{% assign e = E.characters.items | where: "id", c.id | first %}{% endif %}<li><a href="#{{ c.id }}"><i style="background:{{ c.color }}"></i>{% if e %}{{ e.name }}{% else %}{{ c.name }}{% endif %}</a><span>{% if e %}{{ e.cast }}{% else %}{{ c.cast }}{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 遊び方 -->
+<section id="howto">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.howto_h }}</h2><span class="sub">{{ ui.howto_sub }}</span></div>
+    {% if howto_fb %}{% include untr.html id="howto" %}{% else %}
+    <div class="grid-2">
+      <div>{% capture ja %}{% include text/howto.md %}{% endcapture %}{% capture en %}{% include text/en/howto.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="howto" %}</div>
+      <div>
+        <blockquote class="quote">{{ howto.quote }}<cite>{{ howto.quote_cite }}</cite></blockquote>
+        <div class="card">
+          <h4>{{ howto.card_title }}</h4>
+          <p class="muted" style="margin:0">{{ howto.card_text }}</p>
+        </div>
+      </div>
+    </div>
+    <h3>{{ ui.ways_h }}</h3>
+    <div class="grid-3">
+      {% for w in howto.ways %}<div class="card"><h4>{{ w.title }}</h4><p class="muted">{{ w.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {% endfor %}
+    </div>{% endif %}
+  </div>
+</section>
+
+<!-- 03 世界観 -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.world_h }}</h2><span class="sub">{{ ui.world_sub }}</span></div>
+    {% capture ja %}{% include text/world.md %}{% endcapture %}{% capture en %}{% include text/en/world.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="world" %}
+    {% if world_fb %}<div style="margin-top:22px">{% include untr.html id="world" %}</div>{% else %}
+    <div class="place" style="margin-top:22px">
+      {% for p in world.places %}<div class="card"><h4>{{ p.title }}</h4><p class="muted">{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {% endfor %}
+    </div>
+
+    <h3>{{ ui.classes_h }}</h3>
+    <div class="class-list">
+      {% for c in world.classes %}<div class="class">
+        <div class="rank">{{ c.name }}<small>{{ c.sub }}</small></div>
+        <div>{{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+          {% if c.points %}<ul>{% for pt in c.points %}<li>{{ pt | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h3>{{ ui.rules_h }} <span class="badge" style="color:var(--accent)">{{ ui.rules_badge }}</span></h3>
+    <p class="muted" style="font-size:15px">{{ ui.rules_note }}</p>
+    <ol class="rules">
+      {% for r in world.rules %}<li>{{ r }}</li>
+      {% endfor %}
+    </ol>{% endif %}
+  </div>
+</section>
+
+{% unless L == 'en' and timeline_fb %}<!-- 04 年表 -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.timeline_h }}</h2><span class="sub">{{ ui.timeline_sub }}</span></div>
+    {% if timeline_fb %}{% include untr.html id="timeline" %}{% else %}
+    <p class="muted" style="font-size:15px">{{ ui.timeline_note }}</p>
+    <div class="legend" role="group" aria-label="{{ ui.timeline_aria }}">
+      <button class="filter" data-k="policy" aria-pressed="true"><i style="background:var(--policy)"></i>{{ ui.k_policy }}</button>
+      <button class="filter" data-k="pop" aria-pressed="true"><i style="background:var(--pop)"></i>{{ ui.k_pop }}</button>
+      <button class="filter" data-k="incident" aria-pressed="true"><i style="background:var(--incident)"></i>{{ ui.k_incident }}</button>
+    </div>
+    <ol class="tl" id="tl">
+      {% for era in timeline %}
+      <li class="era" aria-hidden="true">― {{ era.era }}</li>
+      {% for e in era.events %}
+      {% if e.label %}{% assign lbl = e.label %}{% elsif e.kind == 'policy' %}{% assign lbl = ui.k_policy_s %}{% elsif e.kind == 'pop' %}{% assign lbl = ui.k_pop_s %}{% else %}{% assign lbl = ui.k_incident_s %}{% endif %}
+      <li data-k="{{ e.kind }}"{% if e.now %} class="now"{% endif %}><span class="yr">{{ e.year }}</span><div class="ev"><span class="k">{{ lbl }}</span>{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if e.note %}<br><span class="muted" style="font-size:14px">{{ e.note }}</span>{% endif %}</div></li>
+      {% endfor %}
+      {% endfor %}
+    </ol>{% endif %}
+  </div>
+</section>{% endunless %}
+
+<!-- 05 キャラクター -->
+<section id="characters">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.chars_h }}</h2><span class="sub">{{ ui.chars_sub }}</span></div>
+    <p class="muted" style="font-size:15px">{{ ui.tags_note }}</p>
+    <div class="chars">
+      {% for c in D.characters %}{% assign e = nil %}{% if L == 'en' and E.characters.translated %}{% assign e = E.characters.items | where: "id", c.id | first %}{% endif %}{% if L == 'en' and e == nil %}{% continue %}{% endif %}{% include character-card.html c=c e=e ui=ui %}{% endfor %}
+    </div>
+    {% unless L == 'en' and subs_fb %}<h3 style="margin-top:44px">{{ ui.subs_h }}</h3>
+    <div class="chars subs">
+      {% for c in D.subcharacters %}{% assign e = nil %}{% if L == 'en' and E.subcharacters.translated %}{% assign e = E.subcharacters.items | where: "id", c.id | first %}{% endif %}{% include character-card.html c=c e=e ui=ui %}{% endfor %}
+    </div>{% endunless %}
+  </div>
+</section>
+
+{% unless L == 'en' and story_fb %}<!-- 06 物語の構成 -->
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.story_h }}</h2><span class="sub">{{ ui.story_sub }}</span></div>
+    {% if story_fb %}{% include untr.html id="story" %}{% else %}
+    {% capture ja %}{% include text/story.md %}{% endcapture %}{% capture en %}{% include text/en/story.md %}{% endcapture %}<div class="muted" style="font-size:15px">{% include pick.html ja=ja en=en L=L id="story" %}</div>
+    <div class="grid-3" style="margin-top:18px">
+      {% for w in story.worlds %}<div class="card"><h4 style="color:{{ w.color }}">{{ w.name }}</h4><p class="muted">{{ w.text }}</p></div>
+      {% endfor %}
+    </div>
+    {% capture ja %}{% include text/prologue.md %}{% endcapture %}{% capture en %}{% include text/en/prologue.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="story" %}{% endif %}
+  </div>
+</section>{% endunless %}
+
+{% unless L == 'en' and relations_fb %}<!-- 07 人物相関図 -->
+<section id="relations">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.rel_h }}</h2><span class="sub">{{ ui.rel_sub }}</span></div>
+    {% if relations_fb %}{% include untr.html id="relations" %}{% else %}
+    <div class="rel-wrap noextra" id="relWrap">
+      <div class="rel-toolbar">
+        <div class="rel-key"><span><i></i>{{ ui.rel_official }}</span><span><i class="x"></i>{{ ui.rel_text }}</span></div>
+        <button class="filter" id="extraBtn" aria-pressed="false">{{ ui.rel_btn }}</button>
+      </div>
+      <div class="rel-scroll">{% include relations-diagram.html %}</div>
+      <p class="rel-hint">{{ ui.rel_hint }}</p>
+    </div>
+    <table class="rel-table">
+      <thead><tr><th>{{ ui.rel_cols[0] }}</th><th>{{ ui.rel_cols[1] }}</th><th>{{ ui.rel_cols[2] }}</th></tr></thead>
+      <tbody>
+        {% for r in relations %}<tr><td>{{ r.who }}</td><td>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td><td>{% for s in r.sources %}<span class="src {% if s.official %}o{% else %}t{% endif %}">{{ s.label }}</span> {% endfor %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>{% endif %}
+  </div>
+</section>{% endunless %}
+
+{% unless L == 'en' and glossary_fb %}<!-- 08 用語集 -->
+<section id="glossary">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.gloss_h }}</h2><span class="sub">{{ ui.gloss_sub }}</span></div>
+    {% if glossary_fb %}{% include untr.html id="glossary" %}{% else %}
+    <h3 style="margin-top:0">{{ ui.gloss_in }}</h3>
+    <dl class="gloss">
+      {% for g in glossary.in_world %}<div><dt>{{ g.term }}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% endfor %}
+    </dl>
+    <h3>{{ ui.gloss_meta }}</h3>
+    <dl class="gloss">
+      {% for g in glossary.meta %}<div><dt>{{ g.term }}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% endfor %}
+    </dl>{% endif %}
+  </div>
+</section>{% endunless %}
+
+{% unless L == 'en' and srcsec_fb %}<!-- 09 公開資料・今後の予定 -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.src_h }}</h2><span class="sub">{{ ui.src_sub }}</span></div>
+    <h3 style="margin-top:0">{{ ui.sched_h }}</h3>
+    {% if schedule_fb %}{% include untr.html id="sources" %}{% else %}
+    <ul class="sched">
+      {% for s in schedule %}<li><span class="when">{{ s.when }}</span><span>{{ s.text }}</span></li>
+      {% endfor %}
+    </ul>{% endif %}
+    <h3>{{ ui.docs_h }}</h3>
+    {% if sources_fb %}{% include untr.html id="sources" %}{% else %}
+    <p class="note">{{ ui.docs_note }}</p>
+    {% assign doc_types = site.data.ui.ja.doc_types %}
+    <div class="legend doc-filter" role="group" aria-label="{{ ui.docs_aria }}">
+      <button class="filter" data-t="all" aria-pressed="true">{{ ui.docs_all }}</button>
+      {% for t in doc_types %}<button class="filter" data-t="{{ t }}" aria-pressed="false">{{ ui.doc_types[forloop.index0] }}</button>{% endfor %}
+    </div>
+    {% assign docs = sources | sort: "date" %}
+    <ul class="docs">
+      {% for d in docs %}{% assign tlabel = d.type %}{% for t in doc_types %}{% if t == d.type %}{% assign tlabel = ui.doc_types[forloop.index0] %}{% endif %}{% endfor %}<li data-t="{{ d.type }}"><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ tlabel }}</span><span class="t">{{ d.title }}</span><span class="w">{{ d.where }} ↗</span></a></li>
+      {% endfor %}
+    </ul>{% endif %}
+  </div>
+</section>{% endunless %}
+
+{% if L == 'en' %}{% assign more = "" %}{% if timeline_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#timeline" hreflang="ja">{{ ui.timeline_h }}</a></li>{% endcapture %}{% endif %}{% if subs_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#characters" hreflang="ja">{{ ui.subs_h }}</a></li>{% endcapture %}{% endif %}{% if story_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#story" hreflang="ja">{{ ui.story_h }}</a></li>{% endcapture %}{% endif %}{% if relations_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#relations" hreflang="ja">{{ ui.rel_h }}</a></li>{% endcapture %}{% endif %}{% if glossary_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#glossary" hreflang="ja">{{ ui.gloss_h }}</a></li>{% endcapture %}{% endif %}{% if srcsec_fb %}{% capture more %}{{ more }}<li><a href="{{ '/' | relative_url }}#sources" hreflang="ja">{{ ui.src_h }}</a></li>{% endcapture %}{% endif %}{% if more != "" %}
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.more_h }}</h2><span class="sub">{{ ui.more_sub }}</span></div>
+    <p class="muted" style="font-size:15px">{{ ui.more_note }}</p>
+    <ul class="more-list">{{ more }}</ul>
+  </div>
+</section>
+{% endif %}{% endif %}
+</main>

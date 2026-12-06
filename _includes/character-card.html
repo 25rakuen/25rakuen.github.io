@@ -1,20 +1,23 @@
-{% assign c = include.c %}
+{% comment %}
+  キャラクターのカード。c は日本語版のデータ、e は英語版のデータ(英語版で訳があるときだけ)。
+  英語版のカードは、e に書いてある項目だけを出します。
+{% endcomment %}{% assign c = include.c %}{% assign e = include.e %}{% assign ui = include.ui %}{% if e %}{% assign v = e %}{% else %}{% assign v = c %}{% endif %}
 <article class="char{% if c.main %} main{% endif %}" style="--c:{{ c.color }}" id="{{ c.id }}">
   <div class="top">
     <div class="mono-av" aria-hidden="true">{{ c.avatar }}</div>
     <div>
-      <div class="role">{{ c.role }}</div>
-      <h3>{{ c.name }}</h3>
-      <div class="romaji">{{ c.romaji }}</div>
+      <div class="role">{{ v.role | default: c.role }}</div>
+      <h3>{{ v.name | default: c.name }}</h3>
+      <div class="romaji">{% if e %}{{ c.name }}{% else %}{{ c.romaji }}{% endif %}</div>
     </div>
   </div>
-  {% if c.line %}<p class="line{% if c.line_style == 'kill' %} kill{% endif %}">{{ c.line }}</p>{% endif %}
-  {% if c.stats %}<div class="stats">{% for s in c.stats %}<div><span>{{ s.label }}</span><b>{{ s.value }}</b></div>{% endfor %}</div>{% endif %}
+  {% if v.line %}<p class="line{% if c.line_style == 'kill' %} kill{% endif %}">{{ v.line }}</p>{% endif %}
+  {% if v.stats %}<div class="stats">{% for s in v.stats %}<div><span>{{ s.label }}</span><b>{{ s.value }}</b></div>{% endfor %}</div>{% endif %}
   {% if c.tags %}<div class="tags">{% for t in c.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
-  {% if c.points %}<ul class="pts">{% for p in c.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
-  {% if c.details %}<details class="memo"><summary>{{ c.details_title }}</summary><ul class="pts">{% for p in c.details %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul></details>{% endif %}
-  {% if c.likes or c.dislikes %}<div class="lk">
-    <div><h5>好きなもの</h5>{{ c.likes }}</div>
-    <div><h5>嫌いなもの</h5>{{ c.dislikes }}</div>
+  {% if v.points %}<ul class="pts">{% for p in v.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+  {% if v.details %}<details class="memo"><summary>{{ v.details_title }}</summary><ul class="pts">{% for p in v.details %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul></details>{% endif %}
+  {% if v.likes or v.dislikes %}<div class="lk">
+    <div><h5>{{ ui.likes }}</h5>{{ v.likes }}</div>
+    <div><h5>{{ ui.dislikes }}</h5>{{ v.dislikes }}</div>
   </div>{% endif %}
 </article>

@@ -1,0 +1,93 @@
+# 英語版:メインキャラクター(基本情報だけ)
+# id は日本語版の _data/characters.yml と同じものを書きます。
+# ここに書いた項目だけが英語版のカードに出ます(色・アイコン・#タグは日本語版のものを使います)。
+translated: true
+items:
+  - id: nagi
+    name: "Watanabe Shangri-La Nagi"
+    role: "Protagonist"
+    cast: "The protagonist, a girl everyone can't help loving"
+    line: "The protagonist of this story, living in a pastel-colored world."
+    stats:
+      - label: "Age"
+        value: "16"
+      - label: "Height"
+        value: "152 cm"
+      - label: "School"
+        value: "St. Universe Academy"
+      - label: "Roots"
+        value: "One-quarter Filipino"
+    points:
+      - "Fluffy blonde hair with pink tips, and blue eyes."
+      - "People fall for her on their own, and she has no idea why."
+
+  - id: zero
+    name: "Yamada Zero"
+    role: "Hunter"
+    cast: "The 【Kariudo】 (Hunter) sent to kill Nagi"
+    line: "Came to kill Nagi."
+    stats:
+      - label: "Age"
+        value: "16"
+      - label: "Height"
+        value: "156 cm"
+      - label: "Class"
+        value: "Class 3 Citizen"
+      - label: "Weapon"
+        value: "Kunai (with a cat charm)"
+    points:
+      - "Long, braided black hair, yellow eyes, and a scar across her face."
+      - "Loves food and is always hungry. Bleeds a lot."
+
+  - id: hakujitsu
+    name: "Wase Hakujitsu"
+    role: "Disciplinary Committee"
+    cast: "Disciplinary committee member who practices kendo"
+    stats:
+      - label: "Height"
+        value: "168 cm"
+      - label: "Affiliation"
+        value: "Disciplinary Committee, Kendo"
+    points:
+      - "Navy bob and orange eyes. A power-type fighter."
+      - "Sakura's childhood friend and girlfriend."
+
+  - id: sakura
+    name: "Akemutsu Sakura"
+    role: "Disciplinary Committee"
+    cast: "Disciplinary committee member, Hakujitsu's girlfriend"
+    stats:
+      - label: "Height"
+        value: "163 cm"
+      - label: "Affiliation"
+        value: "Disciplinary Committee"
+      - label: "Class"
+        value: "From a Class 1 Citizen family"
+    points:
+      - "Long orange hair with a ribbon, and blue eyes."
+      - "Speaks like a refined young lady. Her father is a powerful government official."
+
+  - id: miss-m
+    name: "Miss M"
+    role: "School Doctor"
+    cast: "School doctor and genius hacker"
+    stats:
+      - label: "Age"
+        value: "32"
+      - label: "Height"
+        value: "165 cm"
+      - label: "Affiliation"
+        value: "St. Universe Academy infirmary"
+    points:
+      - "Hair in a bun, glasses, and a white coat. A heavy smoker."
+      - "Claims to have seen everything."
+
+  - id: basement
+    name: "The ●● in the Basement"
+    role: "The Girl in the Basement"
+    cast: "A girl who appears in rumors"
+    stats:
+      - label: "Looks"
+        value: "About 10 years old"
+    points:
+      - "Messy red hair and jagged teeth."
