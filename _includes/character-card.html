@@ -1,0 +1,20 @@
+{% assign c = include.c %}
+<article class="char{% if c.main %} main{% endif %}" style="--c:{{ c.color }}" id="{{ c.id }}">
+  <div class="top">
+    <div class="mono-av" aria-hidden="true">{{ c.avatar }}</div>
+    <div>
+      <div class="role">{{ c.role }}</div>
+      <h3>{{ c.name }}</h3>
+      <div class="romaji">{{ c.romaji }}</div>
+    </div>
+  </div>
+  {% if c.line %}<p class="line{% if c.line_style == 'kill' %} kill{% endif %}">{{ c.line }}</p>{% endif %}
+  {% if c.stats %}<div class="stats">{% for s in c.stats %}<div><span>{{ s.label }}</span><b>{{ s.value }}</b></div>{% endfor %}</div>{% endif %}
+  {% if c.tags %}<div class="tags">{% for t in c.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+  {% if c.points %}<ul class="pts">{% for p in c.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+  {% if c.details %}<details class="memo"><summary>{{ c.details_title }}</summary><ul class="pts">{% for p in c.details %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul></details>{% endif %}
+  {% if c.likes or c.dislikes %}<div class="lk">
+    <div><h5>好きなもの</h5>{{ c.likes }}</div>
+    <div><h5>嫌いなもの</h5>{{ c.dislikes }}</div>
+  </div>{% endif %}
+</article>

@@ -1,0 +1,108 @@
+# 作中年表
+# kind(種類)は次の3つから選びます:
+#   policy   … 政策・制度(青)
+#   pop      … 人口・社会の動向(緑)
+#   incident … 事件・転換点(ピンク)
+# label を書くと、種類の横の小さな文字を変えられます(書かなければ自動)。
+# now: true をつけると、「物語の現在」として強調されます。
+
+- era: "楽園の誕生"
+  events:
+    - year: 1999
+      kind: policy
+      text: "**人類存続庁** 設立"
+    - year: 2000
+      kind: incident
+      label: "転換"
+      text: "立川改め、**不立川特区**に。通称【**楽園実験**】開始"
+    - year: 2000
+      kind: pop
+      text: "18歳の健康な男女が集められる(**第一世代**)"
+    - year: 2000
+      kind: policy
+      text: "子づくり推進キャンペーン(tachipay 100,000ポイント配布)"
+    - year: 2004
+      kind: pop
+      text: "出生率 5年連続増加傾向"
+    - year: 2005
+      kind: policy
+      text: "幼稚園〜大学の無償化(特区内に限る)/子育て応援キャンペーン(tachipay 10,000ポイント配布)"
+    - year: 2009
+      kind: pop
+      text: "出生率 10年連続増加傾向"
+    - year: 2010
+      kind: policy
+      text: "住居などにおける税金の全額免除"
+    - year: 2016
+      kind: pop
+      text: "**第二世代**誕生(第一次ベビーブーム)"
+    - year: 2020
+      kind: policy
+      text: "既存の学校の合併により**聖ユニバース学院**(共学)設立"
+    - year: 2021
+      kind: policy
+      text: "特区内の消費税の廃止"
+    - year: 2022
+      kind: policy
+      text: "特区内の全ての納税義務の免除"
+
+- era: "停滞と閉鎖"
+  events:
+    - year: 2028
+      kind: pop
+      text: "無気力な個体が増加しはじめる。出生率やや低下"
+    - year: 2029
+      kind: policy
+      text: "娯楽への助成金が投入される"
+    - year: 2032
+      kind: pop
+      text: "出生率 5年連続減少傾向"
+    - year: 2034
+      kind: incident
+      text: "【**立飛の反乱**】が起こる。事実上、特区外への出入りが制限される"
+    - year: 2034
+      kind: policy
+      text: "子づくり推進キャンペーン第2弾(tachipay 162,000ポイント配布)"
+    - year: 2035
+      kind: incident
+      label: "転換"
+      text: "【**不立川特区における情報制限条例**】施行。特区内は外部と遮断されたイントラネットのみ使用可に"
+    - year: 2036
+      kind: pop
+      text: "**第三世代**誕生(第二次ベビーブーム)。出生率はややマイナス"
+    - year: 2037
+      kind: incident
+      label: "転換"
+      text: "【**世代交代交配の義務化**】"
+    - year: 2038
+      kind: policy
+      text: "聖ユニバース学院が男子校・女子高キャンパスに別れる"
+    - year: 2040
+      kind: policy
+      text: "教科書の内容の大幅改定"
+
+- era: "崩壊の兆し"
+  events:
+    - year: 2042
+      kind: pop
+      text: "学級崩壊が増加しはじめる。人口マイナス"
+    - year: 2043
+      kind: policy
+      text: "医療用大麻などが一部規制緩和される"
+    - year: 2046
+      kind: pop
+      text: "病気・異常行動の個体が増加しはじめる"
+    - year: 2047
+      kind: pop
+      text: "ダウナー系・アッパー系ともに違法薬物の検挙率が増える"
+    - year: 2048
+      kind: pop
+      text: "自殺率の増加が5年連続上昇。人口は大きくマイナスに/(会議)"
+    - year: 2049
+      kind: policy
+      text: "(会議)"
+    - year: 2050
+      kind: incident
+      now: true
+      text: "**特区内に数名の【狩人】が投入される**"
+      note: "物語の「現在」はこのあたりとみられる(第一世代はこの年に68歳)。"

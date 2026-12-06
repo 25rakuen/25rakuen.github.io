@@ -1,0 +1,34 @@
+(function(){
+  // timeline filters
+  var btns = document.querySelectorAll('.legend .filter');
+  var items = document.querySelectorAll('#tl > li[data-k]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      var on = {};
+      btns.forEach(function(x){ on[x.dataset.k] = x.getAttribute('aria-pressed') === 'true'; });
+      items.forEach(function(li){ li.classList.toggle('hide', !on[li.dataset.k]); });
+    });
+  });
+
+  // relation extra toggle
+  var eb = document.getElementById('extraBtn'), rw = document.getElementById('relWrap');
+  eb.addEventListener('click', function(){
+    var p = eb.getAttribute('aria-pressed') === 'true';
+    eb.setAttribute('aria-pressed', p ? 'false' : 'true');
+    rw.classList.toggle('noextra', p);
+  });
+
+  // nav highlight + to-top
+  var links = document.querySelectorAll('.nav a.l');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  var tt = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY + 90, cur = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+    tt.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();

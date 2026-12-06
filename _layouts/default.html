@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.og_description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta name="application-name" content="{{ site.title }}">
+<link rel="canonical" href="{{ site.url }}/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.title }}",
+  "alternateName": ["25楽園 資料集", "#25楽園"],
+  "url": "{{ site.url }}/",
+  "inLanguage": "ja"
+}
+</script>
+<meta name="theme-color" content="#0f0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d13'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23ec5a8c' font-family='serif' font-weight='700'%3E25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+<nav class="nav" aria-label="ページ内メニュー">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>#</span>25楽園</a>
+    <ul>
+      <li><a class="l" href="#about">作品概要</a></li>
+      <li><a class="l" href="#howto">遊び方</a></li>
+      <li><a class="l" href="#world">世界観</a></li>
+      <li><a class="l" href="#timeline">年表</a></li>
+      <li><a class="l" href="#characters">キャラクター</a></li>
+      <li><a class="l" href="#story">物語</a></li>
+      <li><a class="l" href="#relations">相関図</a></li>
+      <li><a class="l" href="#glossary">用語</a></li>
+      <li><a class="l" href="#sources">資料・予定</a></li>
+    </ul>
+  </div>
+</nav>
+
+{{ content }}
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>このサイトについて</h4>
+      {% capture footer_text %}{% include text/footer.md %}{% endcapture %}{{ footer_text | markdownify }}
+    </div>
+    <div>
+      <h4>原作</h4>
+      <p>野良犬アンタッチャブル(サークル Re:ROCHICA)<br>
+        X:<a href="https://x.com/norainu_unt" target="_blank" rel="noopener">@norainu_unt</a><br>
+        pixiv:<a href="https://www.pixiv.net/users/130712400" target="_blank" rel="noopener">野良犬アンタッチャブル</a><br>
+        ハッシュタグ:<a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></p>
+      <p class="note">このサイトの編集は <a href="https://github.com/25rakuen/25rakuen.github.io" target="_blank" rel="noopener">GitHub</a> で行っています。</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="totop" id="totop" aria-label="ページの先頭へ">↑</a>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

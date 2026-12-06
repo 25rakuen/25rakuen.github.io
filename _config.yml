@@ -1,6 +1,6 @@
 # #25楽園 資料集 — GitHub Pages(Jekyll)設定
 title: "#25楽園 資料集"
-description: "進行型シェアード・ワールドの創作百合「#25楽園」の非公式資料集"
+description: "進行型シェアード・ワールドの創作百合「#25楽園」の非公式資料集。作品の概要、世界観、年表、キャラクター、物語の構成をまとめています。"
 url: "https://25rakuen.github.io"
 baseurl: ""
 lang: ja
@@ -9,9 +9,22 @@ lang: ja
 plugins:
   - jekyll-sitemap
 
+# サイトとして公開しないファイル
+exclude:
+  - README.md
+
 # Search Consoleの確認用ファイルはサイトマップに載せない
 defaults:
   - scope:
       path: "google8cf03ec250a3924b.html"
     values:
       sitemap: false
+
+# SNSでシェアしたときの説明文
+og_description: "楽園×恋×狂気。恋が全てを狂わせる――#25楽園の世界観・年表・キャラクターをまとめた非公式資料集。"
+
+# Markdownの変換設定
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
