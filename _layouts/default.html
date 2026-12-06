@@ -51,18 +51,23 @@
 {{ content }}
 
 <footer>
-  <div class="wrap">
-    <div>
-      <h4>このサイトについて</h4>
+  <div class="wrap foot">
+    <div class="foot-about">
+      <div class="foot-title"><span>#</span>25楽園 資料集</div>
       {% capture footer_text %}{% include text/footer.md %}{% endcapture %}{{ footer_text | markdownify }}
     </div>
-    <div>
+    <div class="foot-links">
       <h4>原作</h4>
-      <p>野良犬アンタッチャブル(サークル Re:ROCHICA)<br>
-        X:<a href="https://x.com/norainu_unt" target="_blank" rel="noopener">@norainu_unt</a><br>
-        pixiv:<a href="https://www.pixiv.net/users/130712400" target="_blank" rel="noopener">野良犬アンタッチャブル</a><br>
-        ハッシュタグ:<a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></p>
-      <p class="note">このサイトの編集は <a href="https://github.com/25rakuen/25rakuen.github.io" target="_blank" rel="noopener">GitHub</a> で行っています。</p>
+      <dl>
+        <dt>原作者</dt><dd>野良犬アンタッチャブル<span class="muted">(サークル Re:ROCHICA)</span></dd>
+        <dt>X</dt><dd><a href="https://x.com/norainu_unt" target="_blank" rel="noopener">@norainu_unt</a></dd>
+        <dt>pixiv</dt><dd><a href="https://www.pixiv.net/users/130712400" target="_blank" rel="noopener">野良犬アンタッチャブル</a></dd>
+        <dt>タグ</dt><dd><a href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&f=live" target="_blank" rel="noopener">#25楽園</a></dd>
+      </dl>
+      <h4>このサイト</h4>
+      <dl>
+        <dt>編集</dt><dd><a href="https://github.com/25rakuen/25rakuen.github.io" target="_blank" rel="noopener">GitHub</a>(編集の手順はREADMEに)</dd>
+      </dl>
     </div>
   </div>
 </footer>

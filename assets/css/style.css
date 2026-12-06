@@ -201,7 +201,7 @@ p{margin:0 0 1em}
 details.memo{margin:2px 0 12px;background:var(--bg-2);border-radius:8px;padding:8px 12px}
 details.memo summary{cursor:pointer;font-size:14px;color:var(--text-2)}
 details.memo[open] summary{margin-bottom:6px}
-@media (max-width:560px){
+
 /* ---------- relations ---------- */
 .rel-wrap{background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:16px}
 .rel-wrap svg{display:block;width:100%;height:auto}
@@ -230,33 +230,48 @@ svg .extra{transition:opacity .25s}
 .src.t{color:#ff9cbe;border:1px solid rgba(236,90,140,.5)}
 
 /* ---------- glossary / docs ---------- */
-.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;margin:0}
-.gloss div{border-bottom:1px solid var(--line-soft);padding:12px 0}
-.gloss dt{font-family:var(--serif);font-weight:700;font-size:17px}
-.gloss dd{margin:2px 0 0;color:var(--text-2);font-size:15px}
-.docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.docs a{display:flex;gap:12px;align-items:baseline;padding:11px 14px;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;color:var(--text);text-decoration:none}
-.docs a:hover{border-color:var(--accent)}
-.docs .d{font-family:var(--mono);font-size:12px;color:var(--text-3);flex:none;width:44px}
-.docs .t{flex:1}
-.docs .w{font-size:12px;color:var(--text-3);flex:none}
+.gloss{margin:0;border-top:1px solid var(--line-soft)}
+.gloss div{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:13px 6px;border-bottom:1px solid var(--line-soft)}
+.gloss div:hover{background:rgba(255,255,255,.02)}
+.gloss dt{font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.6;color:var(--text)}
+.gloss dd{margin:0;color:var(--text-2);font-size:15px;line-height:1.75}
+.docs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.docs li.hide{display:none}
+.docs a{display:grid;grid-template-columns:52px 96px 1fr auto;gap:14px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line-soft);color:var(--text);text-decoration:none;font-size:15px}
+.docs a:hover{background:var(--panel)}
+.docs a:hover .t{color:var(--accent)}
+.docs .d{font-family:var(--mono);font-size:13px;color:var(--text-3)}
+.docs .ty{justify-self:start;font-size:12px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.docs li[data-t="小説"] .ty{color:#ff9cbe;border-color:rgba(236,90,140,.45)}
+.docs li[data-t="作中資料"] .ty{color:#e9c46a;border-color:rgba(233,196,106,.45)}
+.docs li[data-t="キャラクター"] .ty{color:#9ec5ff;border-color:rgba(127,176,240,.45)}
+.docs li[data-t="イラスト"] .ty{color:#9bd58a;border-color:rgba(155,213,138,.45)}
+.docs .w{font-size:12px;color:var(--text-3);white-space:nowrap}
 .sched{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .sched li{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;padding:12px 16px}
 .sched .when{font-family:var(--mono);font-size:14px;color:var(--accent)}
 
 /* ---------- footer ---------- */
-footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--line-soft);padding:36px 0 60px;color:var(--text-3);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
-footer h4{color:var(--text-2);margin:0 0 8px;font-size:14px}
+footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--line-soft);background:var(--bg-2);padding:44px 0 64px;color:var(--text-2);font-size:14px;line-height:1.8}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.foot-title{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--text);margin-bottom:12px}
+.foot-title span{color:var(--accent)}
+.foot-about p{margin:0 0 .8em;color:var(--text-3)}
+.foot-links h4{font-size:12px;font-family:var(--mono);letter-spacing:.12em;color:var(--text-3);margin:0 0 8px;font-weight:500}
+.foot-links dl{margin:0 0 22px;display:grid;grid-template-columns:64px 1fr;gap:6px 14px}
+.foot-links dt{color:var(--text-3)}
+.foot-links dd{margin:0;color:var(--text)}
+.foot-links .muted{font-size:12px;margin-left:4px}
 .totop{position:fixed;right:18px;bottom:18px;z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text-2);display:grid;place-items:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.show{opacity:1;pointer-events:auto}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr;padding-top:48px;gap:30px}
-  .grid-2,.grid-3,.place,.chars,.gloss,.docs,.rules{grid-template-columns:1fr}
+  .grid-2,.grid-3,.place,.chars,.rules{grid-template-columns:1fr}
+  .gloss div{grid-template-columns:170px 1fr;gap:16px}
   .char.main{grid-column:auto}
-  footer .wrap{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
@@ -277,5 +292,9 @@ footer h4{color:var(--text-2);margin:0 0 8px;font-size:14px}
   .rel-table tr{border-bottom:1px solid var(--line-soft);padding:12px 0}
   .rel-table td{border:0;padding:2px 0}
   .rel-table td:first-child{white-space:normal;color:var(--accent)}
+  .gloss div{grid-template-columns:1fr;gap:2px;padding:12px 2px}
+  .docs a{grid-template-columns:auto auto 1fr;gap:4px 10px;padding:12px 4px}
+  .docs .t{grid-column:1/-1;order:3}
+  .docs .w{justify-self:end}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

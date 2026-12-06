@@ -32,3 +32,16 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 })();
+
+// 公開資料の絞り込み
+(function(){
+  var btns = document.querySelectorAll('.doc-filter .filter');
+  var items = document.querySelectorAll('.docs li[data-t]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var t = b.dataset.t;
+      items.forEach(function(li){ li.classList.toggle('hide', t !== 'all' && li.dataset.t !== t); });
+    });
+  });
+})();

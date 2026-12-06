@@ -198,9 +198,15 @@ layout: default
       {% endfor %}
     </ul>
     <h3>公開資料(原作者の投稿)</h3>
-    <p class="note">X・pixiv・BOOTHで公開された主な資料。</p>
+    <p class="note">X・pixiv・BOOTHで公開された主な資料。種類で絞り込める。</p>
+    {% assign doc_types = "設定,作中資料,小説,キャラクター,イラスト,お知らせ" | split: "," %}
+    <div class="legend doc-filter" role="group" aria-label="資料の絞り込み">
+      <button class="filter" data-t="all" aria-pressed="true">すべて</button>
+      {% for t in doc_types %}<button class="filter" data-t="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+    {% assign docs = site.data.sources | sort: "date" %}
     <ul class="docs">
-      {% for d in site.data.sources %}<li><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="t">{{ d.title }}</span><span class="w">{{ d.where }}</span></a></li>
+      {% for d in docs %}<li data-t="{{ d.type }}"><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ d.type }}</span><span class="t">{{ d.title }}</span><span class="w">{{ d.where }} ↗</span></a></li>
       {% endfor %}
     </ul>
   </div>
