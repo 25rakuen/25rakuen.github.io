@@ -8,3 +8,10 @@ lang: ja
 # sitemap.xml を自動生成するプラグイン(GitHub Pages標準対応)
 plugins:
   - jekyll-sitemap
+
+# Search Consoleの確認用ファイルはサイトマップに載せない
+defaults:
+  - scope:
+      path: "google8cf03ec250a3924b.html"
+    values:
+      sitemap: false
