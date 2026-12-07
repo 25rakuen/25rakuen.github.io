@@ -4,7 +4,7 @@
 translated: true
 items:
   - id: nagi
-    name: "Watanabe Shangri-La Nagi"
+    name: "WATANABE Shangri-La Nagi"
     role: "Protagonist"
     cast: "The protagonist, a girl everyone can't help loving"
     line: "The protagonist of this story, living in a pastel-colored world."
@@ -22,7 +22,7 @@ items:
       - "People fall for her on their own, and she has no idea why."
 
   - id: zero
-    name: "Yamada Zero"
+    name: "YAMADA Zero"
     role: "Hunter"
     cast: "The 【Kariudo】 (Hunter) sent to kill Nagi"
     line: "Came to kill Nagi."
@@ -40,7 +40,7 @@ items:
       - "Loves food and is always hungry. Bleeds a lot."
 
   - id: hakujitsu
-    name: "Wase Hakujitsu"
+    name: "WASE Hakujitsu"
     role: "Disciplinary Committee"
     cast: "Disciplinary committee member who practices kendo"
     stats:
@@ -53,7 +53,7 @@ items:
       - "Sakura's childhood friend and girlfriend."
 
   - id: sakura
-    name: "Akemutsu Sakura"
+    name: "AKEMUTSU Sakura"
     role: "Disciplinary Committee"
     cast: "Disciplinary committee member, Hakujitsu's girlfriend"
     stats:
