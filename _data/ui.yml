@@ -79,6 +79,8 @@ ja:
   foot_edit: "編集"
   foot_edit_note: "(編集の手順は<a href=\"https://github.com/25rakuen/25rakuen.github.io/wiki\" target=\"_blank\" rel=\"noopener\">Wiki</a>に)"
   img_credit: "イラスト:野良犬アンタッチャブル(元の投稿を開く)"
+  og_image: "/assets/img/og-ja.jpg"
+  og_image_alt: "#25楽園 資料集。原作者のティザーイラスト「楽園と恋と狂気。」と、作品名・キャッチコピー"
   legal_aria: "権利とライセンス"
   legal: ["作品 ©野良犬アンタッチャブル・Re:ROCHICA", "このサイトの文章・データ: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja\" target=\"_blank\" rel=\"noopener license\">CC BY-NC-SA 4.0</a>(作品の画像は除く)", "サイトのコード: <a href=\"https://github.com/25rakuen/25rakuen.github.io/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a>"]
   totop: "ページの先頭へ"
@@ -160,6 +162,8 @@ en:
   foot_edit: "Edit"
   foot_edit_note: " (how to edit: <a href=\"https://github.com/25rakuen/25rakuen.github.io/wiki\" target=\"_blank\" rel=\"noopener\">Wiki</a>)"
   img_credit: "Illustration: 野良犬アンタッチャブル (open the original post)"
+  og_image: "/assets/img/og-en.jpg"
+  og_image_alt: "#25楽園 Archive, English edition. The author's teaser illustration with the title and tagline"
   legal_aria: "Rights and licenses"
   legal: ["Original work ©野良犬アンタッチャブル・Re:ROCHICA", "Text and data on this site: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\" target=\"_blank\" rel=\"noopener license\">CC BY-NC-SA 4.0</a> (excluding images of the work)", "Site code: <a href=\"https://github.com/25rakuen/25rakuen.github.io/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a>"]
   totop: "Back to top"
