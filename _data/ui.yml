@@ -10,7 +10,7 @@ ja:
   switch_url: "/en/"
   nav_aria: "ページ内メニュー"
   nav: ["作品概要", "遊び方", "世界観", "年表", "キャラクター", "物語", "相関図", "用語", "資料・予定"]
-  kicker: "Unofficial Archive — 非公式資料集"
+  kicker: "Unofficial Archive — 原作者の許可を得た非公式資料集"
   tagline: "「恋が全てを狂わせる」"
   tagline2: "楽園<em>×</em>恋<em>×</em>狂気。"
   dossier_aria: "作品データ"
@@ -78,6 +78,9 @@ ja:
   foot_site: "このサイト"
   foot_edit: "編集"
   foot_edit_note: "(編集の手順は<a href=\"https://github.com/25rakuen/25rakuen.github.io/wiki\" target=\"_blank\" rel=\"noopener\">Wiki</a>に)"
+  img_credit: "イラスト:野良犬アンタッチャブル(元の投稿を開く)"
+  legal_aria: "権利とライセンス"
+  legal: ["作品 ©野良犬アンタッチャブル・Re:ROCHICA", "このサイトの文章・データ: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja\" target=\"_blank\" rel=\"noopener license\">CC BY-NC-SA 4.0</a>(作品の画像は除く)", "サイトのコード: <a href=\"https://github.com/25rakuen/25rakuen.github.io/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a>"]
   totop: "ページの先頭へ"
 
 en:
@@ -89,7 +92,7 @@ en:
   switch_url: "/"
   nav_aria: "Page menu"
   nav: ["Overview", "How to enjoy", "Setting", "Timeline", "Characters", "Story", "Relations", "Glossary", "Sources"]
-  kicker: "Unofficial Archive — English edition"
+  kicker: "Unofficial Archive — run with the author's permission"
   tagline: "“Love Drives Everything Mad”"
   tagline2: "Paradise <em>×</em> Love <em>×</em> Madness."
   dossier_aria: "Work data"
@@ -156,4 +159,7 @@ en:
   foot_site: "This site"
   foot_edit: "Edit"
   foot_edit_note: " (how to edit: <a href=\"https://github.com/25rakuen/25rakuen.github.io/wiki\" target=\"_blank\" rel=\"noopener\">Wiki</a>)"
+  img_credit: "Illustration: 野良犬アンタッチャブル (open the original post)"
+  legal_aria: "Rights and licenses"
+  legal: ["Original work ©野良犬アンタッチャブル・Re:ROCHICA", "Text and data on this site: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\" target=\"_blank\" rel=\"noopener license\">CC BY-NC-SA 4.0</a> (excluding images of the work)", "Site code: <a href=\"https://github.com/25rakuen/25rakuen.github.io/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a>"]
   totop: "Back to top"

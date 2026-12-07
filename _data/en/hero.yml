@@ -25,3 +25,11 @@ dossier:
     value: "Until the end of Nov 2029 (the author-led period)"
   - label: "Status"
     value: "Prologue in production (aiming for December release)"
+
+visual:
+  image: "/assets/img/key-nagi-zero.jpg"
+  alt: "Character introduction illustration of Watanabe Shangri-La Nagi and Yamada Zero"
+  credit: "Illustration: 野良犬アンタッチャブル (from the character introduction)"
+  credit_url: "https://x.com/norainu_unt/status/2118260739744174577"
+  link_label: "Basic setting materials for Nagi and Zero (BOOTH, free, in Japanese)"
+  link_url: "https://santouka.booth.pm/items/9217431"

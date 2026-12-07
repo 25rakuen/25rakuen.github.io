@@ -4,7 +4,7 @@
 {% endcomment %}{% assign c = include.c %}{% assign e = include.e %}{% assign ui = include.ui %}{% if e %}{% assign v = e %}{% else %}{% assign v = c %}{% endif %}
 <article class="char{% if c.main %} main{% endif %}" style="--c:{{ c.color }}" id="{{ c.id }}">
   <div class="top">
-    <div class="mono-av" aria-hidden="true">{{ c.avatar }}</div>
+    {% if c.image %}<a class="mono-av has-img" href="{{ c.image_source }}" target="_blank" rel="noopener" title="{{ ui.img_credit }}"><img src="{{ c.image | relative_url }}" alt="" loading="lazy" width="120" height="120"></a>{% else %}<div class="mono-av" aria-hidden="true">{{ c.avatar }}</div>{% endif %}
     <div>
       <div class="role">{{ v.role | default: c.role }}</div>
       <h3>{{ v.name | default: c.name }}</h3>

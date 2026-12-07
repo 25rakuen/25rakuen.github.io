@@ -31,12 +31,18 @@
         {% for c in hero.chips %}<span class="chip">{{ c }}</span>{% endfor %}
       </div>
     </div>
+    <div class="hero-side">
+    {% if hero.visual %}<figure class="key">
+      <a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="781" height="977"></a>
+      <figcaption><a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener">{{ hero.visual.credit }} ↗</a>{% if hero.visual.link_url %}<a class="key-link" href="{{ hero.visual.link_url }}" target="_blank" rel="noopener">{{ hero.visual.link_label }} ↗</a>{% endif %}</figcaption>
+    </figure>{% endif %}
     <aside class="dossier" aria-label="{{ ui.dossier_aria }}">
       <dl>
         {% for d in hero.dossier %}<dt>{{ d.label }}</dt><dd>{{ d.value }}{% if d.sub %}<br><span class="muted" style="font-size:13px">{{ d.sub }}</span>{% endif %}{% if d.note %} <span class="spec">{{ d.note }}</span>{% endif %}</dd>
         {% endfor %}
       </dl>
     </aside>
+    </div>
   </div>
 </header>
 

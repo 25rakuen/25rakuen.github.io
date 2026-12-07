@@ -1,6 +1,7 @@
 # メインキャラクター
 # 項目の説明:
 #   id        … ページ内リンク用の英字(変えないでください)
+#   image / image_source … 顔の画像(assets/img に置く)と、その出典の投稿のURL
 #   main: true … 横幅いっぱいの大きなカードになります
 #   color     … カードの色(#から始まる色コード)
 #   avatar    … 丸いアイコンに入れる1文字
@@ -13,6 +14,8 @@
 #   likes / dislikes … 好きなもの・嫌いなもの
 
 - id: nagi
+  image: "/assets/img/face-nagi.jpg"
+  image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   main: true
   name: "渡辺・シャングリラ・凪"
   romaji: "WATANABE SHANGRI-LA NAGI"
@@ -43,6 +46,8 @@
   dislikes: "虫全般"
 
 - id: zero
+  image: "/assets/img/face-zero.jpg"
+  image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   main: true
   name: "山田ゼロ"
   romaji: "YAMADA ZERO"
@@ -82,6 +87,8 @@
   dislikes: "空腹、寒いところ、ドライヤー"
 
 - id: hakujitsu
+  image: "/assets/img/face-hakujitsu.jpg"
+  image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   name: "早生白日"
   romaji: "WASE HAKUJITU"
   role: "Disciplinary Committee"
@@ -105,6 +112,8 @@
   dislikes: "無駄なもの"
 
 - id: sakura
+  image: "/assets/img/face-sakura.jpg"
+  image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   name: "明六サクラ"
   romaji: "AKEMUTSU SAKURA"
   role: "Disciplinary Committee"
@@ -128,6 +137,8 @@
     - "白日とサクラは、家・国・男女の役割に悩む「一般誌/青年誌」の世界観で生きている。"
 
 - id: miss-m
+  image: "/assets/img/face-miss-m.jpg"
+  image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   name: "ミス・M"
   romaji: "MISS M"
   role: "School Doctor / 保健医"

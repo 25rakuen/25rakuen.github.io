@@ -306,3 +306,16 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
 .untr{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;color:var(--text-3, var(--text-2));font-size:13px}
 :lang(en) .dossier::before{content:"FILE No.25 — Observation Log"}
 .more-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:14px 0 0}.more-list a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none}.more-list a:hover{border-color:var(--accent)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--text-2);font-size:13px}.foot-legal a{color:inherit}
+
+/* ---------- images (author's illustrations) ---------- */
+.hero-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.key{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.key img{display:block;width:100%;height:250px;object-fit:cover;object-position:50% 22%}
+.key figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 12px;background:var(--bg);font-size:12px}
+.key figcaption a{color:var(--text-2);text-decoration:none}
+.key figcaption a:hover{color:var(--text)}
+.key figcaption .key-link{color:var(--accent)}
+.mono-av.has-img{padding:0;overflow:hidden;background:#fff}
+.mono-av.has-img img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .wrap{align-items:center}
