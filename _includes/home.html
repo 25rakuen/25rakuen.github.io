@@ -33,7 +33,8 @@
     </div>
     {% if hero.visual %}<figure class="key">
       <a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="781" height="1103"></a>
-      <figcaption><a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener">{{ hero.visual.credit }} ↗</a>{% if hero.visual.link_url %}<a class="key-link" href="{{ hero.visual.link_url }}" target="_blank" rel="noopener">{{ hero.visual.link_label }} ↗</a>{% endif %}</figcaption>
+      <figcaption><a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener">{{ hero.visual.credit }} ↗</a></figcaption>
+      {% if hero.visual.link_url %}<a class="key-cta" href="{{ hero.visual.link_url }}" target="_blank" rel="noopener"><span class="key-cta-sub">{{ hero.visual.link_sub }}</span><span class="key-cta-main">{{ hero.visual.link_label }}</span><span class="key-cta-arrow" aria-hidden="true">→</span></a>{% endif %}
     </figure>{% endif %}
     <aside class="dossier" aria-label="{{ ui.dossier_aria }}">
       <dl>
