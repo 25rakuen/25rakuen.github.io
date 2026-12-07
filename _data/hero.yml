@@ -13,7 +13,7 @@ dossier:
     value: "野良犬アンタッチャブル"
     sub: "サークル Re:ROCHICA"
   - label: "形式"
-    value: "コミック・小説・SNS資料の多メディア展開"
+    value: "コミック・小説・SNS資料の多メディア縦断"
   - label: "舞台"
     value: "不立川特区/聖ユニバース学院"
   - label: "時代"
@@ -28,9 +28,9 @@ dossier:
 
 # トップの画像(原作者のイラスト。出典の投稿へのリンクを必ず付けます)
 visual:
-  image: "/assets/img/key-nagi-zero.jpg"
-  alt: "渡辺・シャングリラ・凪と山田ゼロのキャラクター紹介イラスト"
-  credit: "イラスト:野良犬アンタッチャブル(キャラクター紹介より)"
-  credit_url: "https://x.com/norainu_unt/status/2118260739744174577"
+  image: "/assets/img/key-teaser.jpg"
+  alt: "ティザーイラスト「楽園と恋と狂気。」:路地裏で座り込む凪と、血を流して立つゼロ"
+  credit: "ティザーイラスト:野良犬アンタッチャブル"
+  credit_url: "https://x.com/norainu_unt/status/2118252837864177913"
   link_label: "凪とゼロの基本設定資料(BOOTH・無料)"
   link_url: "https://santouka.booth.pm/items/9217431"

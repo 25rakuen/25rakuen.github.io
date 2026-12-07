@@ -27,9 +27,9 @@ dossier:
     value: "Prologue in production (aiming for December release)"
 
 visual:
-  image: "/assets/img/key-nagi-zero.jpg"
-  alt: "Character introduction illustration of Watanabe Shangri-La Nagi and Yamada Zero"
-  credit: "Illustration: 野良犬アンタッチャブル (from the character introduction)"
-  credit_url: "https://x.com/norainu_unt/status/2118260739744174577"
-  link_label: "Basic setting materials for Nagi and Zero (BOOTH, free, in Japanese)"
+  image: "/assets/img/key-teaser.jpg"
+  alt: "Teaser illustration: Nagi sitting in a back alley and Zero standing over her, bleeding"
+  credit: "Teaser by 野良犬アンタッチャブル"
+  credit_url: "https://x.com/norainu_unt/status/2118252837864177913"
+  link_label: "Nagi & Zero setting materials (BOOTH, free, Japanese)"
   link_url: "https://santouka.booth.pm/items/9217431"
