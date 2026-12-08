@@ -95,10 +95,7 @@ items:
         text: "ダウナー系・アッパー系ともに違法薬物の検挙率が増える"
       - year: 2048
         kind: pop
-        text: "自殺率が5年連続で上昇。人口は大きくマイナスに/(会議)"
-      - year: 2049
-        kind: policy
-        text: "(会議)"
+        text: "自殺率が5年連続で上昇。人口は大きくマイナスに"
       - year: 2050
         kind: incident
         now: true
