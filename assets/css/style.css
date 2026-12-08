@@ -333,7 +333,7 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
 .key-cta-main{display:block;margin-top:2px;font-size:15px;font-weight:700;line-height:1.4}
 .key-cta-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--accent)}
 
-/* ---------- content notice / sensitive (R-18) toggle ---------- */
+/* ---------- content notice / sensitive (R-18G) toggle ---------- */
 .notice{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(236,90,140,.06);padding:18px 0}
 .notice-h{margin:0 0 6px;font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.06em}
 .notice-body p{margin:0;font-size:14px;line-height:1.8;color:var(--text-2)}

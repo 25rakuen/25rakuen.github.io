@@ -15,7 +15,7 @@
   {% if v.stats %}<div class="stats">{% for s in v.stats %}<div><span>{{ s.label }}</span><b>{{ s.value }}</b></div>{% endfor %}</div>{% endif %}
   {% if c.tags %}<div class="tags">{% for t in c.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
   {% if v.points %}<ul class="pts">{% for p in v.points %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
-  {% if v.points_sensitive %}<ul class="pts sens">{% for p in v.points_sensitive %}<li><span class="sens-badge">R-18</span>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+  {% if v.points_sensitive %}<ul class="pts sens">{% for p in v.points_sensitive %}<li><span class="sens-badge">R-18G</span>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
   {% if v.details %}<details class="memo"><summary>{{ v.details_title }}</summary><ul class="pts">{% for p in v.details %}<li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul></details>{% endif %}
   {% if v.likes or v.dislikes %}<div class="lk">
     <div><h5>{{ ui.likes }}</h5>{{ v.likes }}</div>

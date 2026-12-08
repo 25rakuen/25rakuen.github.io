@@ -46,7 +46,7 @@
   });
 })();
 
-/* R-18 related information: hidden by default, remembered per browser */
+/* R-18G related information: hidden by default, remembered per browser */
 (function(){
   var btn = document.getElementById('sensBtn'); if (!btn) return;
   var cnt = document.getElementById('sensCount'), n = document.querySelectorAll('.sens').length;
