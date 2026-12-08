@@ -32,9 +32,12 @@
       </div>
     </div>
     {% if hero.visual %}<figure class="key">
-      <a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="660" height="440"></a>
+      <a class="qc" href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener" aria-label="{{ hero.visual.credit }}">
+        <span class="qc-head"><span class="qc-av" aria-hidden="true">野</span><span class="qc-who"><b>{{ hero.visual.source_name }}</b><small>{{ hero.visual.source_handle }} · {{ hero.visual.source_date }}</small></span><span class="qc-where">{{ hero.visual.source_where }} ↗</span></span>
+        <span class="qc-text">{{ hero.visual.source_text }}</span>
+        <span class="qc-img"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="645" height="490"></span><span class="qc-badge">{{ hero.visual.crop_note }} ↗</span>
+      </a>
       {% if hero.visual.caption %}<p class="key-caption">{{ hero.visual.caption }}{% if hero.visual.caption_sub %}<span>{{ hero.visual.caption_sub }}</span>{% endif %}</p>{% endif %}
-      <figcaption><a href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener">{{ hero.visual.credit }} ↗</a></figcaption>
       {% if hero.visual.link_url %}<a class="key-cta" href="{{ hero.visual.link_url }}" target="_blank" rel="noopener"><span class="key-cta-sub">{{ hero.visual.link_sub }}</span><span class="key-cta-main">{{ hero.visual.link_label }}</span><span class="key-cta-arrow" aria-hidden="true">→</span></a>{% endif %}
     </figure>{% endif %}
     <aside class="dossier" aria-label="{{ ui.dossier_aria }}">

@@ -335,6 +335,21 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
 .key-cta-main{display:block;margin-top:2px;font-size:15px;font-weight:700;line-height:1.4}
 .key-cta-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--accent)}
 
+
+/* quoted-post card around the teaser */
+.qc{display:block;text-align:left;text-decoration:none;color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 12px 10px;transition:border-color .2s,background .2s}
+.qc:hover{border-color:var(--accent);background:rgba(236,90,140,.06)}
+.qc-head{display:flex;align-items:center;gap:8px}
+.qc-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:700;font-size:14px}
+.qc-who{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.qc-who b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-who small{font-size:11px;color:var(--text-2)}
+.qc-where{margin-left:auto;font-size:11px;color:var(--text-2);white-space:nowrap}
+.qc-text{display:block;margin:8px 0;font-size:13px;line-height:1.6;color:var(--text)}
+.qc-img{position:relative;display:block;border-radius:8px;overflow:hidden}
+.qc-img img{display:block;width:100%;height:auto;box-shadow:none;border-radius:0}
+.qc-badge{display:block;margin-top:6px;font-size:11px;color:var(--text-2);text-align:right}
+
 /* ---------- content notice / sensitive (R-18G) toggle ---------- */
 .notice{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(236,90,140,.06);padding:18px 0}
 .notice-h{margin:0 0 6px;font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.06em}
