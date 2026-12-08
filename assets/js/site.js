@@ -45,3 +45,22 @@
     });
   });
 })();
+
+/* R-18 related information: hidden by default, remembered per browser */
+(function(){
+  var btn = document.getElementById('sensBtn'); if (!btn) return;
+  var cnt = document.getElementById('sensCount'), n = document.querySelectorAll('.sens').length;
+  if (cnt) cnt.textContent = n ? cnt.dataset.count.replace('N', n) : cnt.dataset.none;
+  var root = document.documentElement;
+  function set(on){
+    root.classList.toggle('show-sens', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? btn.dataset.on : btn.dataset.off;
+  }
+  var saved = false; try { saved = localStorage.getItem('25rakuen-sens') === '1'; } catch(e) {}
+  set(saved);
+  btn.addEventListener('click', function(){
+    var on = !root.classList.contains('show-sens'); set(on);
+    try { localStorage.setItem('25rakuen-sens', on ? '1' : '0'); } catch(e) {}
+  });
+})();

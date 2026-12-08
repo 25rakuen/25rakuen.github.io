@@ -45,6 +45,14 @@
   </div>
 </header>
 
+<aside class="notice" id="notice" aria-label="{{ ui.notice_h }}">
+  <div class="wrap">
+    <p class="notice-h">{{ ui.notice_h }}</p>
+    <div class="notice-body"><p>{{ ui.notice_text }}</p></div>
+    <div class="notice-ctl"><button class="filter" id="sensBtn" aria-pressed="false" data-on="{{ ui.sens_hide }}" data-off="{{ ui.sens_show }}">{{ ui.sens_show }}</button><span class="muted" id="sensCount" data-count="{{ ui.sens_count }}" data-none="{{ ui.sens_none }}"></span></div>
+  </div>
+</aside>
+
 <main>
 
 <!-- 01 作品概要 -->
@@ -96,7 +104,7 @@
     {% capture ja %}{% include text/world.md %}{% endcapture %}{% capture en %}{% include text/en/world.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="world" %}
     {% if world_fb %}<div style="margin-top:22px">{% include untr.html id="world" %}</div>{% else %}
     <div class="place" style="margin-top:22px">
-      {% for p in world.places %}<div class="card"><h4>{{ p.title }}</h4><p class="muted">{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {% for p in world.places %}<div class="card{% if p.sensitive %} sens{% endif %}"><h4>{{ p.title }}{% if p.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</h4><p class="muted">{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
       {% endfor %}
     </div>
 
@@ -136,7 +144,7 @@
       <li class="era" aria-hidden="true">― {{ era.era }}</li>
       {% for e in era.events %}
       {% if e.label %}{% assign lbl = e.label %}{% elsif e.kind == 'policy' %}{% assign lbl = ui.k_policy_s %}{% elsif e.kind == 'pop' %}{% assign lbl = ui.k_pop_s %}{% else %}{% assign lbl = ui.k_incident_s %}{% endif %}
-      <li data-k="{{ e.kind }}"{% if e.now %} class="now"{% endif %}><span class="yr">{{ e.year }}</span><div class="ev"><span class="k">{{ lbl }}</span>{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if e.note %}<br><span class="muted" style="font-size:14px">{{ e.note }}</span>{% endif %}</div></li>
+      <li data-k="{{ e.kind }}" class="{% if e.now %}now{% endif %}{% if e.sensitive %} sens{% endif %}"><span class="yr">{{ e.year }}</span><div class="ev"><span class="k">{{ lbl }}</span>{% if e.sensitive %}<span class="sens-badge">R-18</span>{% endif %}{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if e.note %}<br><span class="muted" style="font-size:14px">{{ e.note }}</span>{% endif %}</div></li>
       {% endfor %}
       {% endfor %}
     </ol>{% endif %}
@@ -188,7 +196,7 @@
     <table class="rel-table">
       <thead><tr><th>{{ ui.rel_cols[0] }}</th><th>{{ ui.rel_cols[1] }}</th><th>{{ ui.rel_cols[2] }}</th></tr></thead>
       <tbody>
-        {% for r in relations %}<tr><td>{{ r.who }}</td><td>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td><td>{% for s in r.sources %}<span class="src {% if s.official %}o{% else %}t{% endif %}">{{ s.label }}</span> {% endfor %}</td></tr>
+        {% for r in relations %}<tr{% if r.sensitive %} class="sens"{% endif %}><td>{{ r.who }}{% if r.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</td><td>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td><td>{% for s in r.sources %}<span class="src {% if s.official %}o{% else %}t{% endif %}">{{ s.label }}</span> {% endfor %}</td></tr>
         {% endfor %}
       </tbody>
     </table>{% endif %}
@@ -202,12 +210,12 @@
     {% if glossary_fb %}{% include untr.html id="glossary" %}{% else %}
     <h3 style="margin-top:0">{{ ui.gloss_in }}</h3>
     <dl class="gloss">
-      {% for g in glossary.in_world %}<div><dt>{{ g.term }}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% for g in glossary.in_world %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term }}{% if g.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
       {% endfor %}
     </dl>
     <h3>{{ ui.gloss_meta }}</h3>
     <dl class="gloss">
-      {% for g in glossary.meta %}<div><dt>{{ g.term }}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% for g in glossary.meta %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term }}{% if g.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
       {% endfor %}
     </dl>{% endif %}
   </div>
@@ -220,7 +228,7 @@
     <h3 style="margin-top:0">{{ ui.sched_h }}</h3>
     {% if schedule_fb %}{% include untr.html id="sources" %}{% else %}
     <ul class="sched">
-      {% for s in schedule %}<li><span class="when">{{ s.when }}</span><span>{{ s.text }}</span></li>
+      {% for s in schedule %}<li{% if s.sensitive %} class="sens"{% endif %}><span class="when">{{ s.when }}</span><span>{{ s.text }}{% if s.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</span></li>
       {% endfor %}
     </ul>{% endif %}
     <h3>{{ ui.docs_h }}</h3>
@@ -233,7 +241,7 @@
     </div>
     {% assign docs = sources | sort: "date" %}
     <ul class="docs">
-      {% for d in docs %}{% assign tlabel = d.type %}{% for t in doc_types %}{% if t == d.type %}{% assign tlabel = ui.doc_types[forloop.index0] %}{% endif %}{% endfor %}<li data-t="{{ d.type }}"><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ tlabel }}</span><span class="t">{{ d.title }}</span><span class="w">{{ d.where }} ↗</span></a></li>
+      {% for d in docs %}{% assign tlabel = d.type %}{% for t in doc_types %}{% if t == d.type %}{% assign tlabel = ui.doc_types[forloop.index0] %}{% endif %}{% endfor %}<li data-t="{{ d.type }}"{% if d.sensitive %} class="sens"{% endif %}><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ tlabel }}</span><span class="t">{{ d.title }}{% if d.sensitive %}<span class="sens-badge">R-18</span>{% endif %}</span><span class="w">{{ d.where }} ↗</span></a></li>
       {% endfor %}
     </ul>{% endif %}
   </div>

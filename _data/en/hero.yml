@@ -24,7 +24,7 @@ dossier:
   - label: "Period"
     value: "Until the end of Nov 2029 (the author-led period)"
   - label: "Status"
-    value: "Prologue in production (aiming for December release)"
+    value: "Prologue in production (aiming for December release; planned as R-18G)"
 
 visual:
   image: "/assets/img/key-teaser.jpg"
