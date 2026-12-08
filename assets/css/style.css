@@ -313,6 +313,8 @@ footer{position:relative;z-index:1;margin-top:90px;border-top:1px solid var(--li
 .hero h1{font-size:clamp(44px,6vw,84px)}
 .key{margin:0;text-align:center}
 .key img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.key-caption{margin:12px 0 0;font-family:var(--serif,inherit);font-size:14px;letter-spacing:.06em;color:var(--text);line-height:1.6}
+.key-caption span{display:block;font-size:12px;color:var(--accent);letter-spacing:.2em}
 .key figcaption{display:flex;flex-direction:column;gap:3px;margin-top:10px;font-size:12px;line-height:1.5}
 .key figcaption a{color:var(--text-2);text-decoration:none}
 .key figcaption a:hover{color:var(--text)}

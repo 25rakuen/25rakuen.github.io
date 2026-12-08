@@ -27,9 +27,11 @@ dossier:
     value: "Prologue in production (aiming for December release; planned as R-18G)"
 
 visual:
-  image: "/assets/img/key-teaser.jpg"
-  alt: "Teaser illustration: Nagi sitting in a back alley and Zero standing over her, bleeding"
-  credit: "Teaser by 野良犬アンタッチャブル"
+  image: "/assets/img/key-teaser-top.jpg"
+  alt: "Teaser illustration “Paradise, Love, and Madness.” (top part): Nagi looking up at Zero in a back alley at night"
+  caption: "A progressive shared-world<br>original yuri"
+  caption_sub: "Now in production"
+  credit: "Teaser (detail) by 野良犬アンタッチャブル"
   credit_url: "https://x.com/norainu_unt/status/2118252837864177913"
   link_label: "Official “Nagi & Zero” materials"
   link_sub: "Free on BOOTH (Japanese)"

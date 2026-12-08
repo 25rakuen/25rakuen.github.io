@@ -28,9 +28,11 @@ dossier:
 
 # トップの画像(原作者のイラスト。出典の投稿へのリンクを必ず付けます)
 visual:
-  image: "/assets/img/key-teaser.jpg"
-  alt: "ティザーイラスト「楽園と恋と狂気。」:路地裏で座り込む凪と、血を流して立つゼロ"
-  credit: "ティザーイラスト:野良犬アンタッチャブル"
+  image: "/assets/img/key-teaser-top.jpg"
+  alt: "ティザーイラスト「楽園と恋と狂気。」(上部):夜の路地裏で、凪がゼロを見上げている"
+  caption: "進行型シェアード・ワールド<br>オリジナル創作百合"
+  caption_sub: "鋭意製作中"
+  credit: "ティザーイラスト(一部):野良犬アンタッチャブル"
   credit_url: "https://x.com/norainu_unt/status/2118252837864177913"
   link_label: "公式設定資料「凪とゼロ」"
   link_sub: "BOOTHで無料配布中"
