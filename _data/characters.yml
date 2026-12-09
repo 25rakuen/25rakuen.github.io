@@ -52,7 +52,7 @@
   name: "山田ゼロ"
   romaji: "YAMADA ZERO"
   role: "Hunter / 狩人"
-  color: "#e8b93a"
+  color: "#e23b4a"
   avatar: "ゼ"
   cast: "凪を殺しに来た【狩人】"
   line: "凪を殺しに来た。"
@@ -73,6 +73,7 @@
     - "背中くらいまでの黒髪ロング(編み込み)、黄色い瞳、顔を横切る傷。オーバーサイズの猫耳パーカー、**赤い首輪**、赤ラインの黒セーラー、黒ソックス、黒ローファー。出べそ。"
     - "凪と対になる「**少年漫画**」(バトル、めし)の世界観を表すキャラ。ゼロには世界が「クソッタレで空腹と血のドブ」に見えている。"
     - "**やたら血を流す**。食べることが大好きで、いつも空腹。成長期に必要なカロリーをとれずガリガリで、アバラが少し浮いている。"
+    - "照れると耳まで赤くなる。やせっぽちだが、血の気は多い。"
     - "戦い方は暗器で急所を狙う、必要最小限のスタイル。瞬発力とスピードはあるが、持久力はない。"
     - "三つ編みは師匠ナターシャに教わった。素直で「チョロい」。好きな女の前ではカッコつけたい。"
     - "白日のことは「ケンドー野郎」と呼ぶ。"
@@ -92,7 +93,7 @@
   name: "早生白日"
   romaji: "WASE HAKUJITU"
   role: "Disciplinary Committee"
-  color: "#f08a3c"
+  color: "#4f7fe0"
   avatar: "白"
   cast: "風紀委員。剣道を修める"
   stats:
@@ -117,7 +118,7 @@
   name: "明六サクラ"
   romaji: "AKEMUTSU SAKURA"
   role: "Disciplinary Committee"
-  color: "#7fb0f0"
+  color: "#f08a3c"
   avatar: "桜"
   cast: "風紀委員。白日の恋人"
   stats:
@@ -142,7 +143,7 @@
   name: "ミス・M"
   romaji: "MISS M"
   role: "School Doctor / 保健医"
-  color: "#b9b0c2"
+  color: "#efc23f"
   avatar: "M"
   cast: "保健医。天才ハッカー"
   stats:
@@ -164,7 +165,7 @@
   name: "地下室の●●"
   romaji: "めあり?"
   role: "The Girl in the Basement"
-  color: "#e0524f"
+  color: "#f2efe9"
   avatar: "●"
   cast: "噂の中の少女"
   stats:

@@ -12,7 +12,7 @@ ja:
   nav: ["作品概要", "遊び方", "世界観", "年表", "キャラクター", "物語", "相関図", "用語", "資料・予定"]
   kicker: "Unofficial Archive — 原作者の許可を得た非公式資料集"
   tagline: "「恋が全てを狂わせる」"
-  tagline2: "楽園<em>×</em>恋<em>×</em>狂気。"
+  tagline2: "楽園<em>×</em>恋<em class='r'>×</em>狂気。"
   dossier_aria: "作品データ"
   untranslated: ""
   untranslated_link: ""
@@ -104,7 +104,7 @@ en:
   nav: ["Overview", "How to enjoy", "Setting", "Timeline", "Characters", "Story", "Relations", "Glossary", "Sources"]
   kicker: "Unofficial Archive — run with the author's permission"
   tagline: "“Love Drives Everything Mad”"
-  tagline2: "Paradise <em>×</em> Love <em>×</em> Madness."
+  tagline2: "Paradise <em>×</em> Love <em class='r'>×</em> Madness."
   dossier_aria: "Work data"
   untranslated: "This part is available only in Japanese for now."
   untranslated_link: "Read it on the Japanese site →"
