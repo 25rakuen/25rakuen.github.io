@@ -95,7 +95,7 @@
     </div>
     <h3>{{ ui.ways_h }}</h3>
     <div class="grid-3">
-      {% for w in howto.ways %}<div class="card"><h4>{{ w.title }}</h4><p class="muted">{{ w.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {% for w in howto.ways %}<div class="card"><h4>{{ w.title }}</h4><p class="muted">{{ w.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</p></div>
       {% endfor %}
     </div>{% endif %}
   </div>
@@ -108,7 +108,7 @@
     {% capture ja %}{% include text/world.md %}{% endcapture %}{% capture en %}{% include text/en/world.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="world" %}
     {% if world_fb %}<div style="margin-top:22px">{% include untr.html id="world" %}</div>{% else %}
     <div class="place" style="margin-top:22px">
-      {% for p in world.places %}<div class="card{% if p.sensitive %} sens{% endif %}"><h4>{{ p.title }}{% if p.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</h4><p class="muted">{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {% for p in world.places %}<div class="card{% if p.sensitive %} sens{% endif %}"><h4>{{ p.title }}{% if p.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</h4><p class="muted">{{ p.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</p></div>
       {% endfor %}
     </div>
 
@@ -116,8 +116,8 @@
     <div class="class-list">
       {% for c in world.classes %}<div class="class">
         <div class="rank">{{ c.name }}<small>{{ c.sub }}</small></div>
-        <div>{{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-          {% if c.points %}<ul>{% for pt in c.points %}<li>{{ pt | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
+        <div>{{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}
+          {% if c.points %}<ul>{% for pt in c.points %}<li>{{ pt | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</li>{% endfor %}</ul>{% endif %}
         </div>
       </div>
       {% endfor %}
@@ -126,7 +126,7 @@
     <h3>{{ ui.rules_h }} <span class="badge" style="color:var(--accent)">{{ ui.rules_badge }}</span></h3>
     <p class="muted" style="font-size:15px">{{ ui.rules_note }}</p>
     <ol class="rules">
-      {% for r in world.rules %}<li>{{ r }}</li>
+      {% for r in world.rules %}<li>{{ r | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</li>
       {% endfor %}
     </ol>{% endif %}
   </div>
@@ -148,7 +148,7 @@
       <li class="era" aria-hidden="true">― {{ era.era }}</li>
       {% for e in era.events %}
       {% if e.label %}{% assign lbl = e.label %}{% elsif e.kind == 'policy' %}{% assign lbl = ui.k_policy_s %}{% elsif e.kind == 'pop' %}{% assign lbl = ui.k_pop_s %}{% else %}{% assign lbl = ui.k_incident_s %}{% endif %}
-      <li data-k="{{ e.kind }}" class="{% if e.now %}now{% endif %}{% if e.sensitive %} sens{% endif %}"><span class="yr">{{ e.year }}</span><div class="ev"><span class="k">{{ lbl }}</span>{% if e.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if e.note %}<br><span class="muted" style="font-size:14px">{{ e.note }}</span>{% endif %}</div></li>
+      <li data-k="{{ e.kind }}" class="{% if e.now %}now{% endif %}{% if e.sensitive %} sens{% endif %}"><span class="yr">{{ e.year }}</span><div class="ev"><span class="k">{{ lbl }}</span>{% if e.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}{{ e.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}{% if e.note %}<br><span class="muted" style="font-size:14px">{{ e.note }}</span>{% endif %}</div></li>
       {% endfor %}
       {% endfor %}
     </ol>{% endif %}
@@ -200,7 +200,7 @@
     <table class="rel-table">
       <thead><tr><th>{{ ui.rel_cols[0] }}</th><th>{{ ui.rel_cols[1] }}</th><th>{{ ui.rel_cols[2] }}</th></tr></thead>
       <tbody>
-        {% for r in relations %}<tr{% if r.sensitive %} class="sens"{% endif %}><td>{{ r.who }}{% if r.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</td><td>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</td><td>{% for s in r.sources %}<span class="src {% if s.official %}o{% else %}t{% endif %}">{{ s.label }}</span> {% endfor %}</td></tr>
+        {% for r in relations %}<tr{% if r.sensitive %} class="sens"{% endif %}><td>{{ r.who }}{% if r.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</td><td>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</td><td>{% for s in r.sources %}<span class="src {% if s.official %}o{% else %}t{% endif %}">{{ s.label }}</span> {% endfor %}</td></tr>
         {% endfor %}
       </tbody>
     </table>{% endif %}
@@ -214,12 +214,12 @@
     {% if glossary_fb %}{% include untr.html id="glossary" %}{% else %}
     <h3 style="margin-top:0">{{ ui.gloss_in }}</h3>
     <dl class="gloss">
-      {% for g in glossary.in_world %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% for g in glossary.in_world %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</dd></div>
       {% endfor %}
     </dl>
     <h3>{{ ui.gloss_meta }}</h3>
     <dl class="gloss">
-      {% for g in glossary.meta %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>
+      {% for g in glossary.meta %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</dd></div>
       {% endfor %}
     </dl>{% endif %}
   </div>
