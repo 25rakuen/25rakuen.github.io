@@ -10,7 +10,7 @@ places:
   - title: "St. Universe Academy"
     text: "Circa 2020, this co-ed academy formed from a merger of existing schools. Later, in 2038, it was reorganized to have two separate campuses were established for boys and for girls. All of the main characters in this story are connected to St. Universe Academy in some way."
   - title: "Hunters"
-    text: "A number of assassins, chosen mainly from among Class 3 Citizens, were sent into the Special Zone in 2050. If any of them fail a mission, they will be disposed of. Zero Yamada is one of their number."
+    text: "A number of assassins, chosen mainly from among Class 3 Citizens, were sent into the Special Zone in 2050. If any of them fail a mission, they will be disposed of. Yamada Zero is one of their number."
   - title: "Life in the Year 2050"
     text: "Residents of the Special Zone are automatically issued **tachipay** points, in effect giving them a basic income. 80-90% of payments are made using these points, which can only be used within the Special Zone or elsewhere in the country. Many stores no longer accept paper money, and almost nobody uses it on a daily basis."
   - title: "Outside the Special Zone"
@@ -23,7 +23,7 @@ classes:
     sub: "The Elite"
     text: "People, such as politicians and high-income taxpayers, who are considered useful by the government. Some of them are exempt from taxation."
     points:
-      - "Sakura Akemutsu's father and his immediate relatives are Class 1 Citizens."
+      - "Akemutsu Sakura's father and his immediate relatives are Class 1 Citizens."
   - name: "Class 2 Citizens"
     sub: "Ordinary People"
     text: "The vast majority of the population have no special privileges, and are required to pay taxes."
@@ -33,15 +33,15 @@ classes:
     points:
       - "Class 3 Citizens who can work are forced to serve as personal attendants or labor at decontamination work; some are also secretly used to assassinate important targets. With their income taxed at a rate of over 80%, they are virtually slaves."
       - "As their location is monitored via GPS-equipped collars, some people derisively refer to them as the **Collared**."
-      - "Many Hunters are Class 3 Citizens (Zero Yamada is definitively known to be one.)"
+      - "Many Hunters are Class 3 Citizens (Yamada Zero is definitively known to be one.)"
       - "One role which Class 3 Citizens serve is to blunt the edges of social discontent by reminding the higher classes that things could always get worse for them."
 
 rules:
   - "There are no miracles"
   - "The dead cannot return to life"
   - "Everything affects everything in some way (The butterfly effect)"
-  - "Distinguish the objective from the subjective; consider things from each character's unique point of view"
-  - "The teller of each story must keep a few secrets to themselves"
+  - "Everyone has their own perspective, and inevitably arrives at their own interpretation of everything that happens. It's not a given that any two people will share the same thoughts"
+  - "The teller of each story doesn't say everything"
   - "Once words have been said, they cannot be unsaid"
   - "Amazing new technology doesn't appear out of nowhere"
   - "Addendum: Norainu, the original author, reserves the right to alter the fundamental setting"
