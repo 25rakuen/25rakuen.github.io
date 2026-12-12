@@ -24,7 +24,7 @@ items:
   - id: zero
     name: "Yamada Zero"
     role: "Hunter"
-    cast: "The 【Kariudo】 (Hunter) sent to kill Nagi"
+    cast: "The Hunter sent to kill Nagi"
     line: "Came to kill Nagi."
     stats:
       - label: "Age"
