@@ -561,7 +561,7 @@ html.srch-on{overflow:hidden}
 /* ---- 考察ボード:縮めて表示する紙・スマホ用の操作 ---- */
 .bd-stage{position:absolute;left:0;top:0;width:960px;transform-origin:0 0}
 .bd-card.sel{outline:3px solid var(--accent);outline-offset:3px}
-.bd-small .bd-card-btns{display:none}
+.bd-small .bd-card-btns{visibility:hidden}
 .bd-small .bd-chip::after{content:"";position:absolute;inset:calc(-18px / var(--k,1))}
 .hint-sp{display:none}
 .bd-sp .hint-pc{display:none}
