@@ -35,9 +35,9 @@ sitemap: false
         <label class="bd-chk"><input type="checkbox" id="bdShowDesc">人物の説明を表示</label><span class="bd-tools-r"><button type="button" id="bdShareBtn">共有リンク</button><button type="button" id="bdPng" class="main">画像を保存</button><button type="button" id="bdClear">全部消す</button></span>
       </div>
       <div class="bd-size" id="bdSize"><b>大きさ</b>
-        <label>文字<input type="range" min="0.8" max="2.6" step="0.1" data-k="t" aria-label="文字の大きさ"><output></output></label>
-        <label>画像<input type="range" min="0.8" max="2.6" step="0.1" data-k="a" aria-label="人物の画像の大きさ"><output></output></label>
-        <label>印<input type="range" min="0.8" max="2.6" step="0.1" data-k="m" aria-label="印の大きさ"><output></output></label>
+        <label>文字<input type="range" min="0.8" max="2.6" step="0.05" data-k="t" aria-label="文字の大きさ"><output></output></label>
+        <label>画像<input type="range" min="0.8" max="2.6" step="0.05" data-k="a" aria-label="人物の画像の大きさ"><output></output></label>
+        <label>印<input type="range" min="0.8" max="2.6" step="0.05" data-k="m" aria-label="印の大きさ"><output></output></label>
         <label>線<input type="range" min="2" max="16" step="1" data-k="w" aria-label="線の太さ"><output></output></label>
         <button type="button" id="bdSizeReset">はじめの大きさに戻す</button>
       </div>
@@ -78,7 +78,7 @@ sitemap: false
   var tab='char', linkFrom=null, cur=null;
 
   /* ---- 状態(読み込んだデータは必ず整える) ---- */
-  var SZ0={t:1.6,a:1.6,m:1.6,w:8};
+  var SZ0={t:1.15,a:1.4,m:1.2,w:8};
   function blank(){ return {title:'',desc:'',pos:'bottom',showDesc:false,sz:{t:SZ0.t,a:SZ0.a,m:SZ0.m,w:SZ0.w},cards:[],links:[],seq:1}; }
   function str(v,n){ return typeof v==='string'?v.slice(0,n):''; }
   function num(v,a,b){ v=+v; return isFinite(v)?Math.max(a,Math.min(b,v)):a; }
@@ -135,7 +135,7 @@ sitemap: false
   /* ---- 大きさ ---- */
   function applySize(){
     bd.style.setProperty('--t',S.sz.t); bd.style.setProperty('--a',S.sz.a); bd.style.setProperty('--m',S.sz.m);
-    [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ var k=i.dataset.k; i.value=S.sz[k]; i.nextElementSibling.textContent=k==='w'?S.sz.w+'px':'×'+(+S.sz[k]).toFixed(1); });
+    [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ var k=i.dataset.k; i.value=S.sz[k]; i.nextElementSibling.textContent=k==='w'?S.sz.w+'px':'×'+(+S.sz[k]).toFixed(2).replace(/0$/,''); var f=(i.value-i.min)/(i.max-i.min)*100; i.style.setProperty('--f',f+'%'); });
   }
   function fit(){ var W=bd.clientWidth; S.cards.forEach(function(c){ var el=cardEl(c.id); if(el&&c.x+el.offsetWidth>W){ c.x=Math.max(0,W-el.offsetWidth); el.style.left=c.x+'px'; } }); }
   [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ i.addEventListener('input',function(){ S.sz[i.dataset.k]=+i.value; applySize(); fit(); drawLines(); save(); }); });
@@ -283,15 +283,15 @@ sitemap: false
     closeEd();
     var x0=1e9,y0=1e9,x1=0,y1=0; S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; x0=Math.min(x0,c.x); y0=Math.min(y0,c.y); x1=Math.max(x1,c.x+el.offsetWidth); y1=Math.max(y1,c.y+el.offsetHeight); }); if(x0>x1){x0=0;y0=0;x1=600;y1=300;}
     var P=44, bw=x1-x0+P*2, bh=y1-y0+P*2, k=2, tmp=document.createElement('canvas').getContext('2d');
-    var T=S.sz.t, title=S.title.trim(), desc=S.desc.trim(), right=S.pos==='right'&&desc, th=title?Math.round(60*T):0, dw=0, dl=[], dh=0, DF=Math.round(15*T), DL=Math.round(DF*1.58);
+    var T=S.sz.t, title=S.title.trim(), desc=S.desc.trim(), right=S.pos==='right'&&desc, th=title?Math.round(84*T):0, dw=0, dl=[], dh=0, DF=Math.round(21*T), DL=Math.round(DF*1.58);
     tmp.font='400 '+DF+'px '+SANS;
-    if(desc){ if(right){ dw=Math.round(330*T); dl=wrapLines(tmp,desc,dw-64); dh=dl.length*DL+Math.round(50*T); } else { bw=Math.max(bw,720); dl=wrapLines(tmp,desc,bw-72); dh=dl.length*DL+Math.round(48*T); } }
+    if(desc){ if(right){ dw=Math.round(470*T); dl=wrapLines(tmp,desc,dw-64); dh=dl.length*DL+Math.round(70*T); } else { bw=Math.max(bw,720); dl=wrapLines(tmp,desc,bw-72); dh=dl.length*DL+Math.round(66*T); } }
     var used={}; S.links.forEach(function(l){ if(l.mk) used[l.mk]=1; if(l.d==='both'&&l.mk2) used[l.mk2]=1; });
-    var face=S.cards.some(function(c){return c.p;}), FF=Math.round(9.4*T), FL=Math.round(FF*1.7), fh=FL+20+(face?FL:0)+(Object.keys(used).length?FL:0);
+    var face=S.cards.some(function(c){return c.p;}), FF=Math.round(13*T), FL=Math.round(FF*1.7), fh=FL+20+(face?FL:0)+(Object.keys(used).length?FL:0);
     var W=Math.max(640,bw+dw), H=th+(right?Math.max(bh,dh):bh+dh)+fh;
     var cv=document.createElement('canvas'); cv.width=W*k; cv.height=H*k; var g=cv.getContext('2d'); g.scale(k,k);
     g.fillStyle='#120f17'; g.fillRect(0,0,W,H);
-    if(title){ var TF=Math.round(26*T); g.fillStyle='#ece6ef'; g.font='800 '+TF+'px '+SERIF; g.fillText(title,36,20+TF); g.fillStyle='#e23b4a'; g.fillRect(36,30+TF,Math.round(45*T),Math.max(3,Math.round(2.5*T))); }
+    if(title){ var TF=Math.round(36.5*T); g.fillStyle='#ece6ef'; g.font='800 '+TF+'px '+SERIF; g.fillText(title,36,20+TF); g.fillStyle='#e23b4a'; g.fillRect(36,30+TF,Math.round(62*T),Math.max(3,Math.round(3.5*T))); }
     g.save(); g.translate(P-x0,th+P-y0);
     S.links.forEach(function(l){ var col=COL[l.col]; segs(l).forEach(function(s){
       var LW=S.sz.w, a=Math.atan2(s.q.y-s.p.y,s.q.x-s.p.x), HL=4*LW, ex=s.arrow?s.q.x-Math.cos(a)*HL*0.6:s.q.x, ey=s.arrow?s.q.y-Math.sin(a)*HL*0.6:s.q.y;
