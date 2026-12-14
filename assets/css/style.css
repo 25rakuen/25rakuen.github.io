@@ -406,16 +406,12 @@ html.srch-on{overflow:hidden}
 .srch-in input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 
 /* ---------- 空白の記録庫 ---------- */
-.blanks-cta{position:relative;display:block;margin-top:22px;padding:16px 56px 16px 18px;border:1px dashed var(--accent);border-radius:12px;text-decoration:none;color:var(--text);background:linear-gradient(90deg,var(--accent-soft),transparent)}
-.blanks-cta:hover{border-style:solid;color:var(--text)}
-.blanks-cta-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--blood)}
-.blanks-cta-t{display:block;font-family:var(--serif);font-weight:800;font-size:20px;margin-top:2px}
-.blanks-cta-s{display:block;font-size:14px;color:var(--text-2)}
-.blanks-cta-arrow{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--accent)}
 .subpage main{position:relative;z-index:1}
 .subpage footer{margin-top:60px}
 .blanks-head{padding:56px 0 20px}
 .blanks-head .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--text-3)}
+.disc-b{margin:16px 0;max-width:780px;padding:12px 16px;border:1px dashed var(--line);border-left:3px solid var(--blood);border-radius:8px;background:rgba(255,255,255,.02);font-size:14px;line-height:1.8;color:var(--text-2)}
+.disc-b b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--blood);margin-bottom:2px}
 .blanks-head h1{font-family:var(--serif);font-weight:800;font-size:clamp(34px,6vw,60px);margin:6px 0 14px}
 .lede-b{font-size:17px;line-height:1.95;max-width:780px}
 .quote-b{margin:18px 0;padding:10px 16px;border-left:2px solid var(--accent);color:var(--text-2);font-family:var(--serif);font-size:15px;line-height:1.9;max-width:780px}
@@ -512,3 +508,19 @@ html.srch-on{overflow:hidden}
 .bd-mid span:empty::before{content:attr(data-ph);color:var(--text-3)}
 .bd-mid button{border:0!important;padding:0 3px!important;font-size:11px!important;color:var(--text-3)}
 @media (max-width:860px){.bd-wrap{grid-template-columns:1fr}.bd-side{position:static}.bd-pal{max-height:30vh}}
+
+/* ---- 空白の記録庫への隠し入口 ---- */
+.redact-line{margin:22px 0 0;font-size:12px;color:var(--text-3)}
+.redact{display:inline-block;margin-left:4px;text-decoration:none;color:inherit}
+.redact span{background:#1c1922;color:#1c1922;border-radius:2px;padding:0 3px;transition:background .4s,color .4s}
+.redact:hover span,.redact:focus-visible span,.redact.open span{background:transparent;color:var(--text-2);text-decoration:underline dotted}
+.srch-seal a{border-color:var(--blood)!important}
+.srch-seal .srch-k{color:var(--blood)}
+.seal-gate{position:fixed;inset:0;z-index:999;background:#0b0a0e;display:flex;flex-direction:column;justify-content:center;padding:0 max(24px,calc(50vw - 300px));font-family:var(--mono);font-size:14px;color:var(--text-2);transition:opacity .5s}
+.seal-gate p{margin:4px 0;opacity:0;animation:sealIn .2s forwards}
+.seal-gate .l2{animation-delay:.4s}
+.seal-gate .l3{animation-delay:1.5s;color:var(--accent)}
+.seal-gate .dots::after{content:"";animation:sealDots 1s steps(4) .4s 1 forwards}
+.seal-gate.out{opacity:0;pointer-events:none}
+@keyframes sealIn{to{opacity:1}}
+@keyframes sealDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}

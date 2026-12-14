@@ -36,6 +36,10 @@ sitemap: false
   .msg.sub{color:var(--text-2);font-size:15px}
   .quote{margin:20px 0 4px;padding:12px 16px;border-left:2px solid var(--accent);color:var(--text-2);font-family:var(--serif);font-size:15px;line-height:1.9}
   .quote small{display:block;margin-top:4px;font-family:var(--sans);font-size:12px;color:var(--text-3)}
+  .sealed{margin:10px 0 0;font-size:12px;color:var(--text-3);font-family:var(--mono)}
+  .sealed .bar{background:#1c1922;color:#1c1922;border-radius:2px;padding:0 2px}
+  .sealed .bar a{color:inherit;text-decoration:none;cursor:text}
+  .sealed .bar::selection,.sealed .bar *::selection{background:var(--accent);color:#0f0d13}
   .q404{display:flex;align-items:center;gap:10px;margin:22px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;background:rgba(0,0,0,.25)}
   .q404:focus-within{border-color:var(--accent)}
   .q404 .srch-prompt{font-family:var(--mono);color:var(--accent)}
@@ -72,6 +76,7 @@ sitemap: false
         <div data-l="ja">
           <p class="msg">お探しのページは、まだ誰にも編纂されていないか、どこかへ移されてしまったようです。</p>
           <p class="msg sub">それとも、ここは物語にあえて残された「空白」のひとつなのかもしれません。手がかりは、まだ散らばったままです。</p>
+          <p class="sealed">閲覧制限中:<span class="bar">封印記録一覧は <a href="{{ '/blanks/' | relative_url }}">こちら</a> に保管されている</span></p>
           <p class="quote">わたしの脳内にあるストーリーの全てを描くことはありません。空白の部分をあえて用意します。【自由に編纂】するための空白を。<small>— 原作者(2026年11月6日の投稿)</small></p>
         </div>
         <div data-l="en">

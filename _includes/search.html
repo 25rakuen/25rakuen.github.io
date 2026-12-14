@@ -38,23 +38,27 @@
   var box=document.getElementById('srch'); if(!box) return;
   var q=document.getElementById('srchQ'), res=document.getElementById('srchRes'), none=document.getElementById('srchNone'),
       meta=document.getElementById('srchMeta'), post=document.getElementById('srchPost'), log=document.getElementById('srchLog');
+  var SEAL={% if L == 'ja' %}{k:'封印記録',t:'封印記録一覧へのアクセス権限が確認されました',s:'空白の記録庫 ― まだ語られていないのでは、と資料集の管理人が感じた記録の一覧(非公式)',u:{{ '/blanks/' | relative_url | jsonify }},i:1}{% else %}null{% endif %};
+  var SEAL_W=['空白','封印','編纂','くうはく','ふういん','へんさん','情報制限'];
   var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
   var data=null, last=null, n=0;
   function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
   function norm(s){ s=(s||'').normalize('NFKC').toLowerCase(); return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}); }
   function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function mark(s,words){ var h=esc(s); words.forEach(function(w){ if(!w) return; var i=norm(s).indexOf(w); if(i<0) return; var o=s.substr(i,w.length); h=h.split(esc(o)).join('<mark>'+esc(o)+'</mark>'); }); return h; }
-  function snip(s,w){ if(s.length<=90) return s; var i=Math.max(0,norm(s).indexOf(w)-30); return (i>0?'…':'')+s.substr(i,90)+(i+90<s.length?'…':''); }
+  function snip(s,w){ if(s.length<=90) return s; var i=Math.max(0,norm(s).indexOf(w)-30); return (i>0?'⋯':'')+s.substr(i,90)+(i+90<s.length?'⋯':''); }
   function run(){
     var raw=q.value.trim(); res.innerHTML=''; none.hidden=true;
     if(!raw){ meta.textContent=T.hint; return; }
     var words=norm(raw).split(/\s+/).filter(Boolean), out=[];
     load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
+    if(SEAL&&words.some(function(w){return SEAL_W.indexOf(w)>=0;})) out.unshift(SEAL);
     meta.textContent=T.hits.replace('N',out.length);
     if(!out.length){ none.hidden=false; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
     out.slice(0,40).forEach(function(d){
       var li=document.createElement('li'), b=document.createElement(d.u?'a':'button');
-      if(d.u){ b.href=d.u; b.target='_blank'; b.rel='noopener'; } else { b.type='button'; }
+      if(d.u){ b.href=d.u; if(!d.i){ b.target='_blank'; b.rel='noopener'; } } else { b.type='button'; }
+      if(d.i) li.className='srch-seal';
       b.innerHTML='<span class="srch-k">'+esc(d.k)+'</span><span class="srch-t">'+mark(d.t,words)+'</span>'+(d.s?'<span class="srch-s">'+mark(snip(d.s,words[0]),words)+'</span>':'');
       if(!d.u) b.addEventListener('click',function(){ jump(d); });
       li.appendChild(b); res.appendChild(li);

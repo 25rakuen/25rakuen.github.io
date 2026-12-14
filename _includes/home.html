@@ -98,7 +98,8 @@
       {% for w in howto.ways %}<div class="card"><h4>{{ w.title }}</h4><p class="muted">{{ w.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</p></div>
       {% endfor %}
     </div>{% endif %}
-    {% if L == 'ja' %}<a class="blanks-cta" href="{{ '/blanks/' | relative_url }}"><span class="blanks-cta-k">封印記録一覧</span><span class="blanks-cta-t">空白の記録庫</span><span class="blanks-cta-s">まだ語られていない記録を集めました。ここから編纂を始めてみませんか。</span><span class="blanks-cta-arrow" aria-hidden="true">→</span></a>{% endif %}
+    {% if L == 'ja' %}<p class="redact-line">※一部の記録は、情報制限条例により閲覧が制限されている。<a class="redact" href="{{ '/blanks/' | relative_url }}"><span>封印記録一覧 ― 閲覧可能</span></a></p>
+    <script>(function(){var a=document.querySelector('.redact');if(!a)return;a.addEventListener('click',function(e){if(!a.classList.contains('open')&&matchMedia('(hover:none)').matches){e.preventDefault();a.classList.add('open');}});})();</script>{% endif %}
   </div>
 </section>
 
