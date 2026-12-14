@@ -1,0 +1,36 @@
+<script>
+/* 試作ページ(lab)の画像の保存・共有・コピー。
+   - 保存:data: のURLは iPhone の Safari で保存できないので、Blob にしてからダウンロードする。
+   - 共有:スマホなどでは共有シートを開き、Xのアプリへの投稿や「画像を保存」(写真に保存)を選べるようにする。
+   - コピー:パソコンでは画像をクリップボードに入れ、Xの投稿画面に貼り付けられるようにする。
+   共有シートはボタンを押した直後でないと開けないブラウザがあるため、画像の変換は待たずに(同期で)行う。 */
+window.LabImg=(function(){
+  function file(cv,name){
+    var d=cv.toDataURL('image/png'), b=atob(d.slice(d.indexOf(',')+1)), u=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+    try{ return new File([u],name,{type:'image/png'}); }catch(e){ var bl=new Blob([u],{type:'image/png'}); bl.name=name; return bl; }
+  }
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var canShare=false; try{ canShare=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array(8)],'t.png',{type:'image/png'})]})); }catch(e){}
+  var canCopy=!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);
+  function save(cv,name){
+    var f=file(cv,name), u=URL.createObjectURL(f), a=document.createElement('a');
+    a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },30000);
+  }
+  function share(cv,name,text){ return navigator.share({files:[file(cv,name)],text:text}); }
+  function copy(cv){ return navigator.clipboard.write([new ClipboardItem({'image/png':file(cv,'image.png')})]); }
+  /* ボタンと案内文をつなぐ。o = {save, share, copy:ボタン, status:案内文の要素, canvas:()=>canvas, name:()=>ファイル名, text:()=>投稿文} */
+  function wire(o){
+    function say(h){ o.status.innerHTML=h; }
+    var intent=function(){ return 'https://x.com/intent/post?text='+encodeURIComponent(o.text()); };
+    if(o.share){ o.share.hidden=!canShare; o.share.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return;
+      share(cv,o.name(),o.text()).then(function(){ say(''); },function(e){ if(e&&e.name==='AbortError') return; say('共有できませんでした。「画像を保存」を使ってください。'); }); }); }
+    if(o.copy){ o.copy.hidden=!canCopy||ios; o.copy.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return;
+      copy(cv).then(function(){ say('画像をコピーしました。Xの投稿画面に貼り付け(Ctrl+V / ⌘V)できます。 <a href="'+intent()+'" target="_blank" rel="noopener">Xの投稿画面を開く ↗</a>'); },function(){ say('このブラウザでは画像をコピーできませんでした。「画像を保存」してから添付してください。'); }); }); }
+    o.save.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return; save(cv,o.name());
+      say(ios?'保存しました。iPhoneでは「ファイル」アプリの「ダウンロード」に入ります。写真に保存したいときは「共有…」から「画像を保存」を選んでください。':'画像を保存しました。'); });
+  }
+  return {save:save,share:share,copy:copy,wire:wire,canShare:canShare,canCopy:canCopy,ios:ios};
+})();
+</script>

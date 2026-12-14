@@ -31,8 +31,8 @@ sitemap: false
     <div class="bd-main">
       <input id="bdTitle" class="bd-title" maxlength="40" placeholder="ボードのタイトル(例:凪とゼロの関係を考える)" aria-label="ボードのタイトル">
       <div class="bd-tools">
-        <span>カードはドラッグで動かせます。🔗 を押してから別のカードを押すと糸でつながり、糸の上の印を押すと矢印・ハート・言葉を設定できます。</span>
-        <label class="bd-chk"><input type="checkbox" id="bdShowDesc">人物の説明を表示</label><span class="bd-tools-r"><button type="button" id="bdShareBtn">共有リンク</button><button type="button" id="bdPng" class="main">画像を保存</button><button type="button" id="bdClear">全部消す</button></span>
+        <span class="hint-pc">カードはドラッグで動かせます。🔗 を押してから別のカードを押すと糸でつながり、糸の上の印を押すと矢印・ハート・言葉を設定できます。</span><span class="hint-sp">カードはドラッグで動かせます。カードを押すと「つなぐ・メモ・消す」を選べます。糸の上の印を押すと、矢印・ハート・言葉を設定できます。</span>
+        <label class="bd-chk"><input type="checkbox" id="bdShowDesc">人物の説明を表示</label><span class="bd-tools-r"><button type="button" id="bdShareBtn">共有リンク</button><button type="button" id="bdClear">全部消す</button></span>
       </div>
       <div class="bd-size" id="bdSize"><b>大きさ</b>
         <label>文字<input type="range" min="0.8" max="2.6" step="0.05" data-k="t" aria-label="文字の大きさ"><output></output></label>
@@ -45,13 +45,19 @@ sitemap: false
         <input id="bdShareUrl" readonly aria-label="共有リンク"><button type="button" id="bdCopy">コピー</button>
         <p>このリンクには、ボードの中身がそのまま入っています。開いた人のブラウザに、このボードの写しができます(資料集のサーバーには何も送られません)。</p>
       </div>
-      <div class="bd" id="bd"><svg class="bd-lines" id="bdLines" aria-hidden="true"></svg></div>
+      <div class="bd" id="bd"><div class="bd-stage" id="bdStage"><svg class="bd-lines" id="bdLines" aria-hidden="true"></svg></div></div>
+      <div class="bd-out">
+        <button type="button" id="bdShareImg" class="main" hidden>共有…</button><button type="button" id="bdPng">画像を保存</button><button type="button" id="bdCopyImg" hidden>画像をコピー</button>
+        <p class="lab-status" id="bdStatus" aria-live="polite"></p>
+      </div>
       <label class="bd-desc">解説<textarea id="bdDesc" maxlength="600" rows="4" placeholder="このボードで考えたこと、読み方、根拠にした投稿などを書く"></textarea></label>
       <p class="bd-opts">画像にしたときの解説の位置:<label><input type="radio" name="bdPos" value="bottom" checked>下</label><label><input type="radio" name="bdPos" value="right">右</label></p>
     </div>
   </div>
   <p class="lab-note">印の意味:♥ 好意 ⚡ 対立 ✦ 因縁 ? 謎(使い方は自由です)。人物の顔の画像は、原作者の投稿(<a href="{{ site.data.characters.first.image_source }}" target="_blank" rel="noopener">出典</a>)から。</p>
 
+  <div class="bd-act" id="bdAct" hidden><b id="actName"></b><span><button type="button" data-a="link">🔗 つなぐ</button><button type="button" data-a="memo">✎ メモ</button><button type="button" data-a="del">× 消す</button><button type="button" data-a="x">閉じる</button></span></div>
+  <div class="bd-sheet" id="bdSheet" hidden><div class="bd-ed-h"><b id="sheetName">メモ</b></div><textarea id="sheetTa" maxlength="300" rows="4" placeholder="メモを書く"></textarea><div class="bd-ed-f"><span></span><button type="button" class="main" id="sheetX">閉じる</button></div></div>
   <div class="bd-ed" id="bdEd" hidden role="dialog" aria-label="糸の設定">
     <div class="bd-ed-h"><b id="edTitle"></b><button type="button" data-x aria-label="閉じる">×</button></div>
     <div class="bd-ed-row"><span class="k">向き</span><span class="seg" id="edDir"><button type="button" data-d="none">― 線</button><button type="button" data-d="one">→ 一方向</button><button type="button" data-d="both">⇄ 両方向</button></span><button type="button" id="edSwap" title="向きを反転する">⇆</button></div>
@@ -62,6 +68,7 @@ sitemap: false
   </div>
   <datalist id="bdLabels"><option>好意</option><option>憧れ</option><option>信頼</option><option>執着</option><option>依存</option><option>保護</option><option>嫉妬</option><option>罪悪感</option><option>対立</option><option>因縁</option><option>家族</option><option>師弟</option><option>主従</option><option>監視</option><option>謎</option></datalist>
 </main>
+{% include lab-share.html %}
 {% capture bdj %}{"char":[{% for c in site.data.characters %}{"t":{{ c.name | jsonify }},"s":{{ c.cast | default: c.role | jsonify }},"c":{{ c.color | jsonify }},"p":{{ c.id | jsonify }},"m":1{% if c.image %},"img":{{ c.image | relative_url | jsonify }}{% endif %}},{% endfor %}{% for c in site.data.subcharacters %}{% if c.members %}{% for m in c.members %}{"t":{{ m.name | jsonify }},"s":{{ m.role | jsonify }},"c":{{ c.color | default: '#9aa6b5' | jsonify }}},{% endfor %}{% else %}{"t":{{ c.name | jsonify }},"s":{{ c.role | jsonify }},"c":{{ c.color | default: '#9aa6b5' | jsonify }}},{% endif %}{% endfor %}{"t":"","s":"","c":""}],
 "tl":[{% for era in site.data.timeline %}{% for e in era.events %}{% unless e.sensitive %}{"t":{{ e.year | append: '' | jsonify }},"s":{{ e.text | markdownify | strip_html | strip | jsonify }},"c":"{% if e.kind == 'incident' %}#e23b4a{% elsif e.kind == 'pop' %}#9bd58a{% else %}#7fa8ff{% endif %}"},{% endunless %}{% endfor %}{% endfor %}{"t":"","s":"","c":""}],
 "gl":[{% for g in site.data.glossary.in_world %}{% unless g.sensitive %}{"t":{{ g.term | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"c":"#e9c46a"},{% endunless %}{% endfor %}{"t":"","s":"","c":""}]}{% endcapture %}
@@ -73,7 +80,9 @@ sitemap: false
   var IMG={}; D.char.forEach(function(x){ if(x.p&&x.img) IMG[x.p]=x.img; });
   var COL={red:'#e23b4a',pink:'#f07aa8',blue:'#6f9bff',gold:'#efc23f',white:'#d9d3de'};
   var MK={'':'',heart:'♥',bolt:'⚡',star:'✦',q:'?'}, MKN={'':'印なし',heart:'好意',bolt:'対立',star:'因縁',q:'謎'};
-  var KEY='25rakuen-board-v1', bd=$('bd'), svg=$('bdLines'), pal=$('bdPal');
+  var KEY='25rakuen-board-v1', bd=$('bd'), stage=$('bdStage'), svg=$('bdLines'), pal=$('bdPal');
+  var LW=960, k=1, small=false, sel=null; /* ボードは幅960の紙として扱い、狭い画面では縮めて表示する */
+  function scaleUp(){ var was=small; k=Math.min(1,(bd.clientWidth||LW)/LW); small=k<0.8; stage.style.transform='scale('+k+')'; stage.style.setProperty('--k',k); bd.classList.toggle('bd-small',small); document.body.classList.toggle('bd-sp',small); return was!==small; }
   var SANS='"Zen Kaku Gothic New","Noto Sans JP",sans-serif', SERIF='"Shippori Mincho","Noto Serif JP",serif';
   var tab='char', linkFrom=null, cur=null;
 
@@ -117,7 +126,7 @@ sitemap: false
   $('bdFilter').addEventListener('input',renderPal);
   function add(o,quiet){
     o.id='c'+(S.seq++); o.p=o.p||''; o.x=30; o.y=30;
-    var W=Math.max(300,bd.clientWidth||900), cw=Math.round(190*S.sz.t+20), chh=Math.round(95*S.sz.t+20), cols=Math.max(1,Math.floor((W-20)/cw));
+    var W=LW, cw=Math.round(190*S.sz.t+20), chh=Math.round(95*S.sz.t+20), cols=Math.max(1,Math.floor((W-20)/cw));
     for(var i=0;i<cols*40;i++){ var x=20+(i%cols)*cw, y=20+Math.floor(i/cols)*chh;
       if(!S.cards.some(function(c){ var el=cardEl(c.id), w=el?el.offsetWidth:cw-20, h=el?el.offsetHeight:chh-20; return x<c.x+w+16&&c.x<x+cw-10&&y<c.y+h+16&&c.y<y+chh-10; })){ o.x=x; o.y=y; break; } }
     S.cards.push(o); if(!quiet){ save(); render(); } return o;
@@ -127,7 +136,7 @@ sitemap: false
     var ppl=S.cards.filter(function(c){return c.k==='char';});
     if(!ppl.length){ D.char.filter(function(x){return x.m;}).forEach(function(x){ ppl.push(add({k:'char',t:x.t,s:short(x.s,60),c:x.c,p:x.img?x.p:''},true)); }); render(); }
     var mw=0, mh=0; ppl.forEach(function(c){ var el=cardEl(c.id); if(el){ mw=Math.max(mw,el.offsetWidth); mh=Math.max(mh,el.offsetHeight); } });
-    var W=bd.clientWidth, n=ppl.length, rx=Math.max(80,(W-mw)/2-12), ry=n>2?Math.min(900,(mh+70)/(1-Math.cos(2*Math.PI/n))):mh, cx=W/2, cy=ry+mh/2+20;
+    var W=LW, n=ppl.length, rx=Math.max(80,(W-mw)/2-12), ry=n>2?Math.min(900,(mh+70)/(1-Math.cos(2*Math.PI/n))):mh, cx=W/2, cy=ry+mh/2+20;
     ppl.forEach(function(c,i){ var el=cardEl(c.id), w=el?el.offsetWidth:mw, h=el?el.offsetHeight:mh, a=-Math.PI/2+2*Math.PI*i/n; c.x=Math.max(0,Math.round(cx+rx*Math.cos(a)-w/2)); c.y=Math.max(0,Math.round(cy+ry*Math.sin(a)-h/2)); });
     save(); render();
   });
@@ -137,7 +146,7 @@ sitemap: false
     bd.style.setProperty('--t',S.sz.t); bd.style.setProperty('--a',S.sz.a); bd.style.setProperty('--m',S.sz.m);
     [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ var k=i.dataset.k; i.value=S.sz[k]; i.nextElementSibling.textContent=k==='w'?S.sz.w+'px':'×'+(+S.sz[k]).toFixed(2).replace(/0$/,''); var f=(i.value-i.min)/(i.max-i.min)*100; i.style.setProperty('--f',f+'%'); });
   }
-  function fit(){ var W=bd.clientWidth; S.cards.forEach(function(c){ var el=cardEl(c.id); if(el&&c.x+el.offsetWidth>W){ c.x=Math.max(0,W-el.offsetWidth); el.style.left=c.x+'px'; } }); }
+  function fit(){ var W=LW; S.cards.forEach(function(c){ var el=cardEl(c.id); if(el&&c.x+el.offsetWidth>W){ c.x=Math.max(0,W-el.offsetWidth); el.style.left=c.x+'px'; } }); }
   [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ i.addEventListener('input',function(){ S.sz[i.dataset.k]=+i.value; applySize(); fit(); drawLines(); save(); }); });
   $('bdSizeReset').addEventListener('click',function(){ S.sz={t:SZ0.t,a:SZ0.a,m:SZ0.m,w:SZ0.w}; applySize(); fit(); drawLines(); save(); });
 
@@ -151,13 +160,14 @@ sitemap: false
   /* ---- カード ---- */
   function render(){
     [].forEach.call(bd.querySelectorAll('.bd-card,.bd-chip'),function(e){e.remove();});
+    var ce=small?'':' contenteditable="true" spellcheck="false"';
     S.cards.forEach(function(c){
-      var el=document.createElement('div'); el.className='bd-card'+(c.k==='note'?' note':'')+(c.p?' has-av':'')+(linkFrom===c.id?' linking':''); el.dataset.id=c.id;
+      var el=document.createElement('div'); el.className='bd-card'+(sel===c?' sel':'')+(c.k==='note'?' note':'')+(c.p?' has-av':'')+(linkFrom===c.id?' linking':''); el.dataset.id=c.id;
       el.style.left=c.x+'px'; el.style.top=c.y+'px'; el.style.borderTopColor=c.c;
       el.innerHTML='<div class="bd-card-h">'+(c.p?'<img class="bd-av" src="'+esc(IMG[c.p])+'" alt="" draggable="false">':'')+'<b>'+esc(c.t)+'</b><span class="bd-card-btns"><button type="button" class="bd-ln" title="糸でつなぐ">🔗</button><button type="button" class="bd-rm" title="カードを消す">×</button></span></div>'
-        +(c.k==='note'?'<p class="bd-memo" contenteditable="true" spellcheck="false" data-ph="ここに考察を書く">'+esc(c.s)+'</p>'
-          :((c.k!=='char'||S.showDesc)&&c.s?'<p class="bd-sub">'+esc(c.s)+'</p>':'')+'<p class="bd-memo" contenteditable="true" spellcheck="false" data-ph="＋ メモ">'+esc(c.m||'')+'</p>');
-      bd.appendChild(el);
+        +(c.k==='note'?'<p class="bd-memo"'+ce+' data-ph="ここに考察を書く">'+esc(c.s)+'</p>'
+          :((c.k!=='char'||S.showDesc)&&c.s?'<p class="bd-sub">'+esc(c.s)+'</p>':'')+'<p class="bd-memo"'+ce+' data-ph="＋ メモ">'+esc(c.m||'')+'</p>');
+      stage.appendChild(el);
       var pp=el.querySelector('.bd-memo'); pp.addEventListener('input',function(){ var t=pp.textContent.slice(0,300); if(!t&&pp.innerHTML) pp.innerHTML=''; if(c.k==='note') c.s=t; else c.m=t; save(); drawLines(); });
       var im=el.querySelector('img'); if(im) im.addEventListener('load',drawLines);
       el.querySelector('.bd-rm').addEventListener('click',function(e){ e.stopPropagation(); S.cards=S.cards.filter(function(x){return x.id!==c.id;}); S.links=S.links.filter(function(l){return l.a!==c.id&&l.b!==c.id;}); closeEd(); save(); render(); });
@@ -166,7 +176,7 @@ sitemap: false
         if(!linkFrom||linkFrom===c.id) return;
         var l=S.links.filter(function(l){return (l.a===linkFrom&&l.b===c.id)||(l.b===linkFrom&&l.a===c.id);})[0];
         if(!l){ l={a:linkFrom,b:c.id,d:'none',col:'red',mk:'',mk2:'',t:'',u:''}; S.links.push(l); }
-        linkFrom=null; save(); render(); openEd(l);
+        linkFrom=null; $('bdStatus').textContent=''; save(); render(); openEd(l);
       });
       drag(el,c);
     });
@@ -189,7 +199,7 @@ sitemap: false
     svg.innerHTML='<defs>'+Object.keys(COL).map(function(k){ return '<marker id="ar-'+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+COL[k]+'"/></marker>'; }).join('')+'</defs>';
     [].forEach.call(bd.querySelectorAll('.bd-chip'),function(e){e.remove();});
     var h=Math.max(680,S.cards.reduce(function(m,c){var el=cardEl(c.id);return Math.max(m,c.y+(el?el.offsetHeight:0)+40);},0));
-    bd.style.height=h+'px'; svg.setAttribute('width',bd.clientWidth); svg.setAttribute('height',h);
+    stage.style.height=h+'px'; bd.style.height=Math.ceil(h*k)+'px'; svg.setAttribute('width',LW); svg.setAttribute('height',h);
     S.links.forEach(function(l){
       segs(l).forEach(function(s){
         var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -198,16 +208,16 @@ sitemap: false
         var m=document.createElement('button'); m.type='button'; m.className='bd-chip'+(cur===l?' on':''); m.style.left=s.m.x+'px'; m.style.top=s.m.y+'px'; m.style.borderColor=COL[l.col];
         m.innerHTML=(s.mk?'<i style="color:'+COL[l.col]+'">'+MK[s.mk]+'</i>':'')+(s.t?'<span>'+esc(s.t)+'</span>':(s.mk?'':'<span class="ph">＋</span>'));
         m.title='糸の設定'; m.addEventListener('click',function(e){ e.stopPropagation(); openEd(l); });
-        bd.appendChild(m);
+        stage.appendChild(m);
       });
     });
   }
   function drag(el,c){
     var sx,sy,ox,oy,moved=false;
     el.addEventListener('pointerdown',function(e){ if(e.target.closest('button,[contenteditable]')) return; sx=e.clientX; sy=e.clientY; ox=c.x; oy=c.y; moved=false; el.setPointerCapture(e.pointerId); el.classList.add('dragging'); });
-    el.addEventListener('pointermove',function(e){ if(!el.hasPointerCapture(e.pointerId)) return; var dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
-      c.x=Math.max(0,Math.min(bd.clientWidth-el.offsetWidth,ox+dx)); c.y=Math.max(0,oy+dy); el.style.left=c.x+'px'; el.style.top=c.y+'px'; drawLines(); });
-    el.addEventListener('pointerup',function(e){ if(el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); el.classList.remove('dragging'); if(moved){ save(); if(cur) placeEd(); } });
+    el.addEventListener('pointermove',function(e){ if(!el.hasPointerCapture(e.pointerId)) return; var dx=(e.clientX-sx)/k, dy=(e.clientY-sy)/k; if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>4) moved=true;
+      c.x=Math.max(0,Math.min(LW-el.offsetWidth,ox+dx)); c.y=Math.max(0,oy+dy); el.style.left=c.x+'px'; el.style.top=c.y+'px'; drawLines(); });
+    el.addEventListener('pointerup',function(e){ if(el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); el.classList.remove('dragging'); if(moved){ save(); if(cur) placeEd(); } else if(small&&!linkFrom) selectCard(c); });
   }
 
   /* ---- 糸の設定 ---- */
@@ -279,7 +289,7 @@ sitemap: false
   var NOHEAD='」』）)、。，．,.!?！？ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…';
   function wrapLines(g,text,w){ var out=[]; String(text).split('\n').forEach(function(par){ var line=''; Array.from(par).forEach(function(ch){ if(g.measureText(line+ch).width>w&&NOHEAD.indexOf(ch)<0&&line){ out.push(line); line=ch; } else line+=ch; }); out.push(line); }); return out; }
   function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
-  $('bdPng').addEventListener('click',function(){
+  function makeCanvas(){
     closeEd();
     var x0=1e9,y0=1e9,x1=0,y1=0; S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; x0=Math.min(x0,c.x); y0=Math.min(y0,c.y); x1=Math.max(x1,c.x+el.offsetWidth); y1=Math.max(y1,c.y+el.offsetHeight); }); if(x0>x1){x0=0;y0=0;x1=600;y1=300;}
     var P=44, bw=x1-x0+P*2, bh=y1-y0+P*2, k=2, tmp=document.createElement('canvas').getContext('2d');
@@ -301,14 +311,14 @@ sitemap: false
     S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; var w=el.offsetWidth, h=el.offsetHeight, tx=c.x+10;
       g.fillStyle=c.k==='note'?'#2a2433':'#1b1722'; g.fillRect(c.x,c.y,w,h); g.strokeStyle='#352e40'; g.lineWidth=1; g.strokeRect(c.x+.5,c.y+.5,w-1,h-1); g.fillStyle=c.c; g.fillRect(c.x,c.y,w,3);
       var im=el.querySelector('img.bd-av');
-      if(im&&im.complete&&im.naturalWidth){ var ir=el.querySelector('img.bd-av').getBoundingClientRect(), er=el.getBoundingClientRect(), ix=c.x+(ir.left-er.left), iy=c.y+(ir.top-er.top), d=ir.width;
+      if(im&&im.complete&&im.naturalWidth){ var ir=el.querySelector('img.bd-av').getBoundingClientRect(), er=el.getBoundingClientRect(), ix=c.x+(ir.left-er.left)/k, iy=c.y+(ir.top-er.top)/k, d=ir.width/k;
         g.save(); g.beginPath(); g.arc(ix+d/2,iy+d/2,d/2,0,Math.PI*2); g.clip(); var s=Math.min(im.naturalWidth,im.naturalHeight); g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,ix,iy,d,d); g.restore();
         g.strokeStyle=c.c; g.lineWidth=1.5; g.beginPath(); g.arc(ix+d/2,iy+d/2,d/2,0,Math.PI*2); g.stroke(); tx=ix+d+8; }
       var er2=el.getBoundingClientRect();
       [].forEach.call(el.querySelectorAll('.bd-card-h b, p'),function(t){
         var txt=t.textContent.trim(); if(!txt) return; var r=t.getBoundingClientRect(), cs=getComputedStyle(t), fs=parseFloat(cs.fontSize), lh=parseFloat(cs.lineHeight)||fs*1.5;
-        g.font=cs.fontWeight+' '+fs+'px '+SANS; g.fillStyle=cs.color; var yy=c.y+(r.top-er2.top)+(lh-fs)/2+fs*0.88;
-        wrapLines(g,txt,r.width+1).forEach(function(s){ if(yy<c.y+h-2){ g.fillText(s,c.x+(r.left-er2.left),yy); yy+=lh; } });
+        g.font=cs.fontWeight+' '+fs+'px '+SANS; g.fillStyle=cs.color; var yy=c.y+(r.top-er2.top)/k+(lh-fs)/2+fs*0.88;
+        wrapLines(g,txt,r.width/k+1).forEach(function(s){ if(yy<c.y+h-2){ g.fillText(s,c.x+(r.left-er2.left)/k,yy); yy+=lh; } });
       });
     });
     S.links.forEach(function(l){ var col=COL[l.col]; segs(l).forEach(function(s){
@@ -327,9 +337,24 @@ sitemap: false
     if(Object.keys(used).length){ g.fillText('印:'+Object.keys(used).map(function(k){return MK[k]+' '+MKN[k];}).join('  ')+'(このボードを作った人の使い方)',36,fy); fy+=FL; }
     if(face){ g.fillText('人物の画像:原作者(野良犬アンタッチャブル)の投稿より  x.com/norainu_unt',36,fy); fy+=FL; }
     g.fillText('#25楽園_編纂 考察ボード ― 資料集のファンの遊び(作中の公式設定ではありません)  25rakuen.github.io',36,fy);
-    var a=document.createElement('a'); a.download='25rakuen-board.png'; a.href=cv.toDataURL('image/png'); a.click();
-  });
+    return cv;
+  }
+  LabImg.wire({save:$('bdPng'),share:$('bdShareImg'),copy:$('bdCopyImg'),status:$('bdStatus'),canvas:makeCanvas,
+    name:function(){ return '25rakuen-board.png'; },
+    text:function(){ return '#25楽園_編纂\n考察ボード'+(S.title.trim()?'「'+S.title.trim()+'」':'')+'\n(資料集のファンの遊びです)\n'; }});
 
-  syncMeta(); renderPal(); render(); window.addEventListener('resize',function(){ fit(); drawLines(); });
+  /* ---- スマホ:カードを押したときのメニューとメモ ---- */
+  var act=$('bdAct'), sheet=$('bdSheet');
+  function selectCard(c){ sel=c; $('actName').textContent=short(c.t,14); act.hidden=false; render(); }
+  function closeAct(){ act.hidden=true; if(sel){ sel=null; render(); } }
+  act.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||!sel) return; var a=b.dataset.a, c=sel;
+    if(a==='link'){ linkFrom=c.id; sel=null; act.hidden=true; render(); $('bdStatus').textContent='つなぐ相手のカードを押してください。'; }
+    else if(a==='memo'){ act.hidden=true; $('sheetName').textContent=short(c.t,14)+' のメモ'; var ta=$('sheetTa'); ta.value=c.k==='note'?c.s:(c.m||''); ta.oninput=function(){ if(c.k==='note') c.s=ta.value.slice(0,300); else c.m=ta.value.slice(0,300); save(); render(); }; sheet.hidden=false; ta.focus(); }
+    else if(a==='del'){ S.cards=S.cards.filter(function(x){return x!==c;}); S.links=S.links.filter(function(l){return l.a!==c.id&&l.b!==c.id;}); sel=null; act.hidden=true; save(); render(); }
+    else closeAct();
+  });
+  $('sheetX').addEventListener('click',function(){ sheet.hidden=true; sel=null; render(); });
+
+  scaleUp(); syncMeta(); renderPal(); render(); window.addEventListener('resize',function(){ if(scaleUp()) render(); else { fit(); drawLines(); } });
 })();
 </script>

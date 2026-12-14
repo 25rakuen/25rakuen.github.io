@@ -59,12 +59,17 @@ sitemap: false
         <p class="lab-note">画像はSNSに投稿されることを前提に作られます。公開してよい情報だけを書いてください。</p>
       </fieldset>
 
-      <div class="rc-btns">
-        <button type="button" id="rcSave" class="main">この面を保存</button>
-        <button type="button" id="rcSaveBoth">両面を1枚で保存</button>
-        <a id="rcPost" class="rc-post" href="#" target="_blank" rel="noopener">#25楽園_編纂 で投稿する</a>
+      <div class="rc-out">
+        <div class="rc-which" role="radiogroup" aria-label="画像にする面"><label><input type="radio" name="rcWhich" value="side" checked>表示中の面</label><label><input type="radio" name="rcWhich" value="both">両面を1枚に</label></div>
+        <div class="rc-btns">
+          <button type="button" id="rcShare" class="main" hidden>共有…</button>
+          <button type="button" id="rcSave">画像を保存</button>
+          <button type="button" id="rcCopy" hidden>画像をコピー</button>
+          <a id="rcPost" class="rc-post" href="#" target="_blank" rel="noopener">Xで投稿する(文だけ)</a>
+        </div>
+        <p class="lab-status" id="rcStatus" aria-live="polite"></p>
       </div>
-      <p class="lab-note">投稿するときは、保存した画像を添付してください。カードを押すと裏返ります。</p>
+      <p class="lab-note">スマホでは「共有…」から、Xのアプリでそのまま投稿したり、写真に保存したりできます。パソコンでは「画像をコピー」してXの投稿画面に貼り付けられます。カードを押すと裏返ります。</p>
     </form>
     <div class="rc-view">
       <div class="rc-card" id="rcCard" tabindex="0" aria-label="カードを裏返す">
@@ -76,6 +81,7 @@ sitemap: false
 </main>
 <script type="application/json" id="rcClasses">[{% for c in site.data.world.classes %}{"name":{{ c.name | jsonify }},"sub":{{ c.sub | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 <script type="application/json" id="rcChars">[{% for c in site.data.characters %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }}},{% endfor %}{% for c in site.data.subcharacters %}{% if c.members %}{% for m in c.members %}{"id":{{ m.id | jsonify }},"name":{{ m.name | jsonify }},"color":{{ c.color | jsonify }}},{% endfor %}{% else %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }}},{% endif %}{% endfor %}{"id":"","name":"","color":""}]</script>
+{% include lab-share.html %}
 <script>
 (function(){
   var C=JSON.parse(document.getElementById('rcClasses').textContent);
@@ -194,7 +200,7 @@ sitemap: false
     var K=classOf(), n=$('edName').value.trim(), t;
     if(side==='front') t='#25楽園_編纂\n不立川特区の住民証が発行されました。区分は「'+K.c.name+'」。\n(資料集のファンの遊びです)\n';
     else t='#25楽園_編纂\n編纂者カードを作りました。'+(n?'\n編纂者:'+n:'')+'\n(資料集のファンの遊びです)\n';
-    $('rcPost').href='https://x.com/intent/post?text='+encodeURIComponent(t);
+    postText=t; $('rcPost').href='https://x.com/intent/post?text='+encodeURIComponent(t);
   }
   var ready=false;
   function draw(){ if(!ready) return; drawFront(); drawBack(); post(); save(); }
@@ -230,9 +236,12 @@ sitemap: false
   $('rcForm').addEventListener('input',draw);
   $('rcClass').addEventListener('change',shuffle);
   $('rcShuffle').addEventListener('click',shuffle);
-  function dl(cv,name){ var a=document.createElement('a'); a.download=name; a.href=cv.toDataURL('image/png'); a.click(); }
-  $('rcSave').addEventListener('click',function(){ if(side==='front') dl(cvF,'25rakuen-resident-card.png'); else dl(cvB,'25rakuen-editor-card.png'); });
-  $('rcSaveBoth').addEventListener('click',function(){ var c=document.createElement('canvas'); c.width=1200; c.height=1530; var x=c.getContext('2d'); x.fillStyle='#0b0a0e'; x.fillRect(0,0,1200,1530); x.drawImage(cvF,0,0); x.drawImage(cvB,0,780); dl(c,'25rakuen-resident-card-both.png'); });
+  var postText='';
+  function both(){ var r=document.querySelector('[name=rcWhich]:checked'); return r&&r.value==='both'; }
+  LabImg.wire({save:$('rcSave'),share:$('rcShare'),copy:$('rcCopy'),status:$('rcStatus'),
+    canvas:function(){ if(!both()) return side==='front'?cvF:cvB; var c=document.createElement('canvas'); c.width=1200; c.height=1530; var x=c.getContext('2d'); x.fillStyle='#0b0a0e'; x.fillRect(0,0,1200,1530); x.drawImage(cvF,0,0); x.drawImage(cvB,0,780); return c; },
+    name:function(){ return both()?'25rakuen-resident-card-both.png':(side==='front'?'25rakuen-resident-card.png':'25rakuen-editor-card.png'); },
+    text:function(){ return postText+'https://25rakuen.github.io/'; }});
 
   var fl=document.fonts?Promise.all(['800 44px "Shippori Mincho"','700 36px "Shippori Mincho"','500 28px "Shippori Mincho"','500 22px "Zen Kaku Gothic New"','700 34px "Zen Kaku Gothic New"','500 22px "IBM Plex Mono"'].map(function(f){return document.fonts.load(f,'不立川特区住民証編纂者カード名無しの第一二三号国民0123');})).catch(function(){}):Promise.resolve();
   var go=function(){ ready=true; if(load()) draw(); else shuffle(); }; fl.then(go,go);

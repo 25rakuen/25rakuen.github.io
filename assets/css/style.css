@@ -476,7 +476,7 @@ html.srch-on{overflow:hidden}
 #bdNote{width:100%}
 .bd-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--text-3)}
 .bd-tools-r{margin-left:auto;display:flex;gap:6px}
-.bd{--t:1.15;--a:1.4;--m:1.2;position:relative;min-height:680px;border:1px solid var(--line);border-radius:12px;background:#120f17 radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px;overflow:hidden;touch-action:none}
+.bd{--t:1.15;--a:1.4;--m:1.2;position:relative;border:1px solid var(--line);border-radius:12px;background:#120f17 radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px;overflow:hidden}
 .bd-lines{position:absolute;left:0;top:0;pointer-events:none}
 .bd-card{position:absolute;width:max-content;min-width:calc(110px * var(--t));max-width:calc(210px * var(--t));padding:calc(6px * var(--t)) calc(9px * var(--t)) calc(7px * var(--t));background:#1b1722;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:grab;user-select:none;font-size:15.5px;line-height:1.55}
 .bd-card.dragging{cursor:grabbing;z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.6)}
@@ -557,3 +557,42 @@ html.srch-on{overflow:hidden}
 .redact:hover span,.redact:focus-visible span,.redact.open span{background:transparent;color:var(--text-2);text-decoration:underline dotted}
 .srch-seal a{border-color:var(--blood)!important}
 .srch-seal .srch-k{color:var(--blood)}
+
+/* ---- 考察ボード:縮めて表示する紙・スマホ用の操作 ---- */
+.bd-stage{position:absolute;left:0;top:0;width:960px;transform-origin:0 0}
+.bd-card.sel{outline:3px solid var(--accent);outline-offset:3px}
+.bd-small .bd-card-btns{display:none}
+.bd-small .bd-chip::after{content:"";position:absolute;inset:calc(-18px / var(--k,1))}
+.hint-sp{display:none}
+.bd-sp .hint-pc{display:none}
+.bd-sp .hint-sp{display:inline}
+.bd-out{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.bd-out .lab-status{flex-basis:100%}
+.lab-status{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:var(--accent)}
+.lab-status:empty{display:none}
+.lab-status a{color:inherit}
+.bd-act{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;width:min(560px,calc(100vw - 20px));padding:10px 12px;background:#1b1722;border:1px solid var(--accent);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.bd-act[hidden],.bd-sheet[hidden]{display:none}
+.bd-act b{font-size:15px}
+.bd-act span{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.bd-act button{font-size:15px!important;padding:8px 12px!important}
+.bd-sheet{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:61;width:min(560px,calc(100vw - 20px));padding:12px;background:#1b1722;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.bd-sheet textarea{display:block;width:100%;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:16px;line-height:1.6}
+.rc-out{margin-top:14px}
+.rc-which{display:flex;gap:14px;font-size:13.5px;color:var(--text-2);margin-bottom:8px}
+.rc-which label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.rc-out .rc-btns{margin-top:0}
+@media (max-width:860px){
+  .bd-tools{font-size:12px}
+  .bd-title{font-size:18px!important}
+  .bd-size{grid-template-columns:1fr;padding:10px 12px}
+  .bd-pal{max-height:24vh}
+  .bd-side>button{display:inline-block;width:auto;margin-right:6px}
+  .bd-ed{font-size:14px}
+  .bd-ed-dir input{font-size:16px}
+  .lab{padding-top:18px}
+  .lab-h{font-size:24px;line-height:1.4}
+  .lab-lede{font-size:13.5px;line-height:1.8}
+  .lab-badge{font-size:11px}
+  .lab-note{font-size:12px}
+}
