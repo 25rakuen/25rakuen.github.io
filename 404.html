@@ -1,0 +1,105 @@
+---
+layout: null
+permalink: /404.html
+sitemap: false
+# 見つからないページ(404)のときに表示されるページです。
+# 文言はこのファイルの中に直接書いてあります(日本語と英語)。
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 該当する記録はありません | {{ site.title }}</title>
+<meta name="theme-color" content="#0f0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d13'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f07aa8' font-family='serif' font-weight='700'%3E25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+<style>
+  .e404{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:48px 20px}
+  .e404 .box{width:100%;max-width:760px;margin:0 auto}
+  .term{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));overflow:hidden}
+  .term-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:12px;color:var(--text-3);letter-spacing:.04em}
+  .term-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 8px var(--blood);animation:blink 1.6s steps(2,start) infinite}
+  .term-bar .right{margin-left:auto}
+  .term-body{padding:28px 26px 26px}
+  .code{font-family:var(--mono);font-size:13px;color:var(--blood);letter-spacing:.12em;margin:0 0 6px}
+  .e404 h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.35;margin:0 0 18px}
+  .e404 h1 .no{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(56px,13vw,112px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px var(--accent);margin-bottom:10px;position:relative}
+  .e404 h1 .no::after{content:attr(data-t);position:absolute;left:3px;top:0;color:transparent;-webkit-text-stroke:1px var(--blood);opacity:.55;clip-path:inset(0 0 62% 0);animation:shift 4s infinite steps(1)}
+  .log{font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--text-3);background:rgba(0,0,0,.25);border:1px solid var(--line-soft);border-radius:8px;padding:10px 14px;margin:0 0 20px;overflow-wrap:anywhere}
+  .log b{color:var(--text-2);font-weight:500}
+  .msg{font-size:16px;line-height:1.95;margin:0 0 10px}
+  .msg.sub{color:var(--text-2);font-size:15px}
+  .quote{margin:20px 0 4px;padding:12px 16px;border-left:2px solid var(--accent);color:var(--text-2);font-family:var(--serif);font-size:15px;line-height:1.9}
+  .quote small{display:block;margin-top:4px;font-family:var(--sans);font-size:12px;color:var(--text-3)}
+  .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 0}
+  .act{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,background .2s}
+  .act:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+  .act b{display:block;font-size:15px}
+  .act span{display:block;font-size:12.5px;color:var(--text-2);line-height:1.6;margin-top:2px}
+  .act.main{border-color:var(--accent)}
+  .lang{margin-top:22px;font-size:13px;color:var(--text-3)}
+  .lang button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  [data-l="en"]{display:none!important}
+  html.en [data-l="ja"]{display:none!important}
+  html.en [data-l="en"]{display:revert!important}
+  html.en .act [data-l="en"]{display:block!important}
+  @keyframes blink{to{opacity:.15}}
+  @keyframes shift{0%,92%{transform:none}93%{transform:translate(-4px,0)}96%{transform:translate(3px,0)}}
+  @media (prefers-reduced-motion:reduce){.term-bar .dot,.e404 h1 .no::after{animation:none}}
+  @media (max-width:560px){.acts{grid-template-columns:1fr}.term-body{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main class="e404">
+  <div class="box">
+    <div class="term">
+      <div class="term-bar"><span class="dot" aria-hidden="true"></span><span data-l="ja">不立川特区 イントラネット/記録照会</span><span data-l="en">Futachikawa Special Zone Intranet / Record lookup</span><span class="right">#25楽園 資料集</span></div>
+      <div class="term-body">
+        <p class="code">ERROR 404 · NO RECORD</p>
+        <h1><span class="no" data-t="404">404</span><span data-l="ja">該当する記録はありません。</span><span data-l="en">No matching record.</span></h1>
+        <p class="log"><b data-l="ja">照会された記録:</b><b data-l="en">Requested record:</b> <span id="path">—</span><br><b data-l="ja">状態:</b><b data-l="en">Status:</b> <span data-l="ja">未編纂、または閲覧制限中(情報制限条例)</span><span data-l="en">Not yet compiled, or restricted (Information Restriction Ordinance)</span></p>
+
+        <div data-l="ja">
+          <p class="msg">お探しのページは、まだ誰にも編纂されていないか、どこかへ移されてしまったようです。</p>
+          <p class="msg sub">それとも、ここは物語にあえて残された「空白」のひとつなのかもしれません。手がかりは、まだ散らばったままです。</p>
+          <p class="quote">わたしの脳内にあるストーリーの全てを描くことはありません。空白の部分をあえて用意します。【自由に編纂】するための空白を。<small>— 原作者(2026年11月6日の投稿)</small></p>
+        </div>
+        <div data-l="en">
+          <p class="msg">The page you are looking for has not been compiled by anyone yet, or it has been moved somewhere else.</p>
+          <p class="msg sub">Or perhaps this is one of the blanks deliberately left in the story. The clues are still scattered.</p>
+          <p class="quote">“I won't draw every part of the story in my head. I'm deliberately leaving blank spaces — blanks for you to compile freely.”<small>— The author (post of November 6, 2026; translated)</small></p>
+        </div>
+
+        <div class="acts">
+          <a class="act main" id="home" href="{{ '/' | relative_url }}"><b data-l="ja">資料集のトップへ戻る</b><b data-l="en">Back to the archive</b><span data-l="ja">世界観・年表・キャラクターから探しなおす</span><span data-l="en">Search again from the setting, timeline, and characters</span></a>
+          <a class="act" href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&amp;f=live" target="_blank" rel="noopener"><b data-l="ja">断片を拾いなおす</b><b data-l="en">Pick up the fragments</b><span data-l="ja">X で「#25楽園」の最新の投稿を見る</span><span data-l="en">See the latest #25楽園 posts on X</span></a>
+          <a class="act" href="https://x.com/intent/post?text=%2325%E6%A5%BD%E5%9C%92_%E7%B7%A8%E7%BA%82%20" target="_blank" rel="noopener"><b data-l="ja">この空白を編纂する</b><b data-l="en">Compile this blank</b><span data-l="ja">考察や想像を「#25楽園_編纂」で投稿する</span><span data-l="en">Post your theory or imagining with #25楽園_編纂</span></a>
+          <a class="act" href="https://github.com/25rakuen/25rakuen.github.io/issues" target="_blank" rel="noopener"><b data-l="ja">記録の欠けを知らせる</b><b data-l="en">Report a missing record</b><span data-l="ja">リンク切れや足りない情報は Issues へ</span><span data-l="en">Report broken links or missing information in Issues</span></a>
+        </div>
+
+        <p class="lang"><span data-l="ja">English: <button type="button" data-set="en">show this page in English</button></span><span data-l="en">日本語: <button type="button" data-set="ja">日本語で表示する</button></span></p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var p=location.pathname, el=document.getElementById('path');
+  try{ el.textContent=decodeURIComponent(p); }catch(e){ el.textContent=p; }
+  function set(l){
+    document.documentElement.classList.toggle('en',l==='en');
+    document.documentElement.lang=l;
+    document.title=(l==='en'?'404 No matching record':'404 該当する記録はありません')+' | #25楽園 資料集';
+    document.getElementById('home').href=(l==='en'?'{{ "/en/" | relative_url }}':'{{ "/" | relative_url }}');
+  }
+  set(/^\/en(\/|$)/.test(p)?'en':'ja');
+  document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set'));});});
+})();
+</script>
+</body>
+</html>

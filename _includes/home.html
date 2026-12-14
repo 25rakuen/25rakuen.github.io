@@ -23,7 +23,7 @@
   <div class="wrap">
     <div>
       <div class="kicker">{{ ui.kicker }}</div>
-      <h1><span class="hash">#</span>25楽園</h1>
+      <h1><span class="hash">#</span>25楽園{% if ui.title_en %}<span class="title-en" lang="en">{{ ui.title_en }}</span>{% endif %}</h1>
       <p class="tagline">{{ ui.tagline }}</p>
       <p class="tagline" style="font-size:clamp(17px,2.4vw,22px);color:var(--text-2)">{{ ui.tagline2 }}</p>
       {% capture ja %}{% include text/hero.md %}{% endcapture %}{% capture en %}{% include text/en/hero.md %}{% endcapture %}<div class="lede">{% include pick.html ja=ja en=en L=L id="top" %}</div>
@@ -159,6 +159,7 @@
 <section id="characters">
   <div class="wrap">
     <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.chars_h }}</h2><span class="sub">{{ ui.chars_sub }}</span></div>
+    {% if ui.chars_lead %}<p class="chars-lead">{{ ui.chars_lead }}</p>{% endif %}
     <p class="muted" style="font-size:15px">{{ ui.tags_note }}</p>
     <div class="chars">
       {% for c in D.characters %}{% assign e = nil %}{% if L == 'en' and E.characters.translated %}{% assign e = E.characters.items | where: "id", c.id | first %}{% endif %}{% if L == 'en' and e == nil %}{% continue %}{% endif %}{% include character-card.html c=c e=e ui=ui %}{% endfor %}

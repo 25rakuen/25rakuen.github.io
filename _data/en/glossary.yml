@@ -29,7 +29,11 @@ in_world:
   - term: "“Akemutsu the Demon” ((鬼の明六))"
     desc: "The nickname of Sakura's father (Akemutsu Kakusei)."
 
+  - term: "Country names ((作中の国名))"
+    desc: "As of 2050, the countries in the story include “Nippon-koku” (ニッポン国), the “New Russian Federation” (Новая Российская Федерация, 新ロ連), and the “United States of BIG A” (大米合衆国, USBA)."
 meta:
+  - term: "#25楽園 (the title) ((タイトル))"
+    desc: "The working title was simply “25,” with the subtitle “楽園ネズミはチーズの夢を見るか” (roughly, “Do Paradise Mice Dream of Cheese?”). It was changed to the current form so that it would work as a search tag from the start. There is no fixed reading; the author says “Ni-Go Rakuen” when reading it aloud, but you are free to call it whatever you like. The early cover mock-up can be seen in [the author's post](https://x.com/norainu_unt/status/2125442343818190856)."
   - term: "Origin ((オリジン))"
     desc: "The canon. Everything the author has put out as primary material: what the story tells, the setting, the characters, the timeline, and so on. Once published, it cannot be changed."
   - term: "Hensansha ((編纂者))"
@@ -41,7 +45,7 @@ meta:
   - term: "Origin / Hensan hashtags ((オリジン/編纂ハッシュタグ))"
     desc: "Two kinds of tags: the character tags fixed by the author (Origin), and the tags readers attach freely (Hensan). How readers respond can shift the way characters are portrayed."
   - term: "Genkaku ((幻覚))"
-    desc: "Literally “hallucinations.” Fan slang for imagining the relationships and scenes the story leaves unsaid, close to “headcanon.” Since the story is full of deliberate blanks, “go see your own genkaku” is something like this work's motto."
+    desc: "Literally “hallucinations.” Fan slang for imagining the relationships and scenes the story leaves unsaid, close to “headcanon.” Since the story is full of deliberate blanks, “go see your own genkaku” is something like this work's motto. At heart, genkaku is “imagination,” a freedom that should be open to anyone, anywhere, in any position, and a sanctuary that no one else should trample on or deny."
   - term: "#25楽園_編纂"
     desc: "The tag for sharing fan works: theories, questions, playing with the characters, short stories, and so on (opened on November 16)."
   - term: "#25楽園_学習不可"
