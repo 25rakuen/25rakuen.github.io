@@ -98,6 +98,7 @@
       {% for w in howto.ways %}<div class="card"><h4>{{ w.title }}</h4><p class="muted">{{ w.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</p></div>
       {% endfor %}
     </div>{% endif %}
+    {% if L == 'ja' %}<a class="blanks-cta" href="{{ '/blanks/' | relative_url }}"><span class="blanks-cta-k">封印記録一覧</span><span class="blanks-cta-t">空白の記録庫</span><span class="blanks-cta-s">まだ語られていない記録を集めました。ここから編纂を始めてみませんか。</span><span class="blanks-cta-arrow" aria-hidden="true">→</span></a>{% endif %}
   </div>
 </section>
 
@@ -262,3 +263,4 @@
 </section>
 {% endif %}{% endif %}
 </main>
+{% include search.html %}

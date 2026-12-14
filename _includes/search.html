@@ -1,0 +1,88 @@
+{% comment %}
+  記録照会端末(サイト内検索)。home.html の最後で読み込みます。
+  検索の対象は、このページに表示されている年表・用語・キャラクター・世界観・予定・公開資料です。
+  文言は _data/ui.yml の search_ で始まる項目にあります。
+{% endcomment %}{% assign cl = "((" %}{% assign cr = "))" %}<script type="application/json" id="srchData">[
+{% unless L == 'en' and world_fb %}{% for p in world.places %}{% unless p.sensitive %}{"k":{{ ui.search_k_world | jsonify }},"t":{{ p.title | jsonify }},"s":{{ p.text | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"world"},
+{% endunless %}{% endfor %}{% for c in world.classes %}{"k":{{ ui.search_k_world | jsonify }},"t":{{ c.name | jsonify }},"s":{{ c.text | append: ' ' | append: c.sub | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"world"},
+{% endfor %}{% for r in world.rules %}{"k":{{ ui.search_k_rule | jsonify }},"t":{{ r | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"s":"","a":"world"},
+{% endfor %}{% endunless %}{% unless L == 'en' and timeline_fb %}{% for era in timeline %}{% for e in era.events %}{% unless e.sensitive %}{"k":{{ ui.search_k_tl | jsonify }},"t":{{ e.year | append: '' | jsonify }},"s":{{ e.text | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"timeline"},
+{% endunless %}{% endfor %}{% endfor %}{% endunless %}{% for c in D.characters %}{% assign v = c %}{% if L == 'en' %}{% assign v = E.characters.items | where: "id", c.id | first %}{% endif %}{% if v %}{% capture cs %}{{ v.line }} {{ v.points | join: ' ' }}{% endcapture %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ v.name | default: c.name | jsonify }},"s":{{ cs | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"characters"},
+{% endif %}{% endfor %}{% unless L == 'en' and subs_fb %}{% for c in D.subcharacters %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ c.name | jsonify }},"s":{{ c.points | join: ' ' | markdownify | strip_html | strip | jsonify }},"a":"characters"},
+{% endfor %}{% endunless %}{% unless L == 'en' and glossary_fb %}{% for g in glossary.in_world %}{% unless g.sensitive %}{"k":{{ ui.search_k_gloss | jsonify }},"t":{{ g.term | replace: cl, ' ' | replace: cr, '' | strip | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"a":"glossary"},
+{% endunless %}{% endfor %}{% for g in glossary.meta %}{"k":{{ ui.search_k_gloss | jsonify }},"t":{{ g.term | replace: cl, ' ' | replace: cr, '' | strip | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"a":"glossary"},
+{% endfor %}{% endunless %}{% unless L == 'en' and schedule_fb %}{% for s in schedule %}{"k":{{ ui.search_k_sched | jsonify }},"t":{{ s.when | jsonify }},"s":{{ s.text | markdownify | strip_html | strip | jsonify }},"a":"sources"},
+{% endfor %}{% endunless %}{% unless L == 'en' and sources_fb %}{% for d in sources %}{"k":{{ ui.search_k_src | jsonify }},"t":{{ d.title | jsonify }},"s":{{ d.date | append: ' ' | append: d.where | jsonify }},"a":"sources","u":{{ d.url | jsonify }}},
+{% endfor %}{% endunless %}{"k":"","t":"","s":"","a":""}
+]</script>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-labelledby="srchTitle" hidden>
+  <div class="srch-back" data-close></div>
+  <div class="srch-term">
+    <div class="term-bar"><span class="dot" aria-hidden="true"></span><span id="srchTitle">{{ ui.search_title }}</span><button type="button" class="srch-x" data-close aria-label="{{ ui.search_close }}">×</button></div>
+    <div class="srch-body">
+      <label class="srch-in"><span class="srch-prompt" aria-hidden="true">&gt;</span><input id="srchQ" type="search" autocomplete="off" spellcheck="false" placeholder="{{ ui.search_ph }}" aria-label="{{ ui.search_ph }}"></label>
+      <p class="srch-meta" id="srchMeta">{{ ui.search_hint }}</p>
+      <ol class="srch-res" id="srchRes"></ol>
+      <div class="srch-none" id="srchNone" hidden>
+        <p class="srch-code">ERROR 404 · NO RECORD</p>
+        <p class="srch-msg">{{ ui.search_none }}</p>
+        <p class="srch-sub">{{ ui.search_none2 }}</p>
+        <a class="srch-post" id="srchPost" href="#" target="_blank" rel="noopener">{{ ui.search_post }}</a>
+      </div>
+      <p class="srch-log" id="srchLog"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('srch'); if(!box) return;
+  var q=document.getElementById('srchQ'), res=document.getElementById('srchRes'), none=document.getElementById('srchNone'),
+      meta=document.getElementById('srchMeta'), post=document.getElementById('srchPost'), log=document.getElementById('srchLog');
+  var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
+  var data=null, last=null, n=0;
+  function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
+  function norm(s){ s=(s||'').normalize('NFKC').toLowerCase(); return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}); }
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function mark(s,words){ var h=esc(s); words.forEach(function(w){ if(!w) return; var i=norm(s).indexOf(w); if(i<0) return; var o=s.substr(i,w.length); h=h.split(esc(o)).join('<mark>'+esc(o)+'</mark>'); }); return h; }
+  function snip(s,w){ if(s.length<=90) return s; var i=Math.max(0,norm(s).indexOf(w)-30); return (i>0?'…':'')+s.substr(i,90)+(i+90<s.length?'…':''); }
+  function run(){
+    var raw=q.value.trim(); res.innerHTML=''; none.hidden=true;
+    if(!raw){ meta.textContent=T.hint; return; }
+    var words=norm(raw).split(/\s+/).filter(Boolean), out=[];
+    load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
+    meta.textContent=T.hits.replace('N',out.length);
+    if(!out.length){ none.hidden=false; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
+    out.slice(0,40).forEach(function(d){
+      var li=document.createElement('li'), b=document.createElement(d.u?'a':'button');
+      if(d.u){ b.href=d.u; b.target='_blank'; b.rel='noopener'; } else { b.type='button'; }
+      b.innerHTML='<span class="srch-k">'+esc(d.k)+'</span><span class="srch-t">'+mark(d.t,words)+'</span>'+(d.s?'<span class="srch-s">'+mark(snip(d.s,words[0]),words)+'</span>':'');
+      if(!d.u) b.addEventListener('click',function(){ jump(d); });
+      li.appendChild(b); res.appendChild(li);
+    });
+  }
+  function jump(d){
+    close(); var sec=document.getElementById(d.a); if(!sec) return;
+    var key=norm((d.a==='timeline'||d.a==='sources')&&d.s?d.s:d.t).replace(/\s+/g,'').slice(0,18), hit=null;
+    var c=Array.prototype.filter.call(sec.querySelectorAll('h4,dt,dd,li,td,p'),function(el){ return norm(el.textContent).replace(/\s+/g,'').indexOf(key)>=0; });
+    c=c.filter(function(el){ return !c.some(function(o){ return o!==el&&el.contains(o); }); });
+    hit=c[0]||null; if(hit&&hit.tagName==='DD'&&hit.previousElementSibling) hit=hit.parentNode;
+    var tgt=hit||sec; tgt.scrollIntoView({behavior:'smooth',block:'center'});
+    if(hit){ hit.classList.add('srch-flash'); setTimeout(function(){hit.classList.remove('srch-flash');},2600); }
+  }
+  function open(v){
+    box.hidden=false; document.documentElement.classList.add('srch-on'); last=document.activeElement;
+    n++; var t=new Date(); log.textContent=T.log.replace('N',n).replace('T',('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2));
+    if(typeof v==='string'){ q.value=v; } run(); setTimeout(function(){q.focus();},30);
+  }
+  function close(){ box.hidden=true; document.documentElement.classList.remove('srch-on'); if(last&&last.focus) last.focus(); }
+  var timer; q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(run,120); });
+  box.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',close); });
+  document.querySelectorAll('[data-srch-open]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(); }); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!box.hidden){ close(); return; }
+    var tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||e.target.isContentEditable) return;
+    if(box.hidden&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){ e.preventDefault(); open(); }
+  });
+  var m=location.search.match(/[?&]q=([^&]*)/); if(m){ try{ open(decodeURIComponent(m[1].replace(/\+/g,' '))); }catch(e){} }
+})();
+</script>

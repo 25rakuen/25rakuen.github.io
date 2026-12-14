@@ -36,6 +36,11 @@ sitemap: false
   .msg.sub{color:var(--text-2);font-size:15px}
   .quote{margin:20px 0 4px;padding:12px 16px;border-left:2px solid var(--accent);color:var(--text-2);font-family:var(--serif);font-size:15px;line-height:1.9}
   .quote small{display:block;margin-top:4px;font-family:var(--sans);font-size:12px;color:var(--text-3)}
+  .q404{display:flex;align-items:center;gap:10px;margin:22px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;background:rgba(0,0,0,.25)}
+  .q404:focus-within{border-color:var(--accent)}
+  .q404 .srch-prompt{font-family:var(--mono);color:var(--accent)}
+  .q404 input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:15px}
+  .q404 button{flex:none;font:inherit;font-size:13px;color:var(--text);background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
   .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 0}
   .act{display:block;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,background .2s}
   .act:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
@@ -75,6 +80,11 @@ sitemap: false
           <p class="quote">“I won't draw every part of the story in my head. I'm deliberately leaving blank spaces — blanks for you to compile freely.”<small>— The author (post of November 6, 2026; translated)</small></p>
         </div>
 
+        <form class="q404" id="q404" role="search">
+          <span class="srch-prompt" aria-hidden="true">&gt;</span>
+          <input id="q404in" type="search" autocomplete="off" placeholder="資料集の記録を照会する(例:狩人、2034)" aria-label="資料集の記録を照会する">
+          <button type="submit"><span data-l="ja">照会</span><span data-l="en">Search</span></button>
+        </form>
         <div class="acts">
           <a class="act main" id="home" href="{{ '/' | relative_url }}"><b data-l="ja">資料集のトップへ戻る</b><b data-l="en">Back to the archive</b><span data-l="ja">世界観・年表・キャラクターから探しなおす</span><span data-l="en">Search again from the setting, timeline, and characters</span></a>
           <a class="act" href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92&amp;f=live" target="_blank" rel="noopener"><b data-l="ja">断片を拾いなおす</b><b data-l="en">Pick up the fragments</b><span data-l="ja">X で「#25楽園」の最新の投稿を見る</span><span data-l="en">See the latest #25楽園 posts on X</span></a>
@@ -95,8 +105,12 @@ sitemap: false
     document.documentElement.classList.toggle('en',l==='en');
     document.documentElement.lang=l;
     document.title=(l==='en'?'404 No matching record':'404 該当する記録はありません')+' | #25楽園 資料集';
+    fi.placeholder=(l==='en'?'Search the archive (e.g. Hunters, 2034)':'資料集の記録を照会する(例:狩人、2034)');
     document.getElementById('home').href=(l==='en'?'{{ "/en/" | relative_url }}':'{{ "/" | relative_url }}');
   }
+  var f=document.getElementById('q404'), fi=document.getElementById('q404in');
+  f.addEventListener('submit',function(e){ e.preventDefault(); var v=fi.value.trim(); var en=document.documentElement.classList.contains('en');
+    location.href=(en?'{{ "/en/" | relative_url }}':'{{ "/" | relative_url }}')+(v?'?q='+encodeURIComponent(v):''); });
   set(/^\/en(\/|$)/.test(p)?'en':'ja');
   document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-set'));});});
 })();

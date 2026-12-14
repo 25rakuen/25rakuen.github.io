@@ -1,0 +1,126 @@
+---
+layout: sub
+lang: ja
+title: "考察ボード(試作)"
+noindex: true
+sitemap: false
+# 試作ページです。どのページからもリンクしていません。
+# カードの材料は、資料集のデータ(キャラクター・年表・用語)から読み込みます。
+---
+<main class="lab wrap board-page" id="top">
+  <p class="lab-badge">試作・非公開 ― 資料集のファンの遊びです。作中の公式設定ではありません。</p>
+  <h1 class="lab-h">考察ボード</h1>
+  <p class="lab-lede">人物・出来事・用語のカードを並べて、糸でつないで考察するためのボードです。メモも自由に置けます。ボードはこの端末の中にだけ保存され、どこにも送信されません。</p>
+
+  <div class="bd-wrap">
+    <aside class="bd-side">
+      <div class="bd-tabs" role="tablist">
+        <button type="button" data-tab="char" aria-pressed="true">人物</button>
+        <button type="button" data-tab="tl" aria-pressed="false">年表</button>
+        <button type="button" data-tab="gl" aria-pressed="false">用語</button>
+      </div>
+      <input id="bdFilter" type="search" placeholder="しぼりこみ" aria-label="カードをしぼりこむ">
+      <ul class="bd-pal" id="bdPal"></ul>
+      <button type="button" id="bdNote" class="main">＋ メモを置く</button>
+    </aside>
+    <div class="bd-main">
+      <div class="bd-tools">
+        <span id="bdHint">カードを押すと選べます。🔗 を押してから別のカードを押すと、糸でつながります。</span>
+        <span class="bd-tools-r"><button type="button" id="bdPng" class="main">画像を保存</button><button type="button" id="bdClear">全部消す</button></span>
+      </div>
+      <div class="bd" id="bd"><svg class="bd-lines" id="bdLines" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+  <p class="lab-note">糸の真ん中の「×」で糸を消せます。糸のラベルは、真ん中の文字を押すと書きかえられます。カードの「×」でカードを消せます。</p>
+</main>
+{% capture bdj %}{"char":[{% for c in site.data.characters %}{"t":{{ c.name | jsonify }},"s":{{ c.cast | default: c.role | jsonify }},"c":{{ c.color | jsonify }}},{% endfor %}{% for c in site.data.subcharacters %}{"t":{{ c.name | jsonify }},"s":{{ c.role | jsonify }},"c":{{ c.color | default: '#9aa6b5' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"tl":[{% for era in site.data.timeline %}{% for e in era.events %}{% unless e.sensitive %}{"t":{{ e.year | append: '' | jsonify }},"s":{{ e.text | markdownify | strip_html | strip | jsonify }},"c":"{% if e.kind == 'incident' %}#e23b4a{% elsif e.kind == 'pop' %}#9bd58a{% else %}#7fa8ff{% endif %}"},{% endunless %}{% endfor %}{% endfor %}{"t":"","s":"","c":""}],
+"gl":[{% for g in site.data.glossary.in_world %}{% unless g.sensitive %}{"t":{{ g.term | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"c":"#e9c46a"},{% endunless %}{% endfor %}{"t":"","s":"","c":""}]}{% endcapture %}
+<script type="application/json" id="bdData">{{ bdj }}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('bdData').textContent); Object.keys(D).forEach(function(k){ D[k]=D[k].filter(function(x){return x.t;}); });
+  var KEY='25rakuen-board-v1', bd=document.getElementById('bd'), svg=document.getElementById('bdLines'), pal=document.getElementById('bdPal');
+  var S={cards:[],links:[],seq:1}, tab='char', linkFrom=null;
+  try{ var sv=JSON.parse(localStorage.getItem(KEY)); if(sv&&sv.cards) S=sv; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function short(s,n){ s=String(s||''); return s.length>n?s.slice(0,n)+'…':s; }
+  // palette
+  function renderPal(){
+    var f=(document.getElementById('bdFilter').value||'').trim(); pal.innerHTML='';
+    D[tab].filter(function(x){ return !f||(x.t+x.s).indexOf(f)>=0; }).forEach(function(x){
+      var li=document.createElement('li'), b=document.createElement('button'); b.type='button';
+      b.innerHTML='<i style="background:'+esc(x.c)+'"></i><b>'+esc(x.t)+'</b><span>'+esc(short(x.s,40))+'</span>';
+      b.addEventListener('click',function(){ add({k:tab,t:x.t,s:short(x.s,60),c:x.c}); });
+      li.appendChild(b); pal.appendChild(li);
+    });
+  }
+  document.querySelectorAll('.bd-tabs button').forEach(function(b){ b.addEventListener('click',function(){ tab=b.dataset.tab; document.querySelectorAll('.bd-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); renderPal(); }); });
+  document.getElementById('bdFilter').addEventListener('input',renderPal);
+  function add(o){
+    var n=S.cards.length; o.id='c'+(S.seq++); o.x=40+(n%5)*170+(n%2)*12; o.y=40+Math.floor(n/5)%4*120+(n%3)*8;
+    S.cards.push(o); save(); render();
+  }
+  document.getElementById('bdNote').addEventListener('click',function(){ add({k:'note',t:'メモ',s:'ここに考察を書く',c:'#f2efe9'}); });
+  // board
+  function cardEl(id){ return bd.querySelector('[data-id="'+id+'"]'); }
+  function render(){
+    bd.querySelectorAll('.bd-card,.bd-mid').forEach(function(e){e.remove();});
+    S.cards.forEach(function(c){
+      var el=document.createElement('div'); el.className='bd-card'+(c.k==='note'?' note':'')+(linkFrom===c.id?' linking':''); el.dataset.id=c.id;
+      el.style.left=c.x+'px'; el.style.top=c.y+'px'; el.style.borderTopColor=c.c;
+      el.innerHTML='<div class="bd-card-h"><b>'+esc(c.t)+'</b><span class="bd-card-btns"><button type="button" class="bd-ln" title="糸でつなぐ">🔗</button><button type="button" class="bd-rm" title="消す">×</button></span></div><p'+(c.k==='note'?' contenteditable="true" spellcheck="false"':'')+'>'+esc(c.s)+'</p>';
+      bd.appendChild(el);
+      if(c.k==='note'){ var pp=el.querySelector('p');
+        pp.addEventListener('input',function(){ c.s=pp.textContent; save(); drawLines(); }); }
+      el.querySelector('.bd-rm').addEventListener('click',function(e){ e.stopPropagation(); S.cards=S.cards.filter(function(x){return x.id!==c.id;}); S.links=S.links.filter(function(l){return l.a!==c.id&&l.b!==c.id;}); save(); render(); });
+      el.querySelector('.bd-ln').addEventListener('click',function(e){ e.stopPropagation(); linkFrom=(linkFrom===c.id?null:c.id); render(); });
+      el.addEventListener('click',function(){ if(linkFrom&&linkFrom!==c.id){ if(!S.links.some(function(l){return (l.a===linkFrom&&l.b===c.id)||(l.b===linkFrom&&l.a===c.id);})) S.links.push({a:linkFrom,b:c.id,t:''}); linkFrom=null; save(); render(); } });
+      drag(el,c);
+    });
+    drawLines();
+  }
+  function center(id){ var c=S.cards.find(function(x){return x.id===id;}), el=cardEl(id); return c&&el?{x:c.x+el.offsetWidth/2,y:c.y+el.offsetHeight/2}:null; }
+  function drawLines(){
+    svg.innerHTML=''; bd.querySelectorAll('.bd-mid').forEach(function(e){e.remove();});
+    var h=Math.max(520,S.cards.reduce(function(m,c){var el=cardEl(c.id);return Math.max(m,c.y+(el?el.offsetHeight:0)+40);},0));
+    bd.style.height=h+'px'; svg.setAttribute('width',bd.clientWidth); svg.setAttribute('height',h);
+    S.links.forEach(function(l,i){
+      var p=center(l.a), q=center(l.b); if(!p||!q) return;
+      var ln=document.createElementNS('http://www.w3.org/2000/svg','line'); ln.setAttribute('x1',p.x);ln.setAttribute('y1',p.y);ln.setAttribute('x2',q.x);ln.setAttribute('y2',q.y); svg.appendChild(ln);
+      var m=document.createElement('div'); m.className='bd-mid'; m.style.left=((p.x+q.x)/2)+'px'; m.style.top=((p.y+q.y)/2)+'px';
+      m.innerHTML='<span contenteditable="true" spellcheck="false" data-ph="＋">'+esc(l.t)+'</span><button type="button" title="糸を消す">×</button>';
+      m.querySelector('span').addEventListener('input',function(e){ l.t=e.target.textContent; save(); });
+      m.querySelector('button').addEventListener('click',function(){ S.links.splice(i,1); save(); drawLines(); });
+      bd.appendChild(m);
+    });
+  }
+  function drag(el,c){
+    var sx,sy,ox,oy,moved=false;
+    el.addEventListener('pointerdown',function(e){ if(e.target.closest('button,[contenteditable]')) return; sx=e.clientX; sy=e.clientY; ox=c.x; oy=c.y; moved=false; el.setPointerCapture(e.pointerId); el.classList.add('dragging'); });
+    el.addEventListener('pointermove',function(e){ if(!el.hasPointerCapture(e.pointerId)) return; var dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+      c.x=Math.max(0,Math.min(bd.clientWidth-el.offsetWidth,ox+dx)); c.y=Math.max(0,oy+dy); el.style.left=c.x+'px'; el.style.top=c.y+'px'; drawLines(); });
+    el.addEventListener('pointerup',function(e){ if(el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); el.classList.remove('dragging'); if(moved) save(); });
+  }
+  var clr=document.getElementById('bdClear'), armed=false;
+  clr.addEventListener('click',function(){ if(!armed){ armed=true; clr.textContent='もう一度押すと消えます'; setTimeout(function(){armed=false; clr.textContent='全部消す';},3000); return; } S={cards:[],links:[],seq:1}; save(); armed=false; clr.textContent='全部消す'; render(); });
+  // export
+  document.getElementById('bdPng').addEventListener('click',function(){
+    var x0=1e9,y0=1e9,x1=0,y1=0; S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; x0=Math.min(x0,c.x); y0=Math.min(y0,c.y); x1=Math.max(x1,c.x+el.offsetWidth); y1=Math.max(y1,c.y+el.offsetHeight); }); if(x0>x1){x0=0;y0=0;x1=600;y1=300;}
+    var P=40, W=Math.max(640,x1-x0+P*2), H=y1-y0+P*2+40, k=2, cv=document.createElement('canvas'); cv.width=W*k; cv.height=H*k; var g=cv.getContext('2d'); g.scale(k,k); g.translate(P-x0,P-y0);
+    g.fillStyle='#120f17'; g.fillRect(x0-P,y0-P,W,H);
+    g.strokeStyle='rgba(226,59,74,.85)'; g.lineWidth=2;
+    S.links.forEach(function(l){ var p=center(l.a), q=center(l.b); if(!p||!q) return; g.beginPath(); g.moveTo(p.x,p.y); g.lineTo(q.x,q.y); g.stroke(); });
+    var SANS='"Zen Kaku Gothic New","Noto Sans JP",sans-serif';
+    S.links.forEach(function(l){ if(!l.t) return; var p=center(l.a), q=center(l.b); if(!p||!q) return; g.font='500 12px '+SANS; var w=g.measureText(l.t).width+12; g.fillStyle='#1b1722'; g.fillRect((p.x+q.x)/2-w/2,(p.y+q.y)/2-10,w,20); g.fillStyle='#ece6ef'; g.textAlign='center'; g.fillText(l.t,(p.x+q.x)/2,(p.y+q.y)/2+4); g.textAlign='left'; });
+    S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; var w=el.offsetWidth, h=el.offsetHeight;
+      g.fillStyle=c.k==='note'?'#2a2433':'#1b1722'; g.fillRect(c.x,c.y,w,h); g.strokeStyle='#352e40'; g.lineWidth=1; g.strokeRect(c.x+.5,c.y+.5,w-1,h-1); g.fillStyle=c.c; g.fillRect(c.x,c.y,w,3);
+      g.fillStyle='#ece6ef'; g.font='700 14px '+SANS; g.fillText(short(c.t,14),c.x+10,c.y+22);
+      g.fillStyle='#b9b0c2'; g.font='400 12px '+SANS; var line='',yy=c.y+42; Array.from(c.s).forEach(function(ch){ if(g.measureText(line+ch).width>w-20){ g.fillText(line,c.x+10,yy); yy+=17; line=ch; } else line+=ch; }); if(line&&yy<c.y+h-4) g.fillText(line,c.x+10,yy); });
+    g.fillStyle='#857b90'; g.font='500 13px '+SANS; g.fillText('#25楽園_編纂 考察ボード ― 資料集のファンの遊び(作中の公式設定ではありません) 25rakuen.github.io',x0-P+16,y0-P+H-20);
+    var a=document.createElement('a'); a.download='25rakuen-board.png'; a.href=cv.toDataURL('image/png'); a.click();
+  });
+  renderPal(); render(); window.addEventListener('resize',drawLines);
+})();
+</script>
