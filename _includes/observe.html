@@ -1,0 +1,38 @@
+{% comment %}
+  人類存続庁の「観測端末」の演出。data-observe の付いたリンク(トップの黒塗り・404の黒塗り・記録照会端末の非公式記録)を押すと、
+  資料集の外(X の #25楽園_編纂)へ移る前に、この画面をはさむ。最後のボタンを押したときだけ X が開く。
+  人類存続庁は公開済みの設定(1999年設立、特区の実験の行く末を見守っている)の範囲で使う。作中の公式の画面ではない。
+{% endcomment %}
+<div class="obs" id="obs" hidden role="dialog" aria-modal="true" aria-labelledby="obsH">
+  <div class="obs-box">
+    <p class="obs-k">HUMAN SURVIVAL AGENCY · OBSERVATION TERMINAL</p>
+    <h2 class="obs-h" id="obsH">人類存続庁 観測端末</h2>
+    <ol class="obs-log">
+      <li>&gt; 特区外ネットワークへの接続を要求</li>
+      <li>&gt; 照会者の権限を確認中<span class="obs-dots"></span></li>
+      <li>&gt; 確認完了。観測記録の閲覧を許可する。</li>
+      <li class="obs-t">観測対象:<b>#25楽園_編纂</b><br>特区の外で、編纂者たちが残した非公式の記録。考察と創作が、いまも増え続けている。</li>
+    </ol>
+    <p class="obs-note">※ここから先は資料集の外(X)です。ファンの投稿が表示されます。この画面は資料集のファンの遊びで、作中の公式設定ではありません。</p>
+    <div class="obs-btns"><a class="obs-go" id="obsGo" href="#" target="_blank" rel="noopener">観測記録を開く ↗</a><button type="button" id="obsX">接続を中止する</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var o=document.getElementById('obs'), go=document.getElementById('obsGo'), back=null, t=null;
+  function close(){ o.hidden=true; o.classList.remove('run'); document.documentElement.classList.remove('obs-open'); if(back&&back.focus) back.focus(); }
+  function open(url,from){
+    back=from; go.href=url; o.hidden=false; document.documentElement.classList.add('obs-open');
+    o.classList.remove('run'); void o.offsetWidth; o.classList.add('run');
+    clearTimeout(t); t=setTimeout(function(){ go.focus(); },(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?0:2300);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-observe]'); if(!a||e.defaultPrevented) return;
+    e.preventDefault(); open(a.href,a);
+  });
+  go.addEventListener('click',function(){ setTimeout(close,300); });
+  document.getElementById('obsX').addEventListener('click',close);
+  o.addEventListener('click',function(e){ if(e.target===o) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!o.hidden){ e.stopPropagation(); close(); } },true);
+})();
+</script>

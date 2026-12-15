@@ -1,0 +1,90 @@
+---
+layout: null
+sitemap: false
+# 情報制限条例のギミックのページです。どのページからもリンクしていません。
+# 記録照会端末(検索)で特区の外の言葉(インターネット、海外など)を照会し、該当する記録が1件もないまま Enter を押すと、ここに移ります。
+# 言葉の一覧は _includes/search.html の OUT_W にあります。情報制限条例は公開済みの設定(2035年施行、特区内では外部と遮断されたイントラネットしか使えない)の範囲で使っています。
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>451 照会は遮断されました | {{ site.title }}</title>
+<meta name="theme-color" content="#0f0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d13'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f07aa8' font-family='serif' font-weight='700'%3E25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+<style>
+  .rs{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:48px 20px}
+  .rs .box{width:100%;max-width:760px;margin:0 auto}
+  .rs .term{border:1px solid rgba(226,59,74,.45);border-radius:14px;background:linear-gradient(180deg,rgba(226,59,74,.06),rgba(255,255,255,.01));overflow:hidden;box-shadow:0 0 0 1px rgba(226,59,74,.08),0 30px 80px rgba(0,0,0,.5)}
+  .rs .term-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(226,59,74,.3);font-family:var(--mono);font-size:12px;color:var(--text-3);letter-spacing:.04em}
+  .rs .term-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 8px var(--blood);animation:rsBlink .8s steps(2,start) infinite}
+  .rs .term-bar .right{margin-left:auto;color:var(--blood)}
+  .rs .term-body{padding:28px 26px 26px}
+  .rs .code{font-family:var(--mono);font-size:13px;color:var(--blood);letter-spacing:.12em;margin:0 0 6px}
+  .rs h1{font-family:var(--serif);font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.4;margin:0 0 18px}
+  .rs h1 .no{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(56px,13vw,112px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--blood);margin-bottom:10px;position:relative}
+  .rs h1 .no::after{content:attr(data-t);position:absolute;left:3px;top:0;color:transparent;-webkit-text-stroke:1px var(--accent);opacity:.55;clip-path:inset(0 0 58% 0);animation:rsShift 3s infinite steps(1)}
+  .rs .log{list-style:none;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--text-3);background:rgba(0,0,0,.3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 14px;margin:0 0 20px;overflow-wrap:anywhere}
+  .rs .log b{color:var(--text-2);font-weight:500}
+  .rs .log .deny{color:var(--blood)}
+  .rs .log li{opacity:0;animation:rsIn .2s forwards}
+  .rs .log li:nth-child(2){animation-delay:.35s}.rs .log li:nth-child(3){animation-delay:.7s}.rs .log li:nth-child(4){animation-delay:1.15s}
+  .rs .redq{display:inline-block;background:#1c1922;color:#1c1922;border-radius:2px;padding:0 4px;user-select:none}
+  .rs .msg{font-size:16px;line-height:1.95;margin:0 0 10px}
+  .rs .msg.sub{color:var(--text-2);font-size:15px}
+  .rs .note{margin:16px 0 0;font-size:12.5px;line-height:1.8;color:var(--text-3)}
+  .rs .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .rs .acts a{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:14.5px}
+  .rs .acts a.main{border-color:var(--accent);background:var(--accent-soft)}
+  .rs .acts a:hover{border-color:var(--text-3)}
+  @keyframes rsBlink{to{opacity:.15}}
+  @keyframes rsShift{0%,90%{transform:none}91%{transform:translate(-5px,0)}94%{transform:translate(4px,0)}97%{transform:translate(-2px,0)}}
+  @keyframes rsIn{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.rs .term-bar .dot,.rs h1 .no::after{animation:none}.rs .log li{animation:none;opacity:1}}
+  @media (max-width:560px){.rs .term-body{padding:22px 18px}}
+</style>
+</head>
+<body>
+<main class="rs">
+  <div class="box">
+    <div class="term">
+      <div class="term-bar"><span class="dot" aria-hidden="true"></span><span>不立川特区 イントラネット/記録照会</span><span class="right">ACCESS DENIED</span></div>
+      <div class="term-body">
+        <p class="code">ERROR 451 · RESTRICTED BY ORDINANCE</p>
+        <h1><span class="no" data-t="451">451</span>この照会は遮断されました。</h1>
+        <ol class="log">
+          <li><b>照会語:</b><span id="rsQ">—</span></li>
+          <li><b>判定:</b>特区外の情報</li>
+          <li><b>根拠:</b>情報制限条例(2035年施行)</li>
+          <li><b>状態:</b><span class="deny">遮断</span> ― 特区外ネットワークへの経路はありません</li>
+        </ol>
+        <p class="msg">特区の中で使えるのは、外の世界と切り離されたイントラネットだけだ。外のことを知ろうとする照会は、ここで止められる。</p>
+        <p class="msg sub">あなたが探したものは、たぶん、この特区の外にある。</p>
+        <div class="acts">
+          <a class="main" id="rsBack" href="{{ '/' | relative_url }}">特区の記録を照会しなおす</a>
+          <a href="{{ '/' | relative_url }}">資料集のトップへ戻る</a>
+        </div>
+        <p class="note">※これは資料集のファンの遊びで、作中の公式の画面ではありません。入力した言葉は、どこにも送信されていません。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var q=''; try{ q=new URLSearchParams(location.search).get('q')||''; }catch(e){}
+  q=q.slice(0,40);
+  var el=document.getElementById('rsQ');
+  if(q){ el.textContent=''; var a=document.createTextNode('「'), r=document.createElement('span'), b=document.createTextNode('」(閲覧制限)');
+    r.className='redq'; r.textContent=q; r.title='情報制限条例により伏せられています'; el.appendChild(a); el.appendChild(r); el.appendChild(b); }
+  /* 「照会しなおす」は、トップで記録照会端末を開いた状態にする */
+  document.getElementById('rsBack').href={{ '/' | relative_url | jsonify }}+'?q=';
+})();
+</script>
+</body>
+</html>

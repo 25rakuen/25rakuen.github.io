@@ -22,14 +22,14 @@ window.LabImg=(function(){
   function copy(cv){ return navigator.clipboard.write([new ClipboardItem({'image/png':file(cv,'image.png')})]); }
   /* ボタンと案内文をつなぐ。o = {save, share, copy:ボタン, status:案内文の要素, canvas:()=>canvas, name:()=>ファイル名, text:()=>投稿文} */
   function wire(o){
-    function say(h){ o.status.innerHTML=h; }
+    function say(h){ var n=o.note?o.note():''; o.status.innerHTML=h+(h&&n?'<br>':'')+(n||''); }
     var intent=function(){ return 'https://x.com/intent/post?text='+encodeURIComponent(o.text()); };
     if(o.share){ o.share.hidden=!canShare; o.share.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return;
       share(cv,o.name(),o.text()).then(function(){ say(''); },function(e){ if(e&&e.name==='AbortError') return; say('共有できませんでした。「画像を保存」を使ってください。'); }); }); }
     if(o.copy){ o.copy.hidden=!canCopy||ios; o.copy.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return;
       copy(cv).then(function(){ say('画像をコピーしました。Xの投稿画面に貼り付け(Ctrl+V / ⌘V)できます。 <a href="'+intent()+'" target="_blank" rel="noopener">Xの投稿画面を開く ↗</a>'); },function(){ say('このブラウザでは画像をコピーできませんでした。「画像を保存」してから添付してください。'); }); }); }
     o.save.addEventListener('click',function(){ var cv=o.canvas(); if(!cv) return; save(cv,o.name());
-      say(ios?'保存しました。iPhoneでは「ファイル」アプリの「ダウンロード」に入ります。写真に保存したいときは「共有…」から「画像を保存」を選んでください。':'画像を保存しました。'); });
+      say(ios?'保存しました。iPhoneでは「ファイル」アプリの「ダウンロード」に入ります。写真に保存したいときは「'+((o.share&&o.share.textContent.trim())||'共有…')+'」から「画像を保存」を選んでください。':'画像を保存しました。'); });
   }
   return {save:save,share:share,copy:copy,wire:wire,canShare:canShare,canCopy:canCopy,ios:ios};
 })();

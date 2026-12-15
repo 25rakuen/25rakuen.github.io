@@ -24,7 +24,8 @@
       <p class="srch-meta" id="srchMeta">{{ ui.search_hint }}</p>
       <ol class="srch-res" id="srchRes"></ol>
       <div class="srch-none" id="srchNone" hidden>
-        <p class="srch-code">ERROR 404 · NO RECORD</p>
+        <p class="srch-code" id="srchCode">ERROR 404 · NO RECORD</p>
+        <p class="srch-sub srch-out" id="srchOut" hidden>⚠ 特区外の情報を含む照会です。Enter を押すと照会を続けます。</p>
         <p class="srch-msg">{{ ui.search_none }}</p>
         <p class="srch-sub">{{ ui.search_none2 }}</p>
         <a class="srch-post" id="srchPost" href="#" target="_blank" rel="noopener">{{ ui.search_post }}</a>
@@ -38,8 +39,10 @@
   var box=document.getElementById('srch'); if(!box) return;
   var q=document.getElementById('srchQ'), res=document.getElementById('srchRes'), none=document.getElementById('srchNone'),
       meta=document.getElementById('srchMeta'), post=document.getElementById('srchPost'), log=document.getElementById('srchLog');
-  var SEAL={% if L == 'ja' %}{k:'非公式記録',t:'非公式記録へのアクセス権限が確認されました',s:'X の #25楽園_編纂 ― 編纂者たちが残した考察と創作(資料集の外のページが開きます)',u:'https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92_%E7%B7%A8%E7%BA%82&f=live',seal:1}{% else %}null{% endif %};
+  var SEAL={% if L == 'ja' %}{k:'観測記録',t:'観測記録へのアクセス権限が確認されました',s:'人類存続庁 観測端末 ― 特区の外で、編纂者たちが残した非公式の記録(資料集の外・X の #25楽園_編纂 が開きます)',u:'https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92_%E7%B7%A8%E7%BA%82&f=live',seal:1}{% else %}null{% endif %};
   var SEAL_W=['空白','封印','編纂','くうはく','ふういん','へんさん','情報制限'];
+  /* 特区の外の言葉(情報制限条例のギミック)。資料集に該当する記録が1件もなく、Enter を押したときだけ /restricted/ へ移る。 */
+  var OUT_W={% if L == 'ja' %}['いんたーねっと','ぐーぐる','google','twitter','ついったー','youtube','ゆーちゅーぶ','instagram','いんすた','tiktok','facebook','wikipedia','うぃき','海外','外国','特区外','外部','外の世界','渋谷','新宿','大阪','京都','横浜','東京たわー','すかいつりー','にゅーす','がいこく']{% else %}[]{% endif %}, outHit=false;
   var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
   var data=null, last=null, n=0;
   function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
@@ -48,16 +51,17 @@
   function mark(s,words){ var h=esc(s); words.forEach(function(w){ if(!w) return; var i=norm(s).indexOf(w); if(i<0) return; var o=s.substr(i,w.length); h=h.split(esc(o)).join('<mark>'+esc(o)+'</mark>'); }); return h; }
   function snip(s,w){ if(s.length<=90) return s; var i=Math.max(0,norm(s).indexOf(w)-30); return (i>0?'⋯':'')+s.substr(i,90)+(i+90<s.length?'⋯':''); }
   function run(){
-    var raw=q.value.trim(); res.innerHTML=''; none.hidden=true;
+    var raw=q.value.trim(); res.innerHTML=''; none.hidden=true; outHit=false;
     if(!raw){ meta.textContent=T.hint; return; }
     var words=norm(raw).split(/\s+/).filter(Boolean), out=[];
     load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
     if(SEAL&&words.some(function(w){return SEAL_W.indexOf(w)>=0;})) out.unshift(SEAL);
     meta.textContent=T.hits.replace('N',out.length);
+    outHit=!out.length&&OUT_W.some(function(w){ return norm(raw).indexOf(w)>=0; }); document.getElementById('srchOut').hidden=!outHit; document.getElementById('srchCode').textContent=outHit?'WARNING · RESTRICTED':'ERROR 404 · NO RECORD';
     if(!out.length){ none.hidden=false; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
     out.slice(0,40).forEach(function(d){
       var li=document.createElement('li'), b=document.createElement(d.u?'a':'button');
-      if(d.u){ b.href=d.u; b.target='_blank'; b.rel='noopener'; } else { b.type='button'; }
+      if(d.u){ b.href=d.u; b.target='_blank'; b.rel='noopener'; if(d.seal) b.setAttribute('data-observe',''); } else { b.type='button'; }
       if(d.seal) li.className='srch-seal';
       b.innerHTML='<span class="srch-k">'+esc(d.k)+'</span><span class="srch-t">'+mark(d.t,words)+'</span>'+(d.s?'<span class="srch-s">'+mark(snip(d.s,words[0]),words)+'</span>':'');
       if(!d.u) b.addEventListener('click',function(){ jump(d); });
@@ -80,6 +84,7 @@
   }
   function close(){ box.hidden=true; document.documentElement.classList.remove('srch-on'); if(last&&last.focus) last.focus(); }
   var timer; q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(run,120); });
+  q.addEventListener('keydown',function(e){ if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return; clearTimeout(timer); run(); if(outHit){ e.preventDefault(); location.href={{ '/restricted/' | relative_url | jsonify }}+'?q='+encodeURIComponent(q.value.trim()); } });
   box.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',close); });
   document.querySelectorAll('[data-srch-open]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(); }); });
   document.addEventListener('keydown',function(e){
