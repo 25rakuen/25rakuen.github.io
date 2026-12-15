@@ -22,10 +22,10 @@
     <div class="srch-body">
       <label class="srch-in"><span class="srch-prompt" aria-hidden="true">&gt;</span><input id="srchQ" type="search" autocomplete="off" spellcheck="false" placeholder="{{ ui.search_ph }}" aria-label="{{ ui.search_ph }}"></label>
       <p class="srch-meta" id="srchMeta">{{ ui.search_hint }}</p>
+      <p class="srch-out" id="srchOut" hidden><b>WARNING · RESTRICTED</b>⚠ 特区外の情報を含む照会です。Enter を押すと照会を続けます。</p>
       <ol class="srch-res" id="srchRes"></ol>
       <div class="srch-none" id="srchNone" hidden>
-        <p class="srch-code" id="srchCode">ERROR 404 · NO RECORD</p>
-        <p class="srch-sub srch-out" id="srchOut" hidden>⚠ 特区外の情報を含む照会です。Enter を押すと照会を続けます。</p>
+        <p class="srch-code">ERROR 404 · NO RECORD</p>
         <p class="srch-msg">{{ ui.search_none }}</p>
         <p class="srch-sub">{{ ui.search_none2 }}</p>
         <a class="srch-post" id="srchPost" href="#" target="_blank" rel="noopener">{{ ui.search_post }}</a>
@@ -41,8 +41,8 @@
       meta=document.getElementById('srchMeta'), post=document.getElementById('srchPost'), log=document.getElementById('srchLog');
   var SEAL={% if L == 'ja' %}{k:'観測記録',t:'観測記録へのアクセス権限が確認されました',s:'人類存続庁 観測端末 ― 特区の外で、編纂者たちが残した非公式の記録(資料集の外・X の #25楽園_編纂 が開きます)',u:'https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92_%E7%B7%A8%E7%BA%82&f=live',seal:1}{% else %}null{% endif %};
   var SEAL_W=['空白','封印','編纂','くうはく','ふういん','へんさん','情報制限'];
-  /* 特区の外の言葉(情報制限条例のギミック)。資料集に該当する記録が1件もなく、Enter を押したときだけ /restricted/ へ移る。 */
-  var OUT_W={% if L == 'ja' %}['いんたーねっと','ぐーぐる','google','twitter','ついったー','youtube','ゆーちゅーぶ','instagram','いんすた','tiktok','facebook','wikipedia','うぃき','海外','外国','特区外','外部','外の世界','渋谷','新宿','大阪','京都','横浜','東京たわー','すかいつりー','にゅーす','がいこく']{% else %}[]{% endif %}, outHit=false;
+  /* 情報制限条例のギミック。「特区の外」「特区外」を含む照会で Enter を押すと /restricted/ へ移る(入力中は警告だけ出す)。 */
+  var OUT_W={% if L == 'ja' %}['特区の外','特区外','とっくのそと','とっくがい']{% else %}[]{% endif %}, outHit=false;
   var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
   var data=null, last=null, n=0;
   function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
@@ -57,7 +57,7 @@
     load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
     if(SEAL&&words.some(function(w){return SEAL_W.indexOf(w)>=0;})) out.unshift(SEAL);
     meta.textContent=T.hits.replace('N',out.length);
-    outHit=!out.length&&OUT_W.some(function(w){ return norm(raw).indexOf(w)>=0; }); document.getElementById('srchOut').hidden=!outHit; document.getElementById('srchCode').textContent=outHit?'WARNING · RESTRICTED':'ERROR 404 · NO RECORD';
+    outHit=OUT_W.some(function(w){ return norm(raw).indexOf(w)>=0; }); document.getElementById('srchOut').hidden=!outHit;
     if(!out.length){ none.hidden=false; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
     out.slice(0,40).forEach(function(d){
       var li=document.createElement('li'), b=document.createElement(d.u?'a':'button');
