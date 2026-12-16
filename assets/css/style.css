@@ -734,3 +734,32 @@ body.bd-act-open{padding-bottom:170px}
 .bd-act .bd-act-w em{font-style:normal;font-size:13px;color:var(--text-2);margin-right:2px}
 .lab .bd-act .bd-act-w button{display:inline-block;flex-direction:row;min-width:44px;padding:6px 10px!important;font-size:14px!important}
 .bd-sp .bd-scrollbox,.bd-sp .bd-scroll{touch-action:pan-x pan-y}
+
+/* ---- トップ:遊ぶ ---- */
+.play{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.play-card{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(240,122,168,.07),rgba(255,255,255,.01));color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.play-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.play-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--accent)}
+.play-card b{font-family:var(--serif);font-weight:800;font-size:22px}
+.play-d{font-size:14px;line-height:1.85;color:var(--text-2)}
+.play-go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--accent)}
+.play-note{margin:14px 0 0;font-size:12.5px;color:var(--text-3)}
+@media (prefers-reduced-motion:reduce){.play-card{transition:none}.play-card:hover{transform:none}}
+
+/* ---- 住民証:住民課の端末の起動画面(検索の「住民登録」などから) ---- */
+.boot{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:#07060a;font-family:var(--mono);color:#b9b0c2;transition:opacity .5s;cursor:pointer}
+.boot[hidden]{display:none}
+.boot.out{opacity:0;pointer-events:none}
+.boot-in{width:min(640px,100%)}
+.boot-k{margin:0 0 14px;font-size:12px;letter-spacing:.16em;color:var(--text-3)}
+.boot-log{list-style:none;margin:0;padding:0;min-height:15em;font-size:13.5px;line-height:1.75;overflow-wrap:anywhere}
+.boot-log li{min-height:1.75em}
+.boot-log .ok b{color:#9bd58a;font-weight:500}
+.boot-log .ng b,.boot-log .ng{color:var(--blood)}
+.boot-log .hi{margin-top:8px;color:var(--accent);font-family:var(--sans);font-weight:700}
+.boot-pw{letter-spacing:.2em;color:var(--text)}
+.boot-bar{height:4px;margin:14px 0 0;background:#1d1925;border-radius:2px;overflow:hidden}
+.boot-bar i{display:block;width:0;height:100%;background:var(--accent);transition:width .9s linear}
+.boot-note{margin:16px 0 0;font-family:var(--sans);font-size:11.5px;line-height:1.7;color:var(--text-3)}
+.srch-boot{border-color:rgba(240,122,168,.45);background:rgba(240,122,168,.07)}
+.srch-boot b{color:var(--accent)}

@@ -1,0 +1,549 @@
+---
+layout: sub
+lang: ja
+title: "考察ボード"
+description: "#25楽園 の人物・出来事・用語のカードを並べ、矢印やハートでつないで関係性や世界観を考える、資料集のファンの遊びです。"
+# 資料集のトップの「遊ぶ」からリンクしています。旧URL /lab/board/ からは自動で移ります(共有リンクの # 以降も引き継ぐ)。
+# カードの材料は、資料集のデータ(キャラクター・年表・用語)から読み込みます。
+# 人物の顔の画像は characters.yml の image を使い、出典は image_source です。
+---
+<main class="lab wrap board-page" id="top">
+  <p class="lab-badge">資料集のファンの遊びです。作中の公式設定ではありません。</p>
+  <h1 class="lab-h">考察ボード</h1>
+  <p class="lab-lede">人物・出来事・用語のカードを並べ、矢印やハートでつないで、関係性や世界観を考察するボードです。ボードはこの端末の中に保存され、どこにも送信されません。</p>
+
+  <div class="bd-in" id="bdIn" hidden></div>
+
+  <div class="bd-wrap">
+    <aside class="bd-side" id="bdSide">
+      <button type="button" class="bd-side-tg" id="bdSideTg" aria-expanded="false" aria-controls="bdSideIn">＋ カードを置く <span aria-hidden="true">▼</span></button>
+      <div class="bd-side-in" id="bdSideIn">
+        <p class="bd-side-h">カードを置く</p>
+        <div class="bd-tabs" role="tablist">
+          <button type="button" data-tab="char" aria-pressed="true">人物</button>
+          <button type="button" data-tab="tl" aria-pressed="false">年表</button>
+          <button type="button" data-tab="gl" aria-pressed="false">用語</button>
+        </div>
+        <input id="bdFilter" type="search" placeholder="しぼりこみ" aria-label="カードをしぼりこむ">
+        <ul class="bd-pal" id="bdPal"></ul>
+      </div>
+    </aside>
+    <div class="bd-main">
+      <div class="bd-bar" id="bdBar" role="toolbar" aria-label="ボードの道具">
+        <button type="button" id="bdNote" class="main">＋ メモ</button>
+        <button type="button" id="bdAlign" title="すべてのカードを種類ごとに並べ直します">整列</button>
+        <button type="button" id="bdZoom" class="bd-zoom" aria-pressed="false">🔍 拡大</button>
+        <button type="button" id="bdMore" class="bd-more" aria-expanded="false" aria-controls="bdMoreItems" aria-label="ほかの道具">…</button>
+        <span class="bd-more-items" id="bdMoreItems">
+          <button type="button" id="bdTpl" aria-expanded="false" aria-controls="bdTplMenu">ひな形 <span aria-hidden="true">▼</span></button>
+          <button type="button" id="bdCircle" title="人物カードがないときは、メインの6人を置いてから並べます">人物を円く並べる</button>
+          <span class="bd-cw" role="radiogroup" aria-label="カードの幅"><span class="k">カードの幅</span><button type="button" data-cw="s" role="radio">細い</button><button type="button" data-cw="m" role="radio">ふつう</button><button type="button" data-cw="l" role="radio">広い</button></span>
+          <button type="button" id="bdSizeTg" aria-expanded="false" aria-controls="bdSize">大きさ <span aria-hidden="true">▼</span></button>
+          <span class="bd-bar-r"><label class="bd-chk"><input type="checkbox" id="bdShowDesc">人物の説明</label><button type="button" id="bdClear">全部消す</button></span>
+        </span>
+      </div>
+      <div class="bd-tplm" id="bdTplMenu" hidden>
+        <p class="bd-tplm-h">ひな形を選ぶと、カードの配置と、言葉の付いていない糸だけを用意します。関係の中身は自由に書いてください。</p>
+        <div class="bd-tplm-b"><button type="button" data-tpl="nz">凪とゼロ</button><button type="button" data-tpl="hs">白日とサクラ</button><button type="button" data-tpl="six">6人の相関</button></div>
+        <p class="bd-tplm-s" id="bdTplSt" aria-live="polite"></p>
+      </div>
+      <div class="bd-size" id="bdSize" hidden>
+        <label>文字<input type="range" min="0.8" max="2.6" step="0.05" data-k="t" aria-label="文字の大きさ"><output></output></label>
+        <label>画像<input type="range" min="0.8" max="2.6" step="0.05" data-k="a" aria-label="人物の画像の大きさ"><output></output></label>
+        <label>印<input type="range" min="0.8" max="2.6" step="0.05" data-k="m" aria-label="印の大きさ"><output></output></label>
+        <label>線<input type="range" min="2" max="16" step="1" data-k="w" aria-label="線の太さ"><output></output></label>
+        <button type="button" id="bdSizeReset">はじめの大きさに戻す</button>
+      </div>
+      <p class="bd-hint"><span class="hint-pc">カードはドラッグで動かせます。右下の角を引っぱると幅が変わります。🔗 を押してから別のカードを押すと糸でつながり、糸の上の印を押すと矢印・ハート・言葉を決められます。</span><span class="hint-sp">カードはドラッグで動かせます。カードを押すと「つなぐ・メモ・消す・幅」を選べます。糸の上の印を押すと、矢印・ハート・言葉を決められます。指2本で拡大・縮小できます。</span></p>
+
+      <div class="bd-tip" id="bdTip" hidden><span>🔗(スマホはカードを押して「つなぐ」)で相手を選ぶと、糸でつながります。</span><button type="button" id="bdTipX" aria-label="この案内を閉じる">×</button></div>
+      <div class="bd-paper" id="bdPaper">
+        <div class="bd-title-w"><input id="bdTitle" class="bd-title" maxlength="40" placeholder="✎ タイトルを書く" aria-label="ボードのタイトル"></div>
+        <div class="bd-scrollbox"><div class="bd-scroll" id="bdScroll"><div class="bd" id="bd"><div class="bd-stage" id="bdStage"><svg class="bd-lines" id="bdLines" aria-hidden="true"></svg></div></div></div><button type="button" class="bd-edge l" id="bdEdgeL" aria-label="左を見る" hidden>‹</button><button type="button" class="bd-edge r" id="bdEdgeR" aria-label="右を見る" hidden>›</button></div>
+        <p class="bd-zoomnote" id="bdZoomNote" hidden>拡大中です。何もない所を横にスワイプすると、見る位置を動かせます。全体を見るときは「🔍 拡大」をもう一度押してください。</p>
+        <div class="bd-desc-w"><label class="bd-desc-k" for="bdDesc">解説</label><textarea id="bdDesc" maxlength="600" rows="3" placeholder="✎ 解説を書く(考えたこと、読み方、根拠にした投稿など)"></textarea></div>
+        <p class="bd-paper-foot">印の意味:♥ 好意 ⚡ 対立 ✦ 因縁 ? 謎(使い方は自由です)<br>人物の顔の画像:原作者(野良犬アンタッチャブル)の投稿より(<a href="{{ site.data.characters.first.image_source }}" target="_blank" rel="noopener">出典</a>)<br>#25楽園_編纂 考察ボード ― 資料集のファンの遊びです(作中の公式設定ではありません)</p>
+      </div>
+
+      <section class="bd-done" aria-labelledby="bdDoneH">
+        <h2 id="bdDoneH">できあがったら</h2>
+        <div class="bd-done-g">
+          <h3>① 画像にする</h3>
+          <p class="bd-opts">解説の位置<span class="bd-seg2"><label><input type="radio" name="bdPos" value="bottom" checked><span>下</span></label><label><input type="radio" name="bdPos" value="right"><span>右</span></label></span></p>
+          <div class="bd-out-btns"><button type="button" id="bdShareImg" class="main" hidden>Xなどに送る…</button><button type="button" id="bdPng" class="main">画像を保存</button><button type="button" id="bdCopyImg" hidden>画像をコピー</button></div>
+          <p class="lab-status" id="bdStatus" aria-live="polite"></p>
+        </div>
+        <div class="bd-done-g">
+          <h3>② リンクで渡す</h3>
+          <p class="bd-done-note">このリンクを開いた人のブラウザに、同じボードの写しができます(画像ではありません)。続きを考えてもらうときに使えます。</p>
+          <button type="button" id="bdShareBtn">共有リンクを作る</button>
+          <div class="bd-share" id="bdShare" hidden>
+            <input id="bdShareUrl" readonly aria-label="共有リンク"><button type="button" id="bdCopy">コピー</button>
+            <p>リンクにはボードの中身がそのまま入っています。資料集のサーバーには何も送られません。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="bd-toast" id="bdToast" role="status" aria-live="polite" hidden></p>
+  <div class="bd-act" id="bdAct" hidden><b id="actName"></b><span><button type="button" data-a="link"><i>🔗</i>つなぐ</button><button type="button" data-a="memo"><i>✎</i>メモ</button><button type="button" data-a="del"><i>×</i>消す</button><button type="button" data-a="x"><i>↩</i>閉じる</button></span><span class="bd-act-w"><em>幅</em><button type="button" data-a="wm" aria-label="幅を狭く">−</button><button type="button" data-a="w0">元に戻す</button><button type="button" data-a="wp" aria-label="幅を広く">＋</button></span></div>
+  <div class="bd-sheet" id="bdSheet" hidden><div class="bd-ed-h"><b id="sheetName">メモ</b></div><textarea id="sheetTa" maxlength="300" rows="4" placeholder="メモを書く"></textarea><div class="bd-ed-f"><span></span><button type="button" class="main" id="sheetX">閉じる</button></div></div>
+  <div class="bd-ed" id="bdEd" hidden role="dialog" aria-label="糸の設定">
+    <div class="bd-ed-h"><b id="edTitle"></b><button type="button" data-x aria-label="閉じる">×</button></div>
+    <div class="bd-ed-body">
+      <div class="bd-ed-row"><span class="k">向き</span><span class="seg" id="edDir"><button type="button" data-d="none">― 線</button><button type="button" data-d="one">→ 一方向</button><button type="button" data-d="both">⇄ 両方向</button></span><button type="button" id="edSwap" title="向きを反転する">⇆</button></div>
+      <div class="bd-ed-row"><span class="k">色</span><span class="sw" id="edCol"></span></div>
+      <div class="bd-ed-dir" id="edR1"><div class="nm"></div><div class="mks" data-w="mk"></div><input data-w="t" list="bdLabels" maxlength="24" placeholder="関係を一言で(例:憧れ)"></div>
+      <div class="bd-ed-dir" id="edR2"><div class="nm"></div><div class="mks" data-w="mk2"></div><input data-w="u" list="bdLabels" maxlength="24" placeholder="関係を一言で"></div>
+    </div>
+    <div class="bd-ed-f"><button type="button" id="edDel">糸を消す</button><button type="button" data-x class="main">閉じる</button></div>
+  </div>
+  <datalist id="bdLabels"><option>好意</option><option>憧れ</option><option>信頼</option><option>執着</option><option>依存</option><option>保護</option><option>嫉妬</option><option>罪悪感</option><option>対立</option><option>因縁</option><option>家族</option><option>師弟</option><option>主従</option><option>監視</option><option>謎</option></datalist>
+</main>
+{% include lab-share.html %}
+{% capture bdj %}{"char":[{% for c in site.data.characters %}{"t":{{ c.name | jsonify }},"s":{{ c.cast | default: c.role | jsonify }},"c":{{ c.color | jsonify }},"p":{{ c.id | jsonify }},"m":1{% if c.image %},"img":{{ c.image | relative_url | jsonify }}{% endif %}},{% endfor %}{% for c in site.data.subcharacters %}{% if c.members %}{% for m in c.members %}{"t":{{ m.name | jsonify }},"s":{{ m.role | jsonify }},"c":{{ c.color | default: '#9aa6b5' | jsonify }}},{% endfor %}{% else %}{"t":{{ c.name | jsonify }},"s":{{ c.role | jsonify }},"c":{{ c.color | default: '#9aa6b5' | jsonify }}},{% endif %}{% endfor %}{"t":"","s":"","c":""}],
+"tl":[{% for era in site.data.timeline %}{% for e in era.events %}{% unless e.sensitive %}{"t":{{ e.year | append: '' | jsonify }},"s":{{ e.text | markdownify | strip_html | strip | jsonify }},"c":"{% if e.kind == 'incident' %}#e23b4a{% elsif e.kind == 'pop' %}#9bd58a{% else %}#7fa8ff{% endif %}"},{% endunless %}{% endfor %}{% endfor %}{"t":"","s":"","c":""}],
+"gl":[{% for g in site.data.glossary.in_world %}{% unless g.sensitive %}{"t":{{ g.term | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"c":"#e9c46a"},{% endunless %}{% endfor %}{"t":"","s":"","c":""}]}{% endcapture %}
+<script type="application/json" id="bdData">{{ bdj }}</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var D=JSON.parse($('bdData').textContent); Object.keys(D).forEach(function(k){ D[k]=D[k].filter(function(x){return x.t;}); });
+  var IMG={}; D.char.forEach(function(x){ if(x.p&&x.img) IMG[x.p]=x.img; });
+  var COL={red:'#e23b4a',pink:'#f07aa8',blue:'#6f9bff',gold:'#efc23f',white:'#d9d3de'};
+  var MK={'':'',heart:'♥',bolt:'⚡',star:'✦',q:'?'}, MKN={'':'印なし',heart:'好意',bolt:'対立',star:'因縁',q:'謎'};
+  var KEY='25rakuen-board-v1', bd=$('bd'), stage=$('bdStage'), svg=$('bdLines'), pal=$('bdPal');
+  var LW=960, k=1, kf=1, small=false, zf=window.innerWidth<400?2:1 /* 拡大の倍率(全体表示=1〜3)。幅の狭い端末は、はじめから2倍 */, zoom=false, sel=null, fellBack=false, scroller=$('bdScroll'); /* ボードは幅960の紙として扱い、狭い画面では縮めて表示する */
+  function scaleUp(){
+    var was=small; kf=Math.min(1,(scroller.clientWidth||LW)/LW); small=kf<0.8; if(!small) zf=1;
+    zf=Math.max(1,Math.min(3,zf)); k=small?Math.min(1.2,kf*zf):kf; zoom=small&&k>kf*1.01; stage.style.transform='scale('+k+')'; stage.style.setProperty('--k',k);
+    bd.style.width=zoom?Math.round(LW*k)+'px':''; scroller.classList.toggle('zoomed',zoom);
+    bd.classList.toggle('bd-small',small); document.body.classList.toggle('bd-sp',small);
+    var zb=$('bdZoom'); zb.setAttribute('aria-pressed',zoom?'true':'false'); zb.title=zoom?'押すと全体を表示します':'押すと拡大して表示します';
+    return was!==small;
+  }
+  /* 画面の下に出る短いお知らせ */
+  var tt; function toast(m,sticky){ var e=$('bdToast'); e.textContent=m||''; e.hidden=!m; clearTimeout(tt); if(m&&!sticky) tt=setTimeout(function(){ e.hidden=true; },2600); }
+  var SANS='"Zen Kaku Gothic New","Noto Sans JP",sans-serif', SERIF='"Shippori Mincho","Noto Serif JP",serif';
+  var tab='char', linkFrom=null, cur=null;
+
+  /* ---- 状態(読み込んだデータは必ず整える) ---- */
+  var SZ0={t:1.15,a:1.4,m:1.2,w:8,cw:'m'}, CWF={s:0.78,m:1,l:1.3};
+  function sz0(){ return {t:SZ0.t,a:SZ0.a,m:SZ0.m,w:SZ0.w,cw:SZ0.cw}; }
+  function blank(){ return {title:'',desc:'',pos:'bottom',showDesc:false,sz:sz0(),cards:[],links:[],seq:1}; }
+  function str(v,n){ return typeof v==='string'?v.slice(0,n):''; }
+  function num(v,a,b){ v=+v; return isFinite(v)?Math.max(a,Math.min(b,v)):a; }
+  function norm(o){
+    var s=blank(), ids={}, mx=0; if(!o||typeof o!=='object') return s;
+    s.title=str(o.title,40); s.desc=str(o.desc,600); s.pos=o.pos==='right'?'right':'bottom'; s.showDesc=o.showDesc===true;
+    if(o.sz&&typeof o.sz==='object'){ s.sz={t:num(o.sz.t,0.8,2.6),a:num(o.sz.a,0.8,2.6),m:num(o.sz.m,0.8,2.6),w:num(o.sz.w,2,16),cw:CWF.hasOwnProperty(o.sz.cw)?o.sz.cw:'m'}; }
+    (Array.isArray(o.cards)?o.cards:[]).slice(0,80).forEach(function(c){
+      if(!c||typeof c!=='object'||!/^c\d{1,6}$/.test(c.id)||ids[c.id]) return; ids[c.id]=1; mx=Math.max(mx,+c.id.slice(1));
+      s.cards.push({id:c.id,k:['char','tl','gl','note'].indexOf(c.k)>=0?c.k:'note',t:str(c.t,40),s:str(c.s,300),m:str(c.m,300),c:/^#[0-9a-fA-F]{3,8}$/.test(c.c)?c.c:'#f2efe9',p:IMG[c.p]?c.p:'',x:num(c.x,0,4000),y:num(c.y,0,6000),w:(+c.w>0)?Math.round(num(c.w,120,600)):0});
+    });
+    (Array.isArray(o.links)?o.links:[]).slice(0,200).forEach(function(l){
+      if(!l||!ids[l.a]||!ids[l.b]||l.a===l.b) return;
+      s.links.push({a:l.a,b:l.b,d:['none','one','both'].indexOf(l.d)>=0?l.d:'none',col:COL.hasOwnProperty(l.col)?l.col:'red',mk:MK.hasOwnProperty(l.mk)?l.mk:'',mk2:MK.hasOwnProperty(l.mk2)?l.mk2:'',t:str(l.t,24),u:str(l.u,24)});
+    });
+    s.seq=mx+1; return s;
+  }
+  var S=blank(); try{ S=norm(JSON.parse(localStorage.getItem(KEY))); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function short(s,n){ s=String(s||''); return s.length>n?s.slice(0,n)+'…':s; }
+  function find(id){ for(var i=0;i<S.cards.length;i++) if(S.cards[i].id===id) return S.cards[i]; return null; }
+  function cardEl(id){ return bd.querySelector('.bd-card[data-id="'+id+'"]'); }
+
+  /* ---- 左の一覧 ---- */
+  function renderPal(){
+    var f=($('bdFilter').value||'').trim(); pal.innerHTML='';
+    D[tab].filter(function(x){ return !f||(x.t+x.s).indexOf(f)>=0; }).forEach(function(x){
+      var li=document.createElement('li'), b=document.createElement('button'); b.type='button';
+      b.innerHTML=(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i style="background:'+esc(x.c)+'"></i>')+'<b>'+esc(x.t)+'</b><span>'+esc(short(x.s,40))+'</span>';
+      b.addEventListener('click',function(){ add({k:tab,t:x.t,s:short(x.s,60),c:x.c,p:x.img?x.p:''}); });
+      li.appendChild(b); pal.appendChild(li);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.bd-tabs button'),function(b){ b.addEventListener('click',function(){ tab=b.dataset.tab; [].forEach.call(document.querySelectorAll('.bd-tabs button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); renderPal(); }); });
+  $('bdFilter').addEventListener('input',renderPal);
+  /* 置いてあるカードと糸の印の場所 */
+  var GX=56, GY=100, LINKGAP=180; /* カードどうしの間(横・縦)と、糸でつないだ2枚の縁の間の目安 */
+  function boxes(){ var b=[]; S.cards.forEach(function(c){ var el=cardEl(c.id); if(el) b.push({x:c.x,y:c.y,w:el.offsetWidth,h:el.offsetHeight,gx:GX,gy:GY}); });
+    [].forEach.call(stage.querySelectorAll('.bd-chip'),function(m){ var w=m.offsetWidth,h=m.offsetHeight; b.push({x:parseFloat(m.style.left)-w/2,y:parseFloat(m.style.top)-h/2,w:w,h:h,gx:14,gy:14}); }); return b; }
+  function rectOf(c){ var el=cardEl(c.id); return {x:c.x,y:c.y,w:el?el.offsetWidth:estW(c),h:el?el.offsetHeight:estH(c)}; }
+  function rdist(A,B){ var dx=Math.max(0,B.x-(A.x+A.w),A.x-(B.x+B.w)), dy=Math.max(0,B.y-(A.y+A.h),A.y-(B.y+B.h)); return Math.hypot(dx,dy); }
+  /* 重なったカードを、重なった分だけ押し離す(右に寄せられなければ下へ) */
+  function resolveOverlaps(){
+    var M=24, moved=false, cs=S.cards.slice().sort(function(a,b){ return (a.y-b.y)||(a.x-b.x); });
+    for(var pass=0;pass<40;pass++){ var any=false;
+      for(var i=0;i<cs.length;i++) for(var j=i+1;j<cs.length;j++){ var A=rectOf(cs[i]), B=rectOf(cs[j]);
+        if(A.x<B.x+B.w+M&&B.x<A.x+A.w+M&&A.y<B.y+B.h+M&&B.y<A.y+A.h+M){
+          var c=cs[j], dxr=A.x+A.w+M-B.x, dyd=A.y+A.h+M-B.y;
+          if(dxr<dyd&&B.x+dxr+B.w<=LW-6) c.x=Math.round(B.x+dxr); else c.y=Math.round(B.y+dyd);
+          var el=cardEl(c.id); if(el){ el.style.left=c.x+'px'; el.style.top=c.y+'px'; } any=moved=true; } }
+      if(!any) break; }
+    if(moved){ save(); drawLines(); } return moved;
+  }
+  /* 糸でつないだ2枚が近すぎるときは、相手を空いている方へ離す */
+  function separate(a,b){
+    var A=rectOf(a), B=rectOf(b); if(rdist(A,B)>=LINKGAP) return;
+    var ux=(B.x+B.w/2)-(A.x+A.w/2), uy=(B.y+B.h/2)-(A.y+A.h/2), L=Math.hypot(ux,uy)||1; ux/=L; uy/=L; if(!ux&&!uy) ux=1;
+    for(var n=0;n<120&&rdist(A,B)<LINKGAP;n++){
+      var nx=B.x+ux*10, ny=B.y+uy*10;
+      if(nx<0||nx+B.w>LW-6){ ux=0; uy=uy>=0?1:-1; nx=B.x; ny=B.y+uy*10; }
+      if(ny<0){ uy=1; ny=B.y+10; }
+      B.x=Math.round(nx); B.y=Math.round(ny); }
+    b.x=B.x; b.y=B.y; var el=cardEl(b.id); if(el){ el.style.left=b.x+'px'; el.style.top=b.y+'px'; }
+    resolveOverlaps();
+  }
+  /* 置く前のカードの大きさの見積もり */
+  function estW(o){ var t=S.sz.t, f=CWF[S.sz.cw]; return Math.round((o.k==='note'?230*t:(o.p?170*t+48*S.sz.a:210*t))*f); }
+  function estH(o){ var t=S.sz.t; return Math.round(o.p?Math.max(48*S.sz.a,19*t*1.35*2)+17*t*1.5+14*t:(o.k==='note'?19*t*1.35+17*t*1.5+14*t:19*t*1.35+17*t*1.5*2+14*t)); }
+  function add(o,quiet){
+    o.id='c'+(S.seq++); o.p=o.p||''; o.x=20; o.y=20;
+    var w=estW(o), h=estH(o), B=boxes(), found=false;
+    for(var y=20;y<6000&&!found;y+=Math.max(24,Math.round(h/3))){ for(var x=20;x+w<=LW-10;x+=20){
+      if(!B.some(function(b){ return x<b.x+b.w+b.gx&&b.x<x+w+b.gx&&y<b.y+b.h+b.gy&&b.y<y+h+b.gy; })){ o.x=x; o.y=y; found=true; break; } } }
+    S.cards.push(o);
+    if(!quiet){ save(); render(); toast(short(o.t,14)+' を置きました。');
+      if(small&&$('bdSide').classList.contains('open')) $('bdSideTg').click(); /* スマホでは一覧を閉じる */
+      var el=cardEl(o.id); if(el){ var r=el.getBoundingClientRect(); if(r.top<70||r.bottom>window.innerHeight-20||r.left<0||r.right>window.innerWidth) el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'}); } }
+    return o;
+  }
+  $('bdNote').addEventListener('click',function(){ add({k:'note',t:'メモ',s:'',c:'#f2efe9'}); });
+  $('bdAlign').addEventListener('click',function(){
+    var ord={char:0,tl:1,gl:2,note:3}, cs=S.cards.slice().sort(function(a,b){ return (ord[a.k]-ord[b.k])||(S.cards.indexOf(a)-S.cards.indexOf(b)); });
+    var x=20,y=20,rowH=0,pk=null;
+    cs.forEach(function(c){ var el=cardEl(c.id), w=el?el.offsetWidth:estW(c), h=el?el.offsetHeight:estH(c);
+      if(x>20&&(x+w>LW-10||(pk&&c.k!==pk))){ x=20; y+=rowH+GY; rowH=0; }
+      c.x=x; c.y=y; x+=w+GX; rowH=Math.max(rowH,h); pk=c.k; });
+    save(); render(); if(cs.length) toast('カードを並べ直しました。');
+  });
+  $('bdCircle').addEventListener('click',function(){ circle(); });
+  function circle(){
+    var ppl=S.cards.filter(function(c){return c.k==='char';});
+    if(!ppl.length){ D.char.filter(function(x){return x.m;}).forEach(function(x){ ppl.push(add({k:'char',t:x.t,s:short(x.s,60),c:x.c,p:x.img?x.p:''},true)); }); render(); }
+    var mw=0, mh=0; ppl.forEach(function(c){ var el=cardEl(c.id); if(el){ mw=Math.max(mw,el.offsetWidth); mh=Math.max(mh,el.offsetHeight); } });
+    var W=LW, n=ppl.length, rx=Math.max(80,(W-mw)/2-12), ry=n>2?Math.min(1400,(mh+GY)/(1-Math.cos(2*Math.PI/n))):mh, cx=W/2, cy=ry+mh/2+20;
+    ppl.forEach(function(c,i){ var el=cardEl(c.id), w=el?el.offsetWidth:mw, h=el?el.offsetHeight:mh, a=-Math.PI/2+2*Math.PI*i/n; c.x=Math.max(0,Math.round(cx+rx*Math.cos(a)-w/2)); c.y=Math.max(0,Math.round(cy+ry*Math.sin(a)-h/2)); });
+    save(); render(); resolveOverlaps();
+  }
+
+  /* ---- ひな形(カードの配置と、言葉の付いていない糸だけを用意する) ---- */
+  var TPL={nz:{n:'凪とゼロ',ttl:'凪とゼロの関係を考える',p:['nagi','zero']},hs:{n:'白日とサクラ',ttl:'白日とサクラの関係を考える',p:['hakujitsu','sakura']},six:{n:'6人の相関',ttl:'6人の相関を考える'}};
+  var tplArm=null, tplT;
+  function tplMsg(h){ $('bdTplSt').innerHTML=h; }
+  function charCard(p){ var x=D.char.filter(function(d){return d.p===p;})[0]; return x?{k:'char',t:x.t,s:short(x.s,60),c:x.c,p:x.img?x.p:''}:null; }
+  function applyTpl(key){
+    var T=TPL[key]; if(!T) return;
+    if(S.cards.length&&tplArm!==key){ tplArm=key; clearTimeout(tplT); tplT=setTimeout(function(){ tplArm=null; tplMsg(''); },4000);
+      tplMsg('今のボードを置きかえます。もう一度「'+T.n+'」を押すと置きかえます。'); return; }
+    tplArm=null; clearTimeout(tplT);
+    var had=S.cards.length>0; if(had){ try{ localStorage.setItem(KEY+'-prev',JSON.stringify(S)); }catch(e){} }
+    closeEd(); sel=null; linkFrom=null;
+    S.cards=[]; S.links=[]; S.seq=1; if(!S.title.trim()) S.title=T.ttl; render();
+    if(key==='six'){ circle(); }
+    else { var A=add(charCard(T.p[0]),true), B=add(charCard(T.p[1]),true); render();
+      var ea=cardEl(A.id), eb=cardEl(B.id); A.x=40; A.y=60; B.y=60; B.x=Math.max(A.x+(ea?ea.offsetWidth:260)+LINKGAP+40,LW-40-(eb?eb.offsetWidth:260));
+      S.links.push({a:A.id,b:B.id,d:'both',col:'red',mk:'',mk2:'',t:'',u:''}); try{ localStorage.setItem(TIPKEY,'1'); }catch(e){} }
+    save(); syncMeta(); render();
+    tplMsg('ひな形「'+esc(T.n)+'」を置きました。'+(had?' <button type="button" id="bdTplUndo">元に戻す</button>':''));
+    var u=$('bdTplUndo'); if(u) u.addEventListener('click',function(){ try{ S=norm(JSON.parse(localStorage.getItem(KEY+'-prev'))); }catch(e){} save(); syncMeta(); render(); tplMsg('元のボードに戻しました。'); });
+    var bx=$('bdPaper'); if(bx&&bx.scrollIntoView&&small) bx.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  $('bdTpl').addEventListener('click',function(e){ e.stopPropagation(); var m=$('bdTplMenu'), o=m.hidden; tog(this,m,o); if(o){ tplMsg(''); $('bdBar').classList.remove('more-open'); $('bdMore').setAttribute('aria-expanded','false'); } });
+  [].forEach.call(document.querySelectorAll('#bdTplMenu [data-tpl]'),function(b){ b.addEventListener('click',function(){ applyTpl(b.dataset.tpl); }); });
+
+  /* ---- 大きさ ---- */
+  function applySize(){
+    bd.style.setProperty('--t',S.sz.t); bd.style.setProperty('--a',S.sz.a); bd.style.setProperty('--m',S.sz.m); bd.style.setProperty('--cw',CWF[S.sz.cw]);
+    [].forEach.call(document.querySelectorAll('.bd-cw button'),function(b){ var on=b.dataset.cw===S.sz.cw; b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false'); });
+    [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ var k=i.dataset.k; i.value=S.sz[k]; i.nextElementSibling.textContent=k==='w'?S.sz.w+'px':'×'+(+S.sz[k]).toFixed(2).replace(/0$/,''); var f=(i.value-i.min)/(i.max-i.min)*100; i.style.setProperty('--f',f+'%'); });
+  }
+  function fit(){ var W=LW; S.cards.forEach(function(c){ var el=cardEl(c.id); if(el&&c.x+el.offsetWidth>W){ c.x=Math.max(0,W-el.offsetWidth); el.style.left=c.x+'px'; } }); }
+  [].forEach.call(document.querySelectorAll('#bdSize input'),function(i){ i.addEventListener('input',function(){ S.sz[i.dataset.k]=+i.value; applySize(); fit(); drawLines(); save(); }); i.addEventListener('change',function(){ resolveOverlaps(); }); });
+  $('bdSizeReset').addEventListener('click',function(){ var cw=S.sz.cw; S.sz=sz0(); S.sz.cw=cw; applySize(); fit(); resolveOverlaps(); drawLines(); save(); });
+  [].forEach.call(document.querySelectorAll('.bd-cw button'),function(b){ b.addEventListener('click',function(){ S.sz.cw=b.dataset.cw; applySize(); fit(); resolveOverlaps(); drawLines(); save(); }); });
+  function tog(btn,box,open){ box.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false'); var a=btn.querySelector('span'); if(a) a.textContent=open?'▲':'▼'; }
+  $('bdSizeTg').addEventListener('click',function(){ tog(this,$('bdSize'),$('bdSize').hidden); });
+  $('bdSideTg').addEventListener('click',function(){ var o=!$('bdSide').classList.contains('open'); $('bdSide').classList.toggle('open',o); this.setAttribute('aria-expanded',o?'true':'false'); this.querySelector('span').textContent=o?'▲':'▼'; });
+  $('bdZoom').addEventListener('click',function(){ zf=zoom?1:2; scaleUp(); fit(); drawLines(); edges(); });
+  /* ---- 指2本での拡大・縮小(スマホ) ---- */
+  var pinch=null, pinchEnd=0, dragNow=null, sbox=scroller.parentNode; /* 端の ‹ › の上から始めたピンチも拾うため、枠全体で受ける */
+  function tdist(t){ return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY); }
+  sbox.addEventListener('touchstart',function(e){
+    if(!small||e.touches.length!==2) return;
+    if(dragNow){ var d=dragNow; d.c.x=d.ox; d.c.y=d.oy; d.el.style.left=d.ox+'px'; d.el.style.top=d.oy+'px'; d.el.classList.remove('dragging'); dragNow=null; drawLines(); } /* 指1本目で動きかけたカードは元に戻す */
+    var r=bd.getBoundingClientRect(), sr=scroller.getBoundingClientRect(), mx=(e.touches[0].clientX+e.touches[1].clientX)/2, my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    pinch={d0:tdist(e.touches)||1,z0:zf,fx:(mx-sr.left+scroller.scrollLeft)/k,fy:(my-r.top)/k};
+  },{passive:true});
+  sbox.addEventListener('touchmove',function(e){
+    if(!pinch||e.touches.length!==2) return; e.preventDefault();
+    var mx=(e.touches[0].clientX+e.touches[1].clientX)/2, my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    zf=Math.max(1,Math.min(3,pinch.z0*tdist(e.touches)/pinch.d0)); scaleUp(); drawLines();
+    var sr=scroller.getBoundingClientRect(); scroller.scrollLeft=pinch.fx*k-(mx-sr.left);
+    var r=bd.getBoundingClientRect(), dy=r.top+pinch.fy*k-my; if(Math.abs(dy)>1) window.scrollBy(0,dy); /* 指の間の点が動かないように合わせる */
+    edges();
+  },{passive:false});
+  function pinchOff(e){ if(pinch&&(!e.touches||e.touches.length<2)){ pinch=null; pinchEnd=Date.now(); fit(); drawLines(); edges(); } }
+  sbox.addEventListener('touchend',pinchOff); sbox.addEventListener('touchcancel',pinchOff);
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){ sbox.addEventListener(n,function(e){ if(small) e.preventDefault(); },{passive:false}); }); /* iOS Safari のページ全体の拡大と取り合わない */
+  /* 拡大中:見えていない側があることを、端の影と ‹ › で知らせる */
+  function edges(){ var sl=scroller.scrollLeft, max=scroller.scrollWidth-scroller.clientWidth-2;
+    $('bdEdgeL').hidden=!(zoom&&sl>2); $('bdEdgeR').hidden=!(zoom&&sl<max); $('bdZoomNote').hidden=!zoom; }
+  scroller.addEventListener('scroll',edges,{passive:true}); window.addEventListener('resize',edges);
+  $('bdEdgeL').addEventListener('click',function(){ scroller.scrollBy({left:-scroller.clientWidth*0.7,behavior:'smooth'}); });
+  $('bdEdgeR').addEventListener('click',function(){ scroller.scrollBy({left:scroller.clientWidth*0.7,behavior:'smooth'}); });
+  setTimeout(edges,0);
+  $('bdMore').addEventListener('click',function(e){ e.stopPropagation(); var o=!$('bdBar').classList.contains('more-open'); $('bdBar').classList.toggle('more-open',o); this.setAttribute('aria-expanded',o?'true':'false'); });
+  document.addEventListener('click',function(e){ var bar=$('bdBar'); if(bar.classList.contains('more-open')&&!e.target.closest('#bdMoreItems')&&!e.target.closest('#bdSize')){ bar.classList.remove('more-open'); $('bdMore').setAttribute('aria-expanded','false'); } });
+  /* 初めての人への案内(閉じたら二度と出さない) */
+  var TIPKEY='25rakuen-board-tip';
+  function tipDone(){ try{ return !!localStorage.getItem(TIPKEY); }catch(e){ return false; } }
+  function tipCheck(){ var t=$('bdTip'); if(tipDone()){ t.hidden=true; return; } t.hidden=!(S.cards.length>=2&&!S.links.length); }
+  $('bdTipX').addEventListener('click',function(){ try{ localStorage.setItem(TIPKEY,'1'); }catch(e){} $('bdTip').hidden=true; });
+
+  /* ---- タイトルと解説 ---- */
+  function syncMeta(){ applySize(); $('bdTitle').value=S.title; $('bdDesc').value=S.desc; $('bdShowDesc').checked=S.showDesc; [].forEach.call(document.querySelectorAll('[name=bdPos]'),function(r){ r.checked=r.value===S.pos; }); }
+  $('bdTitle').addEventListener('input',function(){ S.title=this.value; save(); });
+  $('bdDesc').addEventListener('input',function(){ S.desc=this.value; save(); });
+  $('bdShowDesc').addEventListener('change',function(){ S.showDesc=this.checked; save(); render(); resolveOverlaps(); });
+  [].forEach.call(document.querySelectorAll('[name=bdPos]'),function(r){ r.addEventListener('change',function(){ S.pos=r.value; save(); }); });
+
+  /* ---- カード ---- */
+  function render(){
+    [].forEach.call(bd.querySelectorAll('.bd-card,.bd-chip'),function(e){e.remove();});
+    var ce=small?'':' contenteditable="true" spellcheck="false"';
+    S.cards.forEach(function(c){
+      var el=document.createElement('div'); el.className='bd-card'+(sel===c?' sel':'')+(c.k==='note'?' note':'')+(c.p?' has-av':'')+(linkFrom===c.id?' linking':''); el.dataset.id=c.id;
+      el.style.left=c.x+'px'; el.style.top=c.y+'px'; el.style.borderTopColor=c.c; if(c.w){ el.style.width=c.w+'px'; el.style.maxWidth='none'; el.style.minWidth='0'; el.classList.add('fixed-w'); }
+      el.innerHTML='<div class="bd-card-h">'+(c.p?'<img class="bd-av" src="'+esc(IMG[c.p])+'" alt="" draggable="false">':'')+'<b>'+esc(c.t)+'</b><span class="bd-card-btns"><button type="button" class="bd-ln" title="糸でつなぐ">🔗</button><button type="button" class="bd-rm" title="カードを消す">×</button></span></div>'
+        +(c.k==='note'?'<p class="bd-memo"'+ce+' data-ph="ここに考察を書く">'+esc(c.s)+'</p>'
+          :((c.k!=='char'||S.showDesc)&&c.s?'<p class="bd-sub">'+esc(c.s)+'</p>':'')+'<p class="bd-memo"'+ce+' data-ph="＋ メモ">'+esc(c.m||'')+'</p>')
+        +'<span class="bd-rs" title="引っぱると幅が変わります(ダブルクリックで元に戻す)" aria-hidden="true"></span>';
+      stage.appendChild(el);
+      var pp=el.querySelector('.bd-memo'); pp.addEventListener('input',function(){ var t=pp.textContent.slice(0,300); if(!t&&pp.innerHTML) pp.innerHTML=''; if(c.k==='note') c.s=t; else c.m=t; save(); drawLines(); });
+      var im=el.querySelector('img'); if(im) im.addEventListener('load',drawLines);
+      el.querySelector('.bd-rm').addEventListener('click',function(e){ e.stopPropagation(); S.cards=S.cards.filter(function(x){return x.id!==c.id;}); S.links=S.links.filter(function(l){return l.a!==c.id&&l.b!==c.id;}); closeEd(); save(); render(); });
+      el.querySelector('.bd-ln').addEventListener('click',function(e){ e.stopPropagation(); linkFrom=(linkFrom===c.id?null:c.id); toast(linkFrom?'つなぐ相手のカードを押してください。':'',true); render(); });
+      el.addEventListener('click',function(){
+        if(!linkFrom||linkFrom===c.id) return;
+        var l=S.links.filter(function(l){return (l.a===linkFrom&&l.b===c.id)||(l.b===linkFrom&&l.a===c.id);})[0];
+        var isNew=!l; if(!l){ l={a:linkFrom,b:c.id,d:'none',col:'red',mk:'',mk2:'',t:'',u:''}; S.links.push(l); }
+        var from=find(linkFrom); linkFrom=null; toast(''); try{ localStorage.setItem(TIPKEY,'1'); }catch(e){} save(); render(); if(isNew&&from) separate(from,c); save(); openEd(l);
+      });
+      drag(el,c); resizer(el,c);
+    });
+    fit(); drawLines(); tipCheck();
+  }
+
+  /* ---- 糸 ---- */
+  function rect(id){ var c=find(id), el=cardEl(id); return c&&el?{x:c.x,y:c.y,w:el.offsetWidth,h:el.offsetHeight}:null; }
+  function edge(r,tx,ty){ var cx=r.x+r.w/2, cy=r.y+r.h/2, dx=tx-cx, dy=ty-cy; if(!dx&&!dy) return {x:cx,y:cy}; var pad=Math.max(7,S.sz.w*0.7), t=Math.min(dx?(r.w/2+pad)/Math.abs(dx):1e9, dy?(r.h/2+pad)/Math.abs(dy):1e9); return {x:cx+dx*t,y:cy+dy*t}; }
+  function segs(l){
+    var A=rect(l.a), B=rect(l.b); if(!A||!B) return [];
+    var ac={x:A.x+A.w/2,y:A.y+A.h/2}, bc={x:B.x+B.w/2,y:B.y+B.h/2}, dx=bc.x-ac.x, dy=bc.y-ac.y, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L;
+    function sg(off,FR,fc,TR,tc,arrow,mk,t,w){ var p=edge(FR,tc.x,tc.y), q=edge(TR,fc.x,fc.y); p={x:p.x+nx*off,y:p.y+ny*off}; q={x:q.x+nx*off,y:q.y+ny*off};
+      var ch=(Math.max(16*S.sz.t,18*S.sz.m)*1.45+9*S.sz.t)/2+S.sz.w*0.5+3, lo=off?(off>0?ch:-ch):0; return {p:p,q:q,arrow:arrow,mk:mk,t:t,w:w,m:{x:(p.x+q.x)/2+nx*lo,y:(p.y+q.y)/2+ny*lo}}; }
+    var o2=S.sz.w*0.9+3;
+    if(l.d==='both') return [sg(o2,A,ac,B,bc,true,l.mk,l.t,1),sg(-o2,B,bc,A,ac,true,l.mk2,l.u,2)];
+    return [sg(0,A,ac,B,bc,l.d==='one',l.mk,l.t,1)];
+  }
+  function drawLines(){
+    svg.innerHTML='<defs>'+Object.keys(COL).map(function(k){ return '<marker id="ar-'+k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+COL[k]+'"/></marker>'; }).join('')+'</defs>';
+    [].forEach.call(bd.querySelectorAll('.bd-chip'),function(e){e.remove();});
+    var h=Math.max(680,S.cards.reduce(function(m,c){var el=cardEl(c.id);return Math.max(m,c.y+(el?el.offsetHeight:0)+40);},0));
+    stage.style.height=h+'px'; bd.style.height=Math.ceil(h*k)+'px'; svg.setAttribute('width',LW); svg.setAttribute('height',h);
+    S.links.forEach(function(l){
+      segs(l).forEach(function(s){
+        var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+        ln.setAttribute('x1',s.p.x); ln.setAttribute('y1',s.p.y); ln.setAttribute('x2',s.q.x); ln.setAttribute('y2',s.q.y); ln.setAttribute('stroke',COL[l.col]); ln.setAttribute('stroke-width',S.sz.w); if(!s.arrow) ln.setAttribute('stroke-linecap','round');
+        if(s.arrow) ln.setAttribute('marker-end','url(#ar-'+l.col+')'); svg.appendChild(ln);
+        var m=document.createElement('button'); m.type='button'; m.className='bd-chip'+(cur===l?' on':''); m.style.left=s.m.x+'px'; m.style.top=s.m.y+'px'; m.style.borderColor=COL[l.col];
+        m.innerHTML=(s.mk?'<i style="color:'+COL[l.col]+'">'+MK[s.mk]+'</i>':'')+(s.t?'<span>'+esc(s.t)+'</span>':(s.mk?'':'<span class="ph">＋</span>'));
+        m.title='糸の設定'; m.addEventListener('click',function(e){ e.stopPropagation(); openEd(l); });
+        stage.appendChild(m);
+      });
+    });
+  }
+  function drag(el,c){
+    var sx,sy,ox,oy,moved=false;
+    el.addEventListener('pointerdown',function(e){ if(e.target.closest('button,[contenteditable],.bd-rs')||pinch) return; sx=e.clientX; sy=e.clientY; ox=c.x; oy=c.y; moved=false; dragNow={el:el,c:c,ox:ox,oy:oy}; el.setPointerCapture(e.pointerId); el.classList.add('dragging'); });
+    el.addEventListener('pointermove',function(e){ if(!el.hasPointerCapture(e.pointerId)||pinch||!dragNow) return; var dx=(e.clientX-sx)/k, dy=(e.clientY-sy)/k; if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>4) moved=true;
+      c.x=Math.max(0,Math.min(LW-el.offsetWidth,ox+dx)); c.y=Math.max(0,oy+dy); el.style.left=c.x+'px'; el.style.top=c.y+'px'; drawLines(); });
+    el.addEventListener('pointerup',function(e){ var was=dragNow; dragNow=null; if(el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); el.classList.remove('dragging'); if(!was||pinch||Date.now()-pinchEnd<450) return; if(moved){ save(); if(cur) placeEd(); } else if(small&&!linkFrom) selectCard(c); });
+    el.addEventListener('pointercancel',function(){ dragNow=null; el.classList.remove('dragging'); });
+  }
+  /* 右下の角を引っぱって、カードの幅を変える(ダブルクリック/ダブルタップで元に戻す) */
+  var lastTap=0;
+  function setW(c,w){ c.w=w?Math.round(Math.max(120,Math.min(600,Math.min(w,LW-c.x)))):0; }
+  function resizer(el,c){
+    var h=el.querySelector('.bd-rs'), sx, sw, mv;
+    h.addEventListener('pointerdown',function(e){ if(pinch) return; e.stopPropagation(); e.preventDefault(); sx=e.clientX; sw=el.offsetWidth; mv=false; h.setPointerCapture(e.pointerId); el.classList.add('resizing'); });
+    h.addEventListener('pointermove',function(e){ if(!h.hasPointerCapture(e.pointerId)) return; var dx=(e.clientX-sx)/k; if(Math.abs(e.clientX-sx)>3) mv=true; if(!mv) return;
+      var w=Math.round(Math.max(120,Math.min(600,LW-c.x,sw+dx))); el.style.width=w+'px'; el.style.maxWidth='none'; el.style.minWidth='0'; c.w=w; drawLines(); });
+    h.addEventListener('pointerup',function(e){ if(h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId); el.classList.remove('resizing');
+      if(mv){ save(); resolveOverlaps(); drawLines(); return; }
+      var now=Date.now(); if(now-lastTap<350){ lastTap=0; c.w=0; save(); render(); resolveOverlaps(); toast('幅を元に戻しました。'); } else lastTap=now; });
+    h.addEventListener('click',function(e){ e.stopPropagation(); });
+  }
+
+  /* ---- 糸の設定 ---- */
+  var ed=$('bdEd');
+  $('edCol').innerHTML=Object.keys(COL).map(function(k){ return '<button type="button" data-c="'+k+'" style="background:'+COL[k]+'" aria-label="'+k+'"></button>'; }).join('');
+  [].forEach.call(ed.querySelectorAll('.mks'),function(box){ box.innerHTML=Object.keys(MK).map(function(k){ return '<button type="button" data-m="'+k+'" title="'+MKN[k]+'">'+(MK[k]||'なし')+'</button>'; }).join(''); });
+  function nm(id){ var c=find(id); return c?short(c.t,10):'?'; }
+  function fillEd(){
+    if(!cur) return; var A=nm(cur.a), B=nm(cur.b);
+    $('edTitle').textContent=A+' と '+B;
+    [].forEach.call(ed.querySelectorAll('#edDir button'),function(b){ b.classList.toggle('on',b.dataset.d===cur.d); });
+    [].forEach.call(ed.querySelectorAll('#edCol button'),function(b){ b.classList.toggle('on',b.dataset.c===cur.col); });
+    $('edSwap').hidden=cur.d==='none';
+    $('edR1').querySelector('.nm').textContent=cur.d==='none'?A+' ― '+B:A+' → '+B;
+    $('edR2').querySelector('.nm').textContent=B+' → '+A;
+    $('edR2').hidden=cur.d!=='both';
+    [['edR1','mk','t'],['edR2','mk2','u']].forEach(function(r){ var row=$(r[0]); [].forEach.call(row.querySelectorAll('.mks button'),function(b){ b.classList.toggle('on',b.dataset.m===cur[r[1]]); }); var inp=row.querySelector('input'); if(document.activeElement!==inp) inp.value=cur[r[2]]; });
+  }
+  function asSheet(){ return window.matchMedia('(max-width:860px), (max-height:520px)').matches; }
+  function placeEd(){
+    ed.classList.toggle('as-sheet',asSheet()); if(asSheet()){ ed.style.left=''; ed.style.top=''; return; }
+    var chip=bd.querySelector('.bd-chip.on'), r=chip?chip.getBoundingClientRect():bd.getBoundingClientRect();
+    var w=ed.offsetWidth, h=ed.offsetHeight, x=Math.min(window.innerWidth-w-10,Math.max(10,r.left+r.width/2-w/2)), y=r.bottom+10;
+    if(y+h>window.innerHeight-10) y=Math.max(10,r.top-h-10);
+    ed.style.left=x+'px'; ed.style.top=y+'px';
+  }
+  function openEd(l){ cur=l; ed.hidden=false; drawLines(); fillEd(); placeEd(); }
+  function closeEd(){ if(!cur&&ed.hidden) return; cur=null; ed.hidden=true; drawLines(); }
+  function upd(){ save(); drawLines(); fillEd(); }
+  ed.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||!cur) return;
+    if(b.hasAttribute('data-x')) return closeEd();
+    if(b.dataset.d){ cur.d=b.dataset.d; return upd(); }
+    if(b.dataset.c){ cur.col=b.dataset.c; return upd(); }
+    if(b.dataset.m!=null){ var w=b.parentNode.dataset.w; cur[w]=b.dataset.m; return upd(); }
+    if(b.id==='edSwap'){ var t=cur.a; cur.a=cur.b; cur.b=t; t=cur.t; cur.t=cur.u; cur.u=t; t=cur.mk; cur.mk=cur.mk2; cur.mk2=t; if(cur.d==='one'){ cur.u=''; cur.mk2=''; } return upd(); }
+    if(b.id==='edDel'){ S.links=S.links.filter(function(x){return x!==cur;}); save(); closeEd(); }
+  });
+  [].forEach.call(ed.querySelectorAll('input'),function(inp){ inp.addEventListener('input',function(){ if(!cur) return; cur[inp.dataset.w]=inp.value.slice(0,24); save(); drawLines(); }); });
+  document.addEventListener('pointerdown',function(e){ if(!ed.hidden&&!ed.contains(e.target)&&!e.target.closest('.bd-chip')) closeEd(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeEd(); });
+  window.addEventListener('scroll',function(){ if(cur) placeEd(); },{passive:true});
+
+  /* ---- 全部消す ---- */
+  var clr=$('bdClear'), armed=false;
+  clr.addEventListener('click',function(){ if(!armed){ armed=true; clr.textContent='もう一度押すと消えます'; setTimeout(function(){armed=false; clr.textContent='全部消す';},3000); return; } S=blank(); save(); armed=false; clr.textContent='全部消す'; closeEd(); syncMeta(); render(); });
+
+  /* ---- 共有リンク(ボードの中身を # の後ろに入れる。# 以降はサーバーに送られない) ---- */
+  function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function dec(b){ b=b.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+  $('bdShareBtn').addEventListener('click',function(){
+    var box=$('bdShare'), url=location.origin+location.pathname+'#b='+enc(S); box.hidden=!box.hidden; $('bdShareUrl').value=url;
+    var p=box.querySelector('p'); p.classList.toggle('warn',url.length>6000);
+    if(url.length>6000) p.textContent='ボードが大きいため、リンクがとても長くなっています('+url.length+'文字)。うまく開けないときは、画像で共有してください。';
+  });
+  $('bdCopy').addEventListener('click',function(){ var i=$('bdShareUrl'), b=this; i.select(); var ok=function(){ b.textContent='コピーしました'; setTimeout(function(){b.textContent='コピー';},1800); }; if(navigator.clipboard) navigator.clipboard.writeText(i.value).then(ok,function(){}); else { try{ document.execCommand('copy'); ok(); }catch(e){} } });
+  (function(){
+    var m=location.hash.match(/^#b=([A-Za-z0-9_-]{4,})$/); if(!m) return;
+    var box=$('bdIn'), inc; box.hidden=false;
+    try{ inc=norm(dec(m[1])); }catch(e){ box.innerHTML='<p>共有リンクを読み込めませんでした。リンクが途中で切れているかもしれません。</p>'; return; }
+    box.innerHTML='<p>共有されたボード'+(inc.title?'「'+esc(inc.title)+'」':'')+'(カード'+inc.cards.length+'枚)を受け取りました。開くと、今のボードはこの写しに置きかわります。</p><button type="button" class="main" data-a="open">開く</button><button type="button" data-a="no">開かない</button>';
+    box.addEventListener('click',function(e){ var a=e.target.closest('button'); if(!a) return; a=a.dataset.a;
+      history.replaceState(null,'',location.pathname);
+      if(a==='open'){ try{ localStorage.setItem(KEY+'-prev',JSON.stringify(S)); }catch(e){} S=inc; save(); syncMeta(); render(); box.innerHTML='<p>共有されたボードを開きました。</p><button type="button" data-a="back">元のボードに戻す</button><button type="button" data-a="no">閉じる</button>'; }
+      else if(a==='back'){ try{ S=norm(JSON.parse(localStorage.getItem(KEY+'-prev'))); }catch(e){} save(); syncMeta(); render(); box.hidden=true; }
+      else box.hidden=true;
+    });
+  })();
+
+  /* ---- 画像にする ---- */
+  var NOHEAD='」』）)、。，．,.!?！？ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…';
+  function wrapLines(g,text,w){ var out=[]; String(text).split('\n').forEach(function(par){ var line=''; Array.from(par).forEach(function(ch){ if(g.measureText(line+ch).width>w&&NOHEAD.indexOf(ch)<0&&line){ out.push(line); line=ch; } else line+=ch; }); out.push(line); }); return out; }
+  function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  /* カードの中での位置(画面の縮小表示に左右されない値) */
+  function offs(node,card){ var x=0,y=0,n=node; while(n&&n!==card){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; } if(n!==card){ x-=card.offsetLeft; y-=card.offsetTop; } return {x:x,y:y}; }
+  function makeCanvas(){
+    closeEd(); bd.classList.add('bd-exporting'); /* 空のメモ欄を除いた大きさで測って描く */
+    try{ return paint(); } finally { bd.classList.remove('bd-exporting'); drawLines(); }
+  }
+  function paint(){
+    var x0=1e9,y0=1e9,x1=0,y1=0; S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; x0=Math.min(x0,c.x); y0=Math.min(y0,c.y); x1=Math.max(x1,c.x+el.offsetWidth); y1=Math.max(y1,c.y+el.offsetHeight); }); if(x0>x1){x0=0;y0=0;x1=600;y1=300;}
+    var T=S.sz.t, title=S.title.trim(), desc=S.desc.trim(), right=S.pos==='right'&&!!desc, TF=Math.round(36.5*T), th=title?TF+44:0;
+    var P=44, PT=title?22:P, bw0=x1-x0+P*2, bw=bw0, bh=y1-y0+PT+P, k=2 /* 書き出しの解像度。下で大きすぎるときは下げる */, tmp=document.createElement('canvas').getContext('2d');
+    var dw=0, dl=[], dh=0, DF=Math.round(21*T), DL=Math.round(DF*1.58);
+    tmp.font='400 '+DF+'px '+SANS;
+    function layDesc(r){ if(!desc) return; if(r){ bw=bw0; dw=Math.round(470*T); dl=wrapLines(tmp,desc,dw-64); dh=dl.length*DL+Math.round(70*T); } else { dw=0; bw=Math.max(bw0,720); dl=wrapLines(tmp,desc,bw-72); dh=dl.length*DL+Math.round(66*T); } }
+    layDesc(right);
+    fellBack=false; if(right&&(bw+dw)/(th+Math.max(bh,dh)+80)>2){ right=false; fellBack=true; layDesc(false); } /* 横長になりすぎるときは解説を下に回す */
+    var used={}; S.links.forEach(function(l){ if(l.mk) used[l.mk]=1; if(l.d==='both'&&l.mk2) used[l.mk2]=1; });
+    var face=S.cards.some(function(c){return c.p;}), W=Math.max(640,bw+dw);
+    var foot=[]; if(Object.keys(used).length) foot.push('印:'+Object.keys(used).map(function(k){return MK[k]+' '+MKN[k];}).join('  ')+'(このボードを作った人の使い方)');
+    if(face) foot.push('人物の画像:原作者(野良犬アンタッチャブル)の投稿より  x.com/norainu_unt');
+    foot.push('#25楽園_編纂 考察ボード ― 資料集のファンの遊び(作中の公式設定ではありません)  25rakuen.github.io');
+    /* 末尾の行は、横600pxに縮めても約10px以上に見える大きさにする(長い行は折り返す) */
+    var FF=Math.max(Math.round(13*T),Math.ceil(W*10.5/600)); tmp.font='500 '+FF+'px '+SANS;
+    foot=foot.reduce(function(a,t){ return a.concat(wrapLines(tmp,t,W-72)); },[]);
+    var FL=Math.round(FF*1.6), fh=FL*foot.length+Math.round(FF*0.9);
+    var H=th+(right?Math.max(bh,dh):bh+dh)+fh;
+    k=Math.min(2,Math.sqrt(16000000/(W*H))); var cv=document.createElement('canvas'); cv.width=Math.round(W*k); cv.height=Math.round(H*k); var g=cv.getContext('2d'); g.scale(k,k);
+    g.fillStyle='#120f17'; g.fillRect(0,0,W,H);
+    if(title){ g.fillStyle='#ece6ef'; g.font='800 '+TF+'px '+SERIF; g.fillText(title,36,20+TF); g.fillStyle='#e23b4a'; g.fillRect(36,30+TF,Math.round(62*T),Math.max(3,Math.round(3.5*T))); }
+    g.save(); g.translate(P-x0,th+PT-y0);
+    S.links.forEach(function(l){ var col=COL[l.col]; segs(l).forEach(function(s){
+      var LW=S.sz.w, a=Math.atan2(s.q.y-s.p.y,s.q.x-s.p.x), HL=4*LW, ex=s.arrow?s.q.x-Math.cos(a)*HL*0.6:s.q.x, ey=s.arrow?s.q.y-Math.sin(a)*HL*0.6:s.q.y;
+      g.strokeStyle=col; g.lineWidth=LW; g.lineCap='round'; g.beginPath(); g.moveTo(s.p.x,s.p.y); g.lineTo(ex,ey); g.stroke();
+      if(s.arrow){ var bx=s.q.x-Math.cos(a)*HL, by=s.q.y-Math.sin(a)*HL, px=-Math.sin(a)*HL/2, py=Math.cos(a)*HL/2; g.fillStyle=col; g.beginPath(); g.moveTo(s.q.x,s.q.y); g.lineTo(bx+px,by+py); g.lineTo(bx-px,by-py); g.closePath(); g.fill(); }
+    }); });
+    S.cards.forEach(function(c){ var el=cardEl(c.id); if(!el) return; var w=el.offsetWidth, h=el.offsetHeight, tx=c.x+10;
+      g.fillStyle=c.k==='note'?'#2a2433':'#1b1722'; g.fillRect(c.x,c.y,w,h); g.strokeStyle='#352e40'; g.lineWidth=1; g.strokeRect(c.x+.5,c.y+.5,w-1,h-1); g.fillStyle=c.c; g.fillRect(c.x,c.y,w,3);
+      var im=el.querySelector('img.bd-av');
+      if(im&&im.complete&&im.naturalWidth){ var o=offs(im,el), ix=c.x+o.x, iy=c.y+o.y, d=im.offsetWidth;
+        g.save(); g.beginPath(); g.arc(ix+d/2,iy+d/2,d/2,0,Math.PI*2); g.clip(); var s=Math.min(im.naturalWidth,im.naturalHeight); g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,ix,iy,d,d); g.restore();
+        g.strokeStyle=c.c; g.lineWidth=1.5; g.beginPath(); g.arc(ix+d/2,iy+d/2,d/2,0,Math.PI*2); g.stroke(); tx=ix+d+8; }
+      [].forEach.call(el.querySelectorAll('.bd-card-h b, p'),function(t){
+        var txt=t.textContent.trim(); if(!txt) return; var r=offs(t,el), cs=getComputedStyle(t), fs=parseFloat(cs.fontSize), lh=parseFloat(cs.lineHeight)||fs*1.5;
+        g.font=cs.fontWeight+' '+fs+'px '+SANS; g.fillStyle=cs.color; var yy=c.y+r.y+(lh-fs)/2+fs*0.88;
+        wrapLines(g,txt,t.offsetWidth+1).forEach(function(s){ if(yy<c.y+h-2){ g.fillText(s,c.x+r.x,yy); yy+=lh; } });
+      });
+    });
+    S.links.forEach(function(l){ var col=COL[l.col]; segs(l).forEach(function(s){
+      if(!s.mk&&!s.t) return; var mk=s.mk?MK[s.mk]:'', t=s.t||'', MF=18*S.sz.m, CF=16*T, pd=10*T; g.font='700 '+MF+'px '+SANS; var mw=mk?g.measureText(mk).width+(t?4*T:0):0; g.font='700 '+CF+'px '+SANS; var w=mw+g.measureText(t).width+pd*2, hh=Math.max(MF,CF)*1.45+6*T;
+      g.fillStyle='#1b1722'; rr(g,s.m.x-w/2,s.m.y-hh/2,w,hh,hh/2); g.fill(); g.strokeStyle=col; g.lineWidth=1.5*T; g.stroke();
+      var x=s.m.x-w/2+pd; if(mk){ g.fillStyle=col; g.font='700 '+MF+'px '+SANS; g.fillText(mk,x,s.m.y+MF*0.36); x+=mw; } g.fillStyle='#ece6ef'; g.font='700 '+CF+'px '+SANS; g.fillText(t,x,s.m.y+CF*0.36);
+    }); });
+    g.restore();
+    if(desc){
+      var dx=right?bw:36, dy=right?th+PT-8:th+bh;
+      if(right){ g.fillStyle='#17141d'; g.fillRect(bw,th,dw,Math.max(bh,dh)); dx=bw+32; }
+      g.fillStyle='#a69db0'; g.font='700 '+Math.round(DF*0.72)+'px '+SANS; g.fillText('解説',dx,dy+DF*0.7);
+      g.fillStyle='#ece6ef'; g.font='400 '+DF+'px '+SANS; var yy=dy+DF*2.2; dl.forEach(function(s){ g.fillText(s,dx,yy); yy+=DL; });
+    }
+    var fy=H-fh+FL*0.85; g.fillStyle='#8d84a0'; g.font='500 '+FF+'px '+SANS;
+    foot.forEach(function(t){ g.fillText(t,36,fy); fy+=FL; });
+    return cv;
+  }
+  LabImg.wire({save:$('bdPng'),share:$('bdShareImg'),copy:$('bdCopyImg'),status:$('bdStatus'),canvas:makeCanvas,note:function(){ return fellBack?'横に長くなりすぎるため、解説を下にして書き出しました。':''; },
+    name:function(){ return '25rakuen-board.png'; },
+    text:function(){ return '#25楽園_編纂\n考察ボード'+(S.title.trim()?'「'+S.title.trim()+'」':'')+'\n(資料集のファンの遊びです)\nhttps://25rakuen.github.io/board/'; }});
+
+  /* ---- スマホ:カードを押したときのメニューとメモ ---- */
+  var act=$('bdAct'), sheet=$('bdSheet');
+  function hideAct(){ act.hidden=true; document.body.classList.remove('bd-act-open'); }
+  var actAt=0; /* 開いた直後の同じタップの「クリック」がメニューのボタンに当たらないようにする */
+  function selectCard(c){ sel=c; actAt=Date.now(); $('actName').textContent=short(c.t,14); act.hidden=false; document.body.classList.add('bd-act-open'); render(); }
+  function closeAct(){ hideAct(); if(sel){ sel=null; render(); } }
+  act.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||!sel||Date.now()-actAt<250) return; var a=b.dataset.a, c=sel;
+    if(a==='link'){ linkFrom=c.id; sel=null; hideAct(); render(); toast('つなぐ相手のカードを押してください。',true); }
+    else if(a==='memo'){ hideAct(); $('sheetName').textContent=short(c.t,14)+' のメモ'; var ta=$('sheetTa'); ta.value=c.k==='note'?c.s:(c.m||''); ta.oninput=function(){ if(c.k==='note') c.s=ta.value.slice(0,300); else c.m=ta.value.slice(0,300); save(); render(); }; sheet.hidden=false; ta.focus(); }
+    else if(a==='wm'||a==='wp'||a==='w0'){ var el=cardEl(c.id), cw=c.w||(el?el.offsetWidth:240); if(a==='w0') setW(c,0); else setW(c,cw+(a==='wp'?40:-40)); save(); render(); resolveOverlaps(); toast(c.w?'幅 '+c.w+'px':'幅を元に戻しました。'); }
+    else if(a==='del'){ S.cards=S.cards.filter(function(x){return x!==c;}); S.links=S.links.filter(function(l){return l.a!==c.id&&l.b!==c.id;}); sel=null; hideAct(); save(); render(); }
+    else closeAct();
+  });
+  $('sheetX').addEventListener('click',function(){ sheet.hidden=true; sel=null; render(); });
+
+  /* 下から出る画面は、本文の重なり順に左右されないよう body 直下の層に移す(見た目は .lab のまま) */
+  var layer=document.createElement('div'); layer.className='lab bd-layer'; document.body.appendChild(layer);
+  ['bdToast','bdAct','bdSheet','bdEd'].forEach(function(id){ layer.appendChild($(id)); });
+  scaleUp(); syncMeta(); renderPal(); render(); window.addEventListener('resize',function(){ if(scaleUp()) render(); else { fit(); drawLines(); } if(cur) placeEd(); });
+})();
+</script>

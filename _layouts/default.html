@@ -50,6 +50,7 @@
     <a class="brand" href="#top"><span>#</span>25楽園</a>
     <ul>
       {% assign ids = "about,howto,world,timeline,characters,story,relations,glossary,sources" | split: "," %}{% assign E = site.data.en %}{% assign anyhidden = false %}{% for id in ids %}{% assign show = true %}{% if L == 'en' %}{% if id == 'timeline' or id == 'story' or id == 'relations' or id == 'glossary' %}{% unless E[id].translated %}{% assign show = false %}{% endunless %}{% elsif id == 'sources' %}{% unless E.schedule.translated or E.sources.translated %}{% assign show = false %}{% endunless %}{% endif %}{% endif %}{% unless show %}{% assign anyhidden = true %}{% endunless %}{% if show %}<li><a class="l" href="#{{ id }}">{{ ui.nav[forloop.index0] }}</a></li>
+      {% endif %}{% if id == 'glossary' and L == 'ja' %}<li><a class="l" href="#play">遊ぶ</a></li>
       {% endif %}{% endfor %}{% if anyhidden %}<li><a class="l" href="#more">More</a></li>{% endif %}
     </ul>
     <button type="button" class="srch-btn" data-srch-open aria-label="{{ ui.search_btn }}"><span aria-hidden="true">⌕</span><span class="srch-btn-l">{{ ui.search_btn }}</span></button>
