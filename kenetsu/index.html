@@ -45,6 +45,7 @@ sitemap: false
   .mt{margin:26px 0 0;padding:12px 14px;background:#0d0b11;border-left:3px solid #efc23f;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;color:#efc23f;white-space:pre-wrap;min-height:1.9em}
   .mt .cur{display:inline-block;width:.6em;height:1em;vertical-align:-.15em;background:#efc23f;animation:blink .8s steps(2,start) infinite}
   @keyframes blink{to{visibility:hidden}}
+  .mt a{color:#efc23f;text-decoration:underline;text-underline-offset:3px}
   @media (prefers-reduced-motion:reduce){.stamp::after{animation:none}}
   @media (max-width:560px){.doc{margin:0;padding:34px 20px 28px}.stamp{top:62px;right:10px;font-size:12px}.no{margin-bottom:30px}table{font-size:14px}}
 </style>
@@ -89,7 +90,7 @@ sitemap: false
     var w=W[k][0], m=W[k][1], h=document.createElement('span'); h.className='ok';
     for(var j=0;j<w.length;j++){ if(m.indexOf(j)>=0){ var b=document.createElement('b'); b.textContent=w[j]; h.appendChild(b); } else h.appendChild(document.createTextNode(w[j])); }
     rd.replaceWith(h); left--;
-    if(!left){ st.classList.add('off'); say('m> 解除。'); say('m> ……続きは、特区の照会端末で。'); }
+    if(!left){ st.classList.add('off'); say('m> 解除。'); say('m> ……続きは、特区の照会端末で。'); q.then(function(){ var t=mt.childNodes[mt.childNodes.length-2]; if(!t||t.nodeType!==3) return; var i=t.data.indexOf('特区の照会端末'); if(i<0) return; var r=t.splitText(i); r.splitText(7); var l=document.createElement('a'); l.href={{ '/' | relative_url | jsonify }}+'?q='; l.textContent=r.data; r.replaceWith(l); }); }
   }
   function edit(rd){
     if(rd.querySelector('input')) return; var k=+rd.dataset.i, keep=rd.innerHTML;

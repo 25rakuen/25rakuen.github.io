@@ -96,7 +96,12 @@
   }
   var BOOT_W={% if L == 'ja' %}['住民登録','住民票','転入届','住民課','住民証','じゅうみんひょう','じゅうみんとうろく']{% else %}[]{% endif %}, bootHit=false;
   var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
-  var data=null, last=null, n=0;
+  var data=null, last=null;
+  /* 「本日N回目の照会」:Enter で照会するたびに1つ増える。この端末のブラウザにだけ、その日の回数を覚えておく(保存できない環境では、ページを開いている間だけ数える)。 */
+  var day=new Date().toDateString(), cnt=0;
+  try{ var sv=JSON.parse(localStorage.getItem('25r-lookups')||'null'); if(sv&&sv.d===day) cnt=sv.n|0; }catch(e){}
+  function stamp(k){ var t=new Date(); log.textContent=T.log.replace('N',k).replace('T',('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)); }
+  function count(){ if(!q.value.trim()) return; cnt++; try{ localStorage.setItem('25r-lookups',JSON.stringify({d:day,n:cnt})); }catch(e){} stamp(cnt); }
   function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
   function norm(s){ s=(s||'').normalize('NFKC').toLowerCase(); return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}); }
   function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -136,12 +141,12 @@
   }
   function open(v){
     box.hidden=false; document.documentElement.classList.add('srch-on'); last=document.activeElement;
-    n++; var t=new Date(); log.textContent=T.log.replace('N',n).replace('T',('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2));
+    stamp(cnt+1);
     if(typeof v==='string'){ q.value=v; } run(); setTimeout(function(){q.focus();},30);
   }
   function close(){ box.hidden=true; document.documentElement.classList.remove('srch-on'); if(last&&last.focus) last.focus(); }
   var timer; q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(run,120); });
-  q.addEventListener('keydown',function(e){ if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return; clearTimeout(timer); run(); if(outHit){ e.preventDefault(); location.href={{ '/restricted/' | relative_url | jsonify }}+'?q='+encodeURIComponent(q.value.trim()); } else if(bootHit){ e.preventDefault(); location.href={{ '/resident/' | relative_url | jsonify }}+'?boot=1'; } else if(ARG){ tryArg(q.value); } });
+  q.addEventListener('keydown',function(e){ if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return; clearTimeout(timer); run(); count(); if(outHit){ e.preventDefault(); location.href={{ '/restricted/' | relative_url | jsonify }}+'?q='+encodeURIComponent(q.value.trim()); } else if(bootHit){ e.preventDefault(); location.href={{ '/resident/' | relative_url | jsonify }}+'?boot=1'; } else if(ARG){ tryArg(q.value); } });
   box.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click',close); });
   document.querySelectorAll('[data-srch-open]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(); }); });
   document.addEventListener('keydown',function(e){
