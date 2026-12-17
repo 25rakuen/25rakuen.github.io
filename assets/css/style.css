@@ -763,3 +763,101 @@ body.bd-act-open{padding-bottom:170px}
 .boot-note{margin:16px 0 0;font-family:var(--sans);font-size:11.5px;line-height:1.7;color:var(--text-3)}
 .srch-boot{border-color:rgba(240,122,168,.45);background:rgba(240,122,168,.07)}
 .srch-boot b{color:var(--accent)}
+
+/* ==========================================================
+   トップページの見た目(v2)
+   ねらい:飾りを減らし、紙の資料集のような落ち着いた見た目にする。
+   - 色は黒とピンクのまま。ピンクはリンク・押せる所・強調だけに使う
+   - 文字は14px未満を使わない。本文は17px
+   - 角の丸みは 0 / 4 / 8px だけ。グラデーション・発光・浮く動きは使わない
+   - 箱で囲むのは本当に必要な所だけにして、ほかは罫線で区切る
+   ========================================================== */
+body.v2{--text-3:#9a90a6;font-size:17px;line-height:1.85}
+body.v2 a:focus-visible,body.v2 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+/* ヒーロー */
+body.v2 .hero::after{display:none}
+body.v2 .kicker{font-family:var(--sans);font-size:14px;letter-spacing:.04em;text-transform:none;color:var(--text-2)}
+body.v2 .lede{color:var(--text)}
+body.v2 .chip{font-size:14px;border-radius:2px;background:none;padding:2px 10px}
+body.v2 .dossier{border-radius:0;border:0;border-top:2px solid var(--accent);border-bottom:1px solid var(--line);background:none;padding:22px 2px 10px;font-size:15px}
+body.v2 .dossier::before{content:"資料番号25 ― 観察記録";top:-12px;left:0;padding:0 10px 0 0;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--accent)}
+body.v2 .spec{font-size:14px;border-radius:2px}
+body.v2 .key img{border-radius:0;box-shadow:none;outline:1px solid var(--line)}
+body.v2 .key-caption span{font-size:14px;letter-spacing:.08em}
+body.v2 .key figcaption{font-size:14px}
+
+/* 章の見出し:太い罫線の上に番号と見出し */
+body.v2 section{padding-top:84px}
+body.v2 .sec-head{border-bottom:0;border-top:2px solid var(--text);padding:14px 0 0;margin-bottom:30px}
+body.v2 .sec-head .no{font-size:14px}
+body.v2 .sec-head .sub{font-size:14px;color:var(--text-2)}
+body.v2 .note{font-size:14px;color:var(--text-2)}
+body.v2 .badge{font-size:14px;border-radius:2px;padding:0 6px}
+body.v2 .quote{border-left-width:2px}
+body.v2 .quote cite{font-size:14px}
+
+/* 箱をやめて罫線で区切る(遊び方・世界観の場所・大前提・予定) */
+body.v2 .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 4px}
+body.v2 .card,body.v2 .card p{color:var(--text-2)}
+body.v2 .card h4{font-size:17px;color:var(--text)}
+body.v2 .grid-3,body.v2 .grid-2,body.v2 .place{column-gap:32px;row-gap:8px}
+body.v2 .rules{gap:0 32px}
+body.v2 .rules li{background:none;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;padding:12px 0 12px 42px}
+body.v2 .rules li::before{left:0;font-size:14px}
+body.v2 .rules small.aside{font-size:14px}
+body.v2 .class{border-radius:4px}
+body.v2 .class .rank small{font-size:14px}
+body.v2 .class:nth-child(3){background:var(--panel);border-color:var(--line-soft);border-left:3px solid var(--blood)}
+body.v2 .sched li{background:none;border:0;border-bottom:1px solid var(--line-soft);border-radius:0;padding:12px 0}
+body.v2 .cast li span{font-size:14px}
+
+/* 年表 */
+body.v2 .tl .ev .k{font-size:14px;letter-spacing:.02em}
+body.v2 .tl .era{font-size:15px}
+body.v2 .tl li.now .ev{background:var(--panel);border-radius:0}
+
+/* キャラクター:箱は残し、角と英字の飾りを減らす */
+body.v2 .char{border-radius:4px}
+body.v2 .char .role{font-family:var(--sans);font-size:14px;letter-spacing:.04em;text-transform:none;font-weight:700}
+body.v2 .char .romaji{font-family:var(--sans);font-size:14px;letter-spacing:.06em}
+body.v2 .char ul.pts{font-size:16px;color:var(--text)}
+body.v2 .mono-av{box-shadow:none;border:2px solid var(--c)}
+body.v2 .lk div{border-radius:0;background:none;border-top:1px solid var(--line-soft);padding:9px 0}
+body.v2 .lk h5{font-size:14px}
+body.v2 .stats{font-size:15px}
+body.v2 details.memo{border-radius:0;background:none;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:8px 0}
+
+/* 相関図・用語・資料 */
+body.v2 .rel-wrap{border-radius:4px}
+body.v2 .rel-key{font-size:14px}
+body.v2 .rel-hint{font-size:14px}
+body.v2 .rel-table th{font-size:14px}
+body.v2 .src{font-size:14px;border-radius:2px}
+body.v2 .gloss div:hover{background:none}
+body.v2 .gloss dt small.aside{font-size:14px}
+body.v2 .gloss dd{font-size:16px}
+body.v2 .docs a{font-size:16px}
+body.v2 .docs .d,body.v2 .docs .ty,body.v2 .docs .w{font-size:14px}
+body.v2 .docs .ty{border-radius:2px}
+body.v2 .docs a:hover{background:none}
+
+/* 遊ぶ */
+body.v2 .play-card{background:none;border-radius:0;border:0;border-top:2px solid var(--accent);padding:18px 0 8px;transition:none}
+body.v2 .play-card:hover{transform:none}
+body.v2 .play-card:hover b{color:var(--accent)}
+body.v2 .play-k{font-family:var(--sans);font-size:14px;letter-spacing:.04em}
+body.v2 .play-d{font-size:16px}
+body.v2 .play-note{font-size:14px}
+
+/* ナビ・ボタン類 */
+body.v2 .nav .lang,body.v2 .srch-btn{border-radius:4px;font-size:14px}
+body.v2 .more-list a{border-radius:4px}
+body.v2 .untr{border-radius:2px;font-size:14px}
+body.v2 footer{font-size:15px}
+body.v2 .foot-legal{font-size:14px}
+body.v2 .qc{border-radius:8px;background:none;transition:none}
+body.v2 .qc:hover{background:none}
+body.v2 .qc-img img{border-radius:4px}
+body.v2 .key-cta{border-radius:4px;background:none}
+body.v2 .key-cta-sub{font-size:14px}

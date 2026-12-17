@@ -3,7 +3,7 @@
 - id: natasha
   name: "ナターシャ・ペロフスカヤ"
   romaji: "享年28〜30?"
-  role: "Spin-off / ゼロの師匠"
+  role: "ゼロの師匠(スピンオフ)"
   color: "#9aa6b5"
   avatar: "ナ"
   points:
@@ -16,7 +16,7 @@
 - id: mac
   name: "ダグラス・マッケンチーズ"
   romaji: "アラフォー"
-  role: "General of the Army / 元帥"
+  role: "元帥"
   color: "#c9705a"
   avatar: "元"
   points:
@@ -28,7 +28,7 @@
 - id: eiko
   name: "A子(えいこ)(仮)"
   romaji: "凪のクラスメイト"
-  role: "Mob / 最初のモブ"
+  role: "最初のモブ"
   color: "#8c7fb0"
   avatar: "A"
   points:
@@ -39,7 +39,7 @@
 - id: fathers
   name: "明六角正・早生次郎"
   romaji: "AKEMUTSU KAKUSEI / WASE JIRO"
-  role: "Fathers / 父親たち"
+  role: "父親たち"
   color: "#6b8f71"
   avatar: "父"
   # members … 試作ページ(考察ボード・住民証の推し選び)で、2人を別々のカードにするための項目。資料集の本文には使われません。
