@@ -42,6 +42,7 @@
       btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       var t = b.dataset.t;
       items.forEach(function(li){ li.classList.toggle('hide', t !== 'all' && li.dataset.t !== t); });
+      var l = document.querySelector('.docs'); if (l && l._fold) l._fold();
     });
   });
 })();
@@ -63,4 +64,30 @@
     var on = !root.classList.contains('show-sens'); set(on);
     try { localStorage.setItem('25rakuen-sens', on ? '1' : '0'); } catch(e) {}
   });
+})();
+
+/* 長い一覧を折りたたむ。data-fold="件数" の付いた一覧は、最初の件数だけ見せて「すべて表示」で開く。
+   (絞り込みで隠れたもの・R-18G で隠れたものは数えない) */
+(function(){
+  var root=document.documentElement, ui=document.getElementById('foldText');
+  var more=ui?ui.dataset.more:'すべて表示(あと N 件)', less=ui?ui.dataset.less:'閉じる';
+  var lists=[];
+  document.querySelectorAll('[data-fold]').forEach(function(list){
+    var n=+list.dataset.fold, items=Array.prototype.slice.call(list.children);
+    var btn=document.createElement('button'); btn.type='button'; btn.className='fold-btn'; var open=false;
+    function apply(){
+      var shown=0, folded=0;
+      items.forEach(function(li){
+        var gone=li.classList.contains('hide')||(li.classList.contains('sens')&&!root.classList.contains('show-sens'));
+        if(gone){ li.classList.remove('folded'); return; }
+        shown++; var f=!open&&shown>n; li.classList.toggle('folded',f); if(f) folded++;
+      });
+      btn.hidden=!open&&!folded; btn.textContent=open?less:more.replace('N',folded); btn.setAttribute('aria-expanded',open?'true':'false');
+    }
+    btn.addEventListener('click',function(){ open=!open; apply(); if(!open) list.scrollIntoView({block:'nearest'}); });
+    list.parentNode.insertBefore(btn,list.nextSibling);
+    list._fold=apply; list._foldOpen=function(){ open=true; apply(); };
+    lists.push(list); apply();
+  });
+  var sb=document.getElementById('sensBtn'); if(sb) sb.addEventListener('click',function(){ setTimeout(function(){ lists.forEach(function(l){ l._fold(); }); },0); });
 })();

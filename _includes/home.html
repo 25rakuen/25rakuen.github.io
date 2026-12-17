@@ -163,6 +163,7 @@
     <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.chars_h }}</h2><span class="sub">{{ ui.chars_sub }}</span></div>
     {% if ui.chars_lead %}<p class="chars-lead">{{ ui.chars_lead }}</p>{% endif %}
     <p class="muted" style="font-size:15px">{{ ui.tags_note }}</p>
+    <nav class="char-index" aria-label="{{ ui.char_index }}">{% for c in D.characters %}{% if L == 'en' %}{% assign e = E.characters.items | where: "id", c.id | first %}{% unless e %}{% continue %}{% endunless %}{% assign nm = e.name | default: c.name %}{% else %}{% assign nm = c.name %}{% endif %}<a href="#{{ c.id }}" style="--c:{{ c.color }}">{{ nm }}</a>{% endfor %}{% unless L == 'en' and subs_fb %}{% for c in D.subcharacters %}{% if L == 'en' %}{% assign e = E.subcharacters.items | where: "id", c.id | first %}{% assign nm = e.name | default: c.name %}{% else %}{% assign nm = c.name %}{% endif %}<a class="sub" href="#{{ c.id }}" style="--c:{{ c.color }}">{{ nm }}</a>{% endfor %}{% endunless %}</nav>
     <div class="chars">
       {% for c in D.characters %}{% assign e = nil %}{% if L == 'en' and E.characters.translated %}{% assign e = E.characters.items | where: "id", c.id | first %}{% endif %}{% if L == 'en' and e == nil %}{% continue %}{% endif %}{% include character-card.html c=c e=e ui=ui %}{% endfor %}
     </div>
@@ -216,12 +217,12 @@
     <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{{ ui.gloss_h }}</h2><span class="sub">{{ ui.gloss_sub }}</span></div>
     {% if glossary_fb %}{% include untr.html id="glossary" %}{% else %}
     <h3 style="margin-top:0">{{ ui.gloss_in }}</h3>
-    <dl class="gloss">
+    <dl class="gloss" data-fold="8">
       {% for g in glossary.in_world %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</dd></div>
       {% endfor %}
     </dl>
     <h3>{{ ui.gloss_meta }}</h3>
-    <dl class="gloss">
+    <dl class="gloss" data-fold="6">
       {% for g in glossary.meta %}<div{% if g.sensitive %} class="sens"{% endif %}><dt>{{ g.term | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}{% if g.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</dt><dd>{{ g.desc | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '((', '<small class="aside">' | replace: '))', '</small>' }}</dd></div>
       {% endfor %}
     </dl>{% endif %}
@@ -268,8 +269,8 @@
       <button class="filter" data-t="all" aria-pressed="true">{{ ui.docs_all }}</button>
       {% for t in doc_types %}<button class="filter" data-t="{{ t }}" aria-pressed="false">{{ ui.doc_types[forloop.index0] }}</button>{% endfor %}
     </div>
-    {% assign docs = sources | sort: "date" %}
-    <ul class="docs">
+    {% assign docs = sources | sort: "date" | reverse %}
+    <ul class="docs" data-fold="10">
       {% for d in docs %}{% assign tlabel = d.type %}{% for t in doc_types %}{% if t == d.type %}{% assign tlabel = ui.doc_types[forloop.index0] %}{% endif %}{% endfor %}<li data-t="{{ d.type }}"{% if d.sensitive %} class="sens"{% endif %}><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ tlabel }}</span><span class="t">{{ d.title }}{% if d.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</span><span class="w">{{ d.where }} ↗</span></a></li>
       {% endfor %}
     </ul>{% endif %}
@@ -285,6 +286,7 @@
   </div>
 </section>
 {% endif %}{% endif %}
+<span id="foldText" hidden data-more="{{ ui.fold_more }}" data-less="{{ ui.fold_less }}"></span>
 </main>
 {% include search.html %}
 {% include observe.html %}
