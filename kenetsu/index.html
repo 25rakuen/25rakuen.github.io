@@ -24,16 +24,16 @@ sitemap: false
   .no{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:#5d5862;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 0 22px}
   h1{font-size:clamp(20px,4.4vw,27px);font-weight:800;text-align:center;margin:0 0 6px;letter-spacing:.06em}
   .sub{text-align:center;font-size:14px;margin:0 0 26px;color:#3b3740}
-  .stamp{position:absolute;top:30px;right:30px;margin:0;border:3px solid #b3242f;color:#b3242f;font-weight:800;font-size:15px;padding:4px 10px;transform:rotate(8deg);opacity:.78;letter-spacing:.1em;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
+  .stamp{position:absolute;top:66px;right:34px;margin:0;border:3px solid #b3242f;color:#b3242f;font-weight:800;font-size:15px;padding:4px 10px;transform:rotate(8deg);opacity:.78;letter-spacing:.1em;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
   .stamp::after{content:"m";position:absolute;inset:-3px;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;background:#ece8df;color:#121014;border:3px solid #121014;opacity:0;animation:glitch 7s steps(1) infinite}
   @keyframes glitch{0%,93.9%{opacity:0;transform:none}94%{opacity:1;transform:translate(2px,-1px)}94.6%{opacity:0}95.2%{opacity:1;transform:translate(-2px,1px)}95.6%,100%{opacity:0}}
   .stamp.off{border-color:#121014;color:#121014;text-decoration:line-through}.stamp.off::after{display:none}
   table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.9}
   th{width:5.2em;text-align:left;vertical-align:top;padding:7px 8px 7px 0;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px;color:#3b3740;border-bottom:1px solid #cfc9bd}
   td{padding:7px 0;border-bottom:1px solid #cfc9bd}
-  .rd{white-space:nowrap}
+  .rd,.rdx{white-space:nowrap}
+  .rdx i{display:inline-block;width:.62em;height:1.2em;vertical-align:-.25em;background:#121014;color:transparent;font-style:normal;overflow:hidden;margin-right:1px}
   .rd i{display:inline-block;width:1em;height:1.25em;vertical-align:-.28em;background:#121014;color:transparent;font-style:normal;overflow:hidden}
-  .rd i.k{background:#2e2934}
   .rd.live{cursor:text;outline:1px dashed rgba(18,16,20,.35);outline-offset:2px}
   .rd input{font:inherit;font-size:15px;width:calc(var(--n) * 1em + 1.2em);min-width:4em;padding:0 4px;border:0;border-bottom:2px solid #121014;background:#e2ddd2;color:#121014;outline:none}
   .rd.bad input{animation:shake .3s}
@@ -53,13 +53,13 @@ sitemap: false
 <body>
 <main class="doc">
   <p class="stamp" id="stamp">検閲済</p>
-  <p class="no"><span>人類存続庁</span><span>特区内公開用</span></p>
+  <p class="no"><span>人類存続庁</span><span>管理番号 <span class="rdx" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>-25</span><span>特区内公開用</span></p>
   <h1>楽園実験 経過概要</h1>
   <p class="sub">本書は、情報制限条例に基づき、一部を黒塗りとして公開する。</p>
   <table>
     <tbody>
-      <tr><th>1999年</th><td><span class="rd" data-i="0" aria-label="黒塗り"><i class="k">■</i><i class="k">■</i><i>■</i><i>■</i><i>■</i></span> 設立</td></tr>
-      <tr><th>2000年</th><td>立川改め、<span class="rd" data-i="1" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>に。通称【<span class="rd" data-i="2" aria-label="黒塗り"><i>■</i><i>■</i><i class="k">■</i><i class="k">■</i></span>】開始</td></tr>
+      <tr><th>1999年</th><td><span class="rd" data-i="0" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span> 設立</td></tr>
+      <tr><th>2000年</th><td>立川改め、<span class="rd" data-i="1" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>に。通称【<span class="rd" data-i="2" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i></span>】開始</td></tr>
       <tr><th>2000年</th><td>18歳の健康な男女が集められる(第一世代)</td></tr>
       <tr><th>2016年</th><td>第二世代誕生(第一次ベビーブーム)</td></tr>
       <tr><th>2028年</th><td>無気力な個体が増加しはじめる。出生率やや低下</td></tr>
@@ -77,7 +77,7 @@ sitemap: false
 </main>
 <script>
 (function(){
-  var W=[["人類存続庁", [0, 1], ["人類存続庁", "じんるいそんぞくちょう"]], ["不立川特区", [], ["不立川特区", "ふたちかわとっく"]], ["楽園実験", [2, 3], ["楽園実験", "らくえんじっけん"]], ["立飛の反乱", [], ["立飛の反乱", "たちひのはんらん"]], ["情報制限条例", [], ["情報制限条例", "じょうほうせいげんじょうれい"]], ["世代交代交配の義務化", [], ["世代交代交配の義務化", "せだいこうたいこうはいのぎむか"]], ["狩人", [], ["狩人", "かりうど", "かりゅうど"]]];
+  var W=[["人類存続庁", [], ["人類存続庁", "じんるいそんぞくちょう"]], ["不立川特区", [], ["不立川特区", "ふたちかわとっく"]], ["楽園実験", [], ["楽園実験", "らくえんじっけん"]], ["立飛の反乱", [], ["立飛の反乱", "たちひのはんらん"]], ["情報制限条例", [], ["情報制限条例", "じょうほうせいげんじょうれい"]], ["世代交代交配の義務化", [], ["世代交代交配の義務化", "せだいこうたいこうはいのぎむか"]], ["狩人", [], ["狩人", "かりうど", "かりゅうど"]]];
   var st=document.getElementById('stamp'), mt=document.getElementById('mt'), on=false, left=W.length, q=Promise.resolve();
   function norm(s){ return (s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).replace(/[\s・、。,.「」『』【】()（）]/g,''); }
   function say(t){ q=q.then(function(){ return new Promise(function(res){
@@ -90,7 +90,7 @@ sitemap: false
     var w=W[k][0], m=W[k][1], h=document.createElement('span'); h.className='ok';
     for(var j=0;j<w.length;j++){ if(m.indexOf(j)>=0){ var b=document.createElement('b'); b.textContent=w[j]; h.appendChild(b); } else h.appendChild(document.createTextNode(w[j])); }
     rd.replaceWith(h); left--;
-    if(!left){ st.classList.add('off'); say('m> 解除。'); say('m> ……続きは、特区の照会端末で。'); q.then(function(){ var t=mt.childNodes[mt.childNodes.length-2]; if(!t||t.nodeType!==3) return; var i=t.data.indexOf('特区の照会端末'); if(i<0) return; var r=t.splitText(i); r.splitText(7); var l=document.createElement('a'); l.href={{ '/' | relative_url | jsonify }}+'?q='; l.textContent=r.data; r.replaceWith(l); }); }
+    if(!left){ st.classList.add('off'); say('m> 解除。'); say('m> ……二十五番目の楽園。'); say('m> その名前が、パスワード。特区の照会端末に入力して。'); q.then(function(){ var t=mt.childNodes[mt.childNodes.length-2]; if(!t||t.nodeType!==3) return; var i=t.data.indexOf('特区の照会端末'); if(i<0) return; var r=t.splitText(i); r.splitText(7); var l=document.createElement('a'); l.href={{ '/' | relative_url | jsonify }}+'?q='; l.textContent=r.data; r.replaceWith(l); }); }
   }
   function edit(rd){
     if(rd.querySelector('input')) return; var k=+rd.dataset.i, keep=rd.innerHTML;
