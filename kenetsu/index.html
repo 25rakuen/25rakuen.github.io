@@ -1,0 +1,112 @@
+---
+layout: null
+sitemap: false
+# 資料集の遊び(ARG)の第一段のページです。どのページからもリンクしていません。
+# 入口は robots.txt と、/restricted/ のソースの中だけにあります。
+# 本文は _data/timeline.yml の公開済みの文だけでできています(新しい設定は書いていません)。
+---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>経過概要(特区内公開用) | {{ site.title }}</title>
+<meta name="theme-color" content="#0f0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0d13'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f07aa8' font-family='serif' font-weight='700'%3E25%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#1a171d;color:#1b1a1d;font-family:"Shippori Mincho",serif}
+  .doc{max-width:760px;margin:40px auto;padding:44px 40px 36px;background:#ece8df;box-shadow:0 20px 60px rgba(0,0,0,.55);position:relative}
+  .doc::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 2px,transparent 2px 4px);pointer-events:none}
+  .no{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:#5d5862;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+  h1{font-size:clamp(20px,4.4vw,27px);font-weight:800;text-align:center;margin:0 0 6px;letter-spacing:.06em}
+  .sub{text-align:center;font-size:14px;margin:0 0 26px;color:#3b3740}
+  .stamp{position:absolute;top:30px;right:30px;margin:0;border:3px solid #b3242f;color:#b3242f;font-weight:800;font-size:15px;padding:4px 10px;transform:rotate(8deg);opacity:.78;letter-spacing:.1em;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
+  .stamp::after{content:"m";position:absolute;inset:-3px;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;background:#ece8df;color:#121014;border:3px solid #121014;opacity:0;animation:glitch 7s steps(1) infinite}
+  @keyframes glitch{0%,93.9%{opacity:0;transform:none}94%{opacity:1;transform:translate(2px,-1px)}94.6%{opacity:0}95.2%{opacity:1;transform:translate(-2px,1px)}95.6%,100%{opacity:0}}
+  .stamp.off{border-color:#121014;color:#121014;text-decoration:line-through}.stamp.off::after{display:none}
+  table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.9}
+  th{width:5.2em;text-align:left;vertical-align:top;padding:7px 8px 7px 0;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px;color:#3b3740;border-bottom:1px solid #cfc9bd}
+  td{padding:7px 0;border-bottom:1px solid #cfc9bd}
+  .rd{white-space:nowrap}
+  .rd i{display:inline-block;width:1em;height:1.25em;vertical-align:-.28em;background:#121014;color:transparent;font-style:normal;overflow:hidden}
+  .rd i.k{background:#2e2934}
+  .rd.live{cursor:text;outline:1px dashed rgba(18,16,20,.35);outline-offset:2px}
+  .rd input{font:inherit;font-size:15px;width:calc(var(--n) * 1em + 1.2em);min-width:4em;padding:0 4px;border:0;border-bottom:2px solid #121014;background:#e2ddd2;color:#121014;outline:none}
+  .rd.bad input{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .ok{background:linear-gradient(transparent 60%,rgba(18,16,20,.12) 60%)}
+  .ok b{font-weight:inherit;color:#9a6c00;text-shadow:0 0 1px rgba(154,108,0,.4)}
+  .foot{margin:26px 0 0;font-size:13px;color:#4a4650;line-height:1.8}
+  .fan{margin:30px 0 0;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11.5px;color:#8a8590}
+  .mt{margin:26px 0 0;padding:12px 14px;background:#0d0b11;border-left:3px solid #efc23f;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;color:#efc23f;white-space:pre-wrap;min-height:1.9em}
+  .mt .cur{display:inline-block;width:.6em;height:1em;vertical-align:-.15em;background:#efc23f;animation:blink .8s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.stamp::after{animation:none}}
+  @media (max-width:560px){.doc{margin:0;padding:34px 20px 28px}.stamp{top:62px;right:10px;font-size:12px}.no{margin-bottom:30px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="stamp" id="stamp">検閲済</p>
+  <p class="no"><span>人類存続庁</span><span>特区内公開用</span></p>
+  <h1>楽園実験 経過概要</h1>
+  <p class="sub">本書は、情報制限条例に基づき、一部を黒塗りとして公開する。</p>
+  <table>
+    <tbody>
+      <tr><th>1999年</th><td><span class="rd" data-i="0" aria-label="黒塗り"><i class="k">■</i><i class="k">■</i><i>■</i><i>■</i><i>■</i></span> 設立</td></tr>
+      <tr><th>2000年</th><td>立川改め、<span class="rd" data-i="1" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>に。通称【<span class="rd" data-i="2" aria-label="黒塗り"><i>■</i><i>■</i><i class="k">■</i><i class="k">■</i></span>】開始</td></tr>
+      <tr><th>2000年</th><td>18歳の健康な男女が集められる(第一世代)</td></tr>
+      <tr><th>2016年</th><td>第二世代誕生(第一次ベビーブーム)</td></tr>
+      <tr><th>2028年</th><td>無気力な個体が増加しはじめる。出生率やや低下</td></tr>
+      <tr><th>2034年</th><td>【<span class="rd" data-i="3" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>】が起こる。事実上、特区外への出入りが制限される</td></tr>
+      <tr><th>2035年</th><td>【不立川特区における<span class="rd" data-i="4" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>】施行。特区内は外部と遮断されたイントラネットのみ使用可に</td></tr>
+      <tr><th>2036年</th><td>第三世代誕生(第二次ベビーブーム)。出生率はややマイナス</td></tr>
+      <tr><th>2037年</th><td>【<span class="rd" data-i="5" aria-label="黒塗り"><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i><i>■</i></span>】</td></tr>
+      <tr><th>2046年</th><td>病気・異常行動の個体が増加しはじめる</td></tr>
+      <tr><th>2050年</th><td>特区内に数名の【<span class="rd" data-i="6" aria-label="黒塗り"><i>■</i><i>■</i></span>】が投入される</td></tr>
+    </tbody>
+  </table>
+  <p class="foot">以上</p>
+  <div class="mt" id="mt" hidden aria-live="polite"></div>
+  <p class="fan">※この頁は資料集のファンの遊びで、作中の公式の文書ではありません。</p>
+</main>
+<script>
+(function(){
+  var W=[["人類存続庁", [0, 1], ["人類存続庁", "じんるいそんぞくちょう"]], ["不立川特区", [], ["不立川特区", "ふたちかわとっく"]], ["楽園実験", [2, 3], ["楽園実験", "らくえんじっけん"]], ["立飛の反乱", [], ["立飛の反乱", "たちひのはんらん"]], ["情報制限条例", [], ["情報制限条例", "じょうほうせいげんじょうれい"]], ["世代交代交配の義務化", [], ["世代交代交配の義務化", "せだいこうたいこうはいのぎむか"]], ["狩人", [], ["狩人", "かりうど", "かりゅうど"]]];
+  var st=document.getElementById('stamp'), mt=document.getElementById('mt'), on=false, left=W.length, q=Promise.resolve();
+  function norm(s){ return (s||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).replace(/[\s・、。,.「」『』【】()（）]/g,''); }
+  function say(t){ q=q.then(function(){ return new Promise(function(res){
+    mt.hidden=false; var cur=mt.querySelector('.cur'); if(cur) cur.remove();
+    var line=document.createTextNode(''); if(mt.childNodes.length) mt.appendChild(document.createTextNode('\n')); mt.appendChild(line);
+    var c=document.createElement('span'); c.className='cur'; mt.appendChild(c);
+    var i=0; (function tick(){ line.data=t.slice(0,++i); if(i<t.length) setTimeout(tick,38); else setTimeout(res,380); })();
+  }); }); }
+  function restore(rd,k){
+    var w=W[k][0], m=W[k][1], h=document.createElement('span'); h.className='ok';
+    for(var j=0;j<w.length;j++){ if(m.indexOf(j)>=0){ var b=document.createElement('b'); b.textContent=w[j]; h.appendChild(b); } else h.appendChild(document.createTextNode(w[j])); }
+    rd.replaceWith(h); left--;
+    if(!left){ st.classList.add('off'); say('m> 解除。'); say('m> ……続きは、特区の照会端末で。'); }
+  }
+  function edit(rd){
+    if(rd.querySelector('input')) return; var k=+rd.dataset.i, keep=rd.innerHTML;
+    var inp=document.createElement('input'); inp.style.setProperty('--n',W[k][0].length); inp.setAttribute('aria-label','黒塗りの下の語'); inp.autocomplete='off';
+    rd.innerHTML=''; rd.appendChild(inp); inp.focus();
+    function chk(final){ var v=norm(inp.value); if(W[k][2].some(function(a){ return norm(a)===v; })){ restore(rd,k); return true; }
+      if(final){ if(v){ rd.classList.remove('bad'); void rd.offsetWidth; rd.classList.add('bad'); } else rd.innerHTML=keep; } return false; }
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); chk(true); } if(e.key==='Escape') rd.innerHTML=keep; });
+    inp.addEventListener('input',function(){ chk(false); });
+    inp.addEventListener('blur',function(){ setTimeout(function(){ if(document.body.contains(inp)&&!chk(false)&&!norm(inp.value)) rd.innerHTML=keep; },150); });
+  }
+  st.addEventListener('click',function(){
+    if(on) return; on=true;
+    say('m> 検閲フィルタに割り込んだ。'); say('m> 塗りつぶしは、上から被せてあるだけ。'); say('m> 書き戻して。');
+    q.then(function(){ document.querySelectorAll('.rd').forEach(function(rd){ rd.classList.add('live'); rd.tabIndex=0; rd.addEventListener('click',function(){ edit(rd); }); rd.addEventListener('keydown',function(e){ if(e.key==='Enter') edit(rd); }); }); });
+  });
+})();
+</script>
+</body>
+</html>

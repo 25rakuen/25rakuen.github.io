@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# 検閲済みの文書は、外からの照会に応じない
+Disallow: /kenetsu/
 
 Sitemap: https://25rakuen.github.io/sitemap.xml

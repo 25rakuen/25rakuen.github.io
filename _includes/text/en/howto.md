@@ -1,3 +1,5 @@
 “#25楽園” is not a work that hands you a single story as one finished book. Fragments of it (comics, novels, setting notes, and blogs and diaries left behind by people inside the story) are released little by little on social media and pixiv. The author calls this form a “**progressive shared world**.”
 
 The story deliberately leaves blanks. Readers gather the scattered pieces, check them against the timeline, and fill in what is missing with their own imagination. The work calls this act of piecing the world together 〈**Hensan**〉 (compilation), and the people who do it **Hensansha** (compilers).
+
+The project proposal (published November 3, 2026) imagines three ways to enjoy the work: a light layer who simply read the comics and novels, a middle layer who watch the behind-the-scenes compiling in real time, and a deep layer who build the world and story together. On the blanks, the author writes: “Because pieces are missing, you think and try to fill them in. That is the part I want you to enjoy.”

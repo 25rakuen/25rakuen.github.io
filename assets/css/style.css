@@ -885,3 +885,23 @@ body.v2 .chars{align-items:start}
 body.v2 .filter{border-radius:4px;font-size:14px;color:var(--text-2);min-height:36px}
 body.v2 .filter[aria-pressed="true"]{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
 body.v2 .filter[aria-pressed="false"]{opacity:1}
+
+/* ---- 資料集の遊び(ARG):侵入記録 ---- */
+.arg .obs-box{border-left-color:#efc23f;max-height:92vh;overflow:auto}
+.arg-log{list-style:none;margin:12px 0 0;padding:0;font-size:12.5px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-2)}
+.arg-log li,.arg-cut{opacity:0;animation:argIn .2s forwards}
+.arg-log li.m{color:#efc23f}
+.arg-cut{margin:8px 0 0;color:var(--text-3);font-size:12.5px}
+.arg-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.arg-form label{font-size:13px;color:#efc23f}
+.arg-form input{flex:1;min-width:140px;padding:9px 10px;border:1px solid #3a2f44;border-radius:4px;background:#07060a;color:var(--text);font:inherit;font-size:16px}
+.arg-form button{padding:9px 14px;border:1px solid #3a2f44;border-radius:4px;background:#17131c;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.arg-msg{min-height:1.6em;margin:8px 0 0;font-size:13px;color:var(--blood)}
+.arg-intro{font-family:var(--sans);font-size:14.5px;line-height:1.85;color:var(--text);margin:12px 0}
+.arg-rows{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}
+.arg-rows td{padding:5px 6px;border-bottom:1px dashed #2a2330;vertical-align:top;color:var(--text)}
+.arg-rows td:first-child{white-space:nowrap;color:#efc23f;width:4.5em}
+.arg-notes{margin:12px 0 0;padding:10px 12px 10px 28px;border:1px dashed #3a2f44;border-radius:4px;font-size:13.5px;line-height:1.8;color:var(--text)}
+.arg-close{margin-top:12px}
+@keyframes argIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.arg-log li,.arg-cut{animation:none;opacity:1}}
