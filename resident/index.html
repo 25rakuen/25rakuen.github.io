@@ -48,7 +48,7 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
         <div class="rc-row"><input id="edSns1" maxlength="40" placeholder="X @your_id"></div>
         <div class="rc-row"><input id="edSns2" maxlength="40" placeholder="pixiv / Bluesky など"></div>
         <div class="rc-row"><input id="edSns3" maxlength="40" placeholder="個人サイトなど"></div>
-        <div class="rc-sub">推し(3人まで)</div>
+        <div class="rc-sub">推し(何人でも)</div>
         <div class="rc-chips" id="edChars"></div>
         <label>この作品の好きなところ<textarea id="edLove" maxlength="90" rows="3" placeholder="例:誰も悪くないのに、誰も救われない世界の仕組み"></textarea></label>
         <div class="rc-sub">編纂した記録(3つまで)</div>
@@ -112,6 +112,8 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
 <script>
 (function(){
   var C=JSON.parse(document.getElementById('rcClasses').textContent);
+  /* 小さな印にするときの1文字(下の名前の頭など、見分けやすい字)。ここにない人物は名前の最初の1文字 */
+  var INI={nagi:'凪',zero:'ゼ',hakujitsu:'白',sakura:'サ','miss-m':'M',basement:'地',natasha:'ナ',mac:'マ',eiko:'A',kakusei:'角',jiro:'次'};
   var CH=JSON.parse(document.getElementById('rcChars').textContent).filter(function(c){return c.id;});
   var $=function(id){return document.getElementById(id);};
   var cvF=$('rcCanvas'), cvB=$('edCanvas'), g=cvF.getContext('2d');
@@ -124,6 +126,23 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
   function fit(s,w){ if(g.measureText(s).width<=w) return s; var a=Array.from(s); while(a.length&&g.measureText(a.join('')+'…').width>w) a.pop(); return a.join('')+'…'; }
   function wrap(s,w,max){ var out=[],line=''; Array.from(s.replace(/\s*\n\s*/g,' ')).forEach(function(ch){ if(g.measureText(line+ch).width>w){ out.push(line); line=ch.trim(); } else line+=ch; }); if(line) out.push(line); if(out.length>max){ out=out.slice(0,max); out[max-1]=fit(out[max-1]+'……',w); } return out; }
+  /* 長い名前を、語の切れ目(・やスペース、漢字とカナの境目など)で2行に分ける。行頭に来てはいけない字(ー、小さいカナ、句読点など)の前では分けない */
+  var NOHEAD=/^[ーｰ～〜ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ、。，．・：；！？!?)）」』】〕〉》…‥]/;
+  function kind(ch){ return /[\u4e00-\u9fff々〆]/.test(ch)?'k':/[\u30a0-\u30ff]/.test(ch)?'K':/[\u3040-\u309f]/.test(ch)?'h':/[A-Za-z0-9]/.test(ch)?'a':'o'; }
+  function breaks(s){ var a=Array.from(s), set={};
+    for(var i=1;i<a.length;i++){ var p=a[i-1], c=a[i]; if(/[\s・\/／_\-]/.test(p)||/\s/.test(c)) set[i]=1; else if(kind(p)!==kind(c)&&!(kind(p)==='k'&&kind(c)==='h')) set[i]=1; }
+    try{ if(window.Intl&&Intl.Segmenter){ var n=0; Array.from(new Intl.Segmenter('ja',{granularity:'word'}).segment(s)).forEach(function(x){ n+=Array.from(x.segment).length; if(n>0&&n<a.length) set[n]=1; }); } }catch(e){}
+    return Object.keys(set).map(Number).filter(function(i){ return !NOHEAD.test(a[i]); }); }
+  function twoLines(s,w){ var a=Array.from(s), best=null;
+    function tryAt(i){ var l1=a.slice(0,i).join('').trim(), l2=a.slice(i).join('').trim(); if(!l1||!l2) return; var w1=g.measureText(l1).width, w2=g.measureText(l2).width; if(w1>w||w2>w) return; var sc=Math.abs(w1-w2); if(!best||sc<best.sc) best={l:[l1,l2],sc:sc}; }
+    breaks(s).forEach(tryAt);
+    if(!best) for(var i=1;i<a.length;i++) if(!NOHEAD.test(a[i])) tryAt(i);
+    return best&&best.l; }
+  /* 名前を書く。1行に入らなければ、少し小さくして2行に分ける。書いた高さ(次の行までのずれ)を返す */
+  function nameText(s,x,y,w,size,font){
+    g.font=font.replace('S',size); if(g.measureText(s).width<=w){ g.fillText(s,x,y); return 0; }
+    for(var z=Math.round(size*.84);z>=Math.round(size*.68);z-=4){ g.font=font.replace('S',z); var L=twoLines(s,w); if(L){ g.fillText(L[0],x,y-Math.round(z*.1)); g.fillText(L[1],x,y+Math.round(z*1.06)); return Math.round(z*1.06)-Math.round(z*.1)+8; } }
+    g.fillText(fit(s,w),x,y); return 0; }
   function shell(acc,en,ja,o){
     var W=1200,H=750; g.clearRect(0,0,W,H);
     var bg=g.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#1b1722'); bg.addColorStop(1,'#0f0d13'); g.fillStyle=bg; rr(0,0,W,H,36); g.fill();
@@ -193,7 +212,7 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
     function label(t,xx,yy){ g.fillStyle='#857b90'; g.font='500 20px '+SANS; g.fillText(t,xx,yy); }
     /* 左:名前・SNS・推し */
     var x=56,y=180;
-    label('編纂者',x,y); y+=56; g.fillStyle='#ece6ef'; g.font='800 48px '+SERIF; g.fillText(fit(name,510),x,y);
+    label('編纂者',x,y); y+=56; g.fillStyle='#ece6ef'; y+=nameText(name,x,y,510,48,'800 Spx '+SERIF);
     y+=50; label('SNS・サイト',x,y);
     var sns=['edSns1','edSns2','edSns3'].map(function(i){return $(i).value.trim();}).filter(Boolean);
     g.font='500 26px '+MONO;
@@ -202,8 +221,17 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
     y=Math.max(y+50,470); label('推し',x,y);
     var picks=st.picks.map(function(id){return CH.filter(function(c){return c.id===id;})[0];}).filter(Boolean);
     if(!picks.length){ g.fillStyle='#5f566a'; g.font='500 24px '+SANS; g.fillText('―',x,y+40); }
-    var px=x, py=y+14;
-    picks.forEach(function(c){ g.font='700 22px '+SANS; var w=Math.min(g.measureText(c.name).width,440)+54; if(px+w>580){ px=x; py+=50; } g.fillStyle='#221d2b'; rr(px,py,w,40,20); g.fill(); g.strokeStyle=c.color; g.lineWidth=2; g.stroke(); g.beginPath(); g.arc(px+21,py+20,7,0,Math.PI*2); g.fillStyle=c.color; g.fill(); g.fillStyle='#ece6ef'; g.fillText(fit(c.name,440),px+38,py+28); px+=w+10; });
+    /* 推しは何人でも。名前つきのチップで入りきらないときは、色の丸と1文字だけの小さな印にする */
+    var px=x, py=y+14, X1=580, YB=628, full=[], fits=true;
+    g.font='700 22px '+SANS;
+    picks.forEach(function(c){ var w=Math.min(g.measureText(c.name).width,440)+54; if(px+w>X1){ px=x; py+=50; } full.push({c:c,x:px,y:py,w:w}); px+=w+10; });
+    if(full.length&&py+40>YB) fits=false;
+    if(fits) full.forEach(function(o){ var c=o.c; g.fillStyle='#221d2b'; rr(o.x,o.y,o.w,40,20); g.fill(); g.strokeStyle=c.color; g.lineWidth=2; g.stroke(); g.beginPath(); g.arc(o.x+21,o.y+20,7,0,Math.PI*2); g.fillStyle=c.color; g.fill(); g.fillStyle='#ece6ef'; g.font='700 22px '+SANS; g.fillText(fit(c.name,440),o.x+38,o.y+28); });
+    else { px=x; py=y+14; var D=42, GAP=8, per=Math.floor((X1-x+GAP)/(D+GAP)), rows=Math.max(1,Math.floor((YB-py+GAP)/(D+GAP))), cap=per*rows, list=picks.length>cap?picks.slice(0,cap-1):picks;
+      g.textAlign='center';
+      list.forEach(function(c,n){ var cx=x+(n%per)*(D+GAP)+D/2, cy=py+Math.floor(n/per)*(D+GAP)+D/2; g.beginPath(); g.arc(cx,cy,D/2-1,0,Math.PI*2); g.fillStyle='#221d2b'; g.fill(); g.strokeStyle=c.color; g.lineWidth=3; g.stroke(); g.fillStyle=c.color; g.font='700 20px '+SANS; g.fillText(INI[c.id]||Array.from(c.name)[0],cx,cy+7); });
+      if(list.length<picks.length){ var n=list.length, cx=x+(n%per)*(D+GAP)+D/2, cy=py+Math.floor(n/per)*(D+GAP)+D/2; g.fillStyle='#857b90'; g.font='700 18px '+SANS; g.fillText('+'+(picks.length-n),cx,cy+6); }
+      g.textAlign='left'; }
     /* 区切り */
     g.fillStyle='#2b2534'; g.fillRect(608,156,2,460);
     /* 右:好きなところ・編纂記録 */
@@ -243,7 +271,7 @@ description: "不立川特区の住民証と、自分の編纂者カードを作
   var box=$('edChars');
   CH.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.className='rc-chip'; b.dataset.id=c.id; b.style.setProperty('--c',c.color); b.textContent=c.name; box.appendChild(b); });
   function syncChips(){ [].forEach.call(box.children,function(b){ var on=st.picks.indexOf(b.dataset.id)>=0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
-  box.addEventListener('click',function(e){ var b=e.target.closest('.rc-chip'); if(!b) return; var i=st.picks.indexOf(b.dataset.id); if(i>=0) st.picks.splice(i,1); else { if(st.picks.length>=3) st.picks.shift(); st.picks.push(b.dataset.id); } syncChips(); draw(); });
+  box.addEventListener('click',function(e){ var b=e.target.closest('.rc-chip'); if(!b) return; var i=st.picks.indexOf(b.dataset.id); if(i>=0) st.picks.splice(i,1); else st.picks.push(b.dataset.id); syncChips(); draw(); });
 
   /* ---- 表裏の切り替え ---- */
   function setSide(s){ side=s; $('rcCard').classList.toggle('flipped',s==='back');
