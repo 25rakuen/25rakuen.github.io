@@ -905,3 +905,6 @@ body.v2 .filter[aria-pressed="false"]{opacity:1}
 .arg-close{margin-top:12px}
 @keyframes argIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.arg-log li,.arg-cut{animation:none;opacity:1}}
+
+/* フッターの「ジャッキー」:管理者の考察ノートへの入口。見た目ではリンクとわからないようにしている */
+footer a.jk,footer a.jk:hover,footer a.jk:focus,body.v2 footer a.jk,body.v2 footer a.jk:hover{color:inherit;text-decoration:none;cursor:text;border:0;background:none;outline:none}

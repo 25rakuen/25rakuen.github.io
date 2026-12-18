@@ -1,0 +1,408 @@
+---
+layout: sub
+lang: ja
+title: "考察ノート"
+noindex: true
+sitemap: false
+# 管理者ジャッキー個人の考察ノートです。資料集の本体とは切り分けています。
+# 入口は、資料集のフッターの「ジャッキー」だけです(見た目ではリンクとわからないようにしています)。検索エンジンにも載せません。
+# 本文の元原稿は、問題ごとに「説明の文章」と「箇条書き(謎・手がかり・予想・残る問い)」で書いています。箇条書きは「箇条書きで見る」で開きます。
+---
+<style>
+.kn{max-width:820px}
+.kn-badge{display:inline-block;font-size:12.5px;color:var(--text-3);border:1px solid var(--line-soft);border-radius:4px;padding:3px 10px;margin:0 0 14px}
+.kn h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,5vw,40px);margin:0 0 10px}
+.kn-lede{color:var(--text-2);font-size:15px;line-height:1.9;margin:0}
+.kn-toc{margin:22px 0 0;padding:12px 16px;border:1px solid var(--line-soft);border-radius:4px;font-size:14px;line-height:2.1}
+.kn-toc a{color:var(--text-2);text-decoration:none;margin-right:16px;white-space:nowrap}
+.kn-toc a:hover{color:var(--accent)}
+.kn-sec{padding-top:56px}
+.kn-body{font-size:15.5px;line-height:2}
+.kn-prose p{margin:0 0 16px}
+.kn-prose ul{margin:0 0 16px;padding-left:1.3em}
+.kn-prose li{margin:0 0 6px}
+.kn-memo{margin:6px 0 0}
+.kn-memo>summary{cursor:pointer;display:inline-block;font-size:13.5px;color:var(--text-2);border:1px solid var(--line-soft);border-radius:4px;padding:6px 12px;list-style:none;user-select:none}
+.kn-memo>summary::-webkit-details-marker{display:none}
+.kn-memo>summary::before{content:"▸ ";color:var(--accent)}
+.kn-memo[open]>summary::before{content:"▾ "}
+.kn-memo-in{margin-top:12px;padding:14px 16px 6px;border:1px solid var(--line-soft);border-radius:4px;background:rgba(255,255,255,.015);font-size:14.5px;line-height:1.85}
+.kn-memo-in>ul{list-style:none;margin:0;padding:0}
+.kn-memo-in>ul>li{margin:0 0 12px}
+.kn-memo-in ul ul{margin:4px 0 0;padding-left:1.3em;color:var(--text-2)}
+.kn-memo-in ul ul li{margin:0 0 4px}
+.kn-lb{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--text-3);font-family:var(--mono)}
+.kn-lb-0 .kn-lb{color:var(--accent)}
+.kn-lb-2 .kn-lb{color:#efc23f}
+.kn-lb-2>ul{color:var(--text)!important}
+.kn-body table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7}
+.kn-body th,.kn-body td{border-bottom:1px solid var(--line-soft);padding:8px;text-align:left;vertical-align:top}
+.kn-body th{color:var(--text-3);font-weight:500;font-size:13px}
+.kn-body td a{color:var(--text);text-decoration:none}
+.kn-body td a:hover{color:var(--accent)}
+a.src{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a.src .via{font-family:var(--mono);font-size:10.5px;color:var(--text-3);border:1px solid var(--line-soft);border-radius:3px;padding:0 4px;margin-left:4px;text-decoration:none;display:inline-block;vertical-align:1px}
+@media (max-width:600px){.kn-body{font-size:15px}.kn-memo-in{padding:12px 12px 4px}.kn-body table{font-size:13.5px}}
+</style>
+<main class="wrap kn" id="top">
+  <p class="kn-badge">管理者ジャッキー個人の考察ノート。資料集の内容とも、作中の公式設定とも別のものです。</p>
+  <h1>考察ノート</h1>
+  <p class="kn-lede">#25楽園 を、ひとりの編纂者として読んだ考察。問題ごとに文章で説明し、根拠と予想を並べた箇条書きは「箇条書きで見る」で開ける。</p>
+  <nav class="kn-toc" aria-label="目次"><a href="#s00">00 この頁について</a><a href="#list">問題の一覧</a><a href="#s01">01 この楽園は何の実験なのか</a><a href="#s02">02 なぜ凪が狙われるのか</a><a href="#s03">03 ゼロの気持ちは恋か、遺伝子か</a><a href="#s04">04 2034年に何があったのか</a><a href="#s05">05 マリア・加奈子・めあり</a><a href="#s06">06 反乱分子と特区の外</a><a href="#s07">07 狩人は誰か</a><a href="#s08">08 1999年の分岐</a><a href="#s09">09 勇者と、人物の動く理由</a><a href="#s10">10 明六家と早生家</a><a href="#s11">11 ほかの空白</a><a href="#end">おわりに</a></nav>
+<section class="kn-sec" id="s00">
+  <div class="sec-head"><span class="no">00</span><h2>この頁について</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>この頁は、資料集を管理しているジャッキーが個人として書いた考察だ。資料集の本体には、できるだけ私の視点を入れないようにしている。その分、私の読みや予想はこちらに分けて書くことにした。</p>
+<p>原作者は、ファンサイトでどう扱うかも自由だと書いている。「すべてが『正解』一択しかない答え合わせは退屈」とも言っている(<a class="src" href="https://x.com/norainu_unt/status/2133802916356182193" target="_blank" rel="noopener">12/18<span class="via">X</span></a>・<a class="src" href="https://x.com/norainu_unt/status/2133803432930914741" target="_blank" rel="noopener">12/18<span class="via">X</span></a>)。同じ返信では、ミスリードを仕掛けたことにも触れていた。ここの予想が外れていたら、笑ってもらえればうれしい。</p>
+<p>根拠にしたのは、Xとpixivで無料公開されている原作者の投稿から得た知識だけだ。画像の中で見切れていたり隠れていたりする部分は、読めないものとして扱った。その先を想像で補った所には、「予想」と書いている。</p>
+<p>作中世界の大前提には、次の二つがある(<a class="src" href="https://x.com/norainu_unt/status/2118743800642404848" target="_blank" rel="noopener">大前提<span class="via">X</span></a>)。「主観、客観、登場人物はそれぞれの受け取り方により異なるものを考える」と、「語り手は全てを語らない」だ。作中の日記や口述、年表にも、書いた人の立場が入っているはずだ。この頁にも、私の視点や立ち位置、経験が入っている。歴史を調べるときと同じで、どれだけ史料批判をしても、そこから完全には抜け出せない。</p>
+<p>もう一つ気にしているのが、原作者の「この作品を使ったわたしの欲望」という言葉だ(<a class="src" href="https://x.com/norainu_unt/status/2133801205709283519" target="_blank" rel="noopener">12/18<span class="via">X</span></a>)。その欲望が何なのかは、読みながらずっと考えている。</p></div></div>
+</section>
+<section class="kn-sec" id="list">
+  <div class="sec-head"><span class="no">--</span><h2>問題の一覧</h2></div>
+  <div class="kn-body"><div class="kn-prose"><table>
+<thead>
+<tr>
+<th>問題</th>
+<th>予想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#s01">01 この楽園は何の実験なのか</a></td>
+<td>ユニバース25の続きを、人間でやっている</td>
+</tr>
+<tr>
+<td><a href="#s02">02 なぜ凪が狙われるのか</a></td>
+<td>人を好きにさせる遺伝子が関係している</td>
+</tr>
+<tr>
+<td><a href="#s03">03 ゼロの気持ちは恋か、遺伝子か</a></td>
+<td>遺伝子に気づいたときに大きく揺れる</td>
+</tr>
+<tr>
+<td><a href="#s04">04 2034年に何があったのか</a></td>
+<td>「反乱」は、ある側から見た呼び名</td>
+</tr>
+<tr>
+<td><a href="#s05">05 マリア・加奈子・めあり</a></td>
+<td>マリアはミス・Mで、めありは加奈子とつながっている</td>
+</tr>
+<tr>
+<td><a href="#s06">06 反乱分子と特区の外</a></td>
+<td>まだない。まず「何者か」から</td>
+</tr>
+<tr>
+<td><a href="#s07">07 狩人は誰か</a></td>
+<td>仲間の中に、もう一人いる</td>
+</tr>
+<tr>
+<td><a href="#s08">08 1999年の分岐</a></td>
+<td>まだない</td>
+</tr>
+<tr>
+<td><a href="#s09">09 勇者と、人物の動く理由</a></td>
+<td>ミス・Mも凪もゼロも、この意味の勇者</td>
+</tr>
+<tr>
+<td><a href="#s10">10 明六家と早生家</a></td>
+<td>明六角正はもういない</td>
+</tr>
+</tbody>
+</table></div></div>
+</section>
+<section class="kn-sec" id="s01">
+  <div class="sec-head"><span class="no">01</span><h2>この楽園は何の実験なのか</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>タイトルの「25」と、学校名の「聖ユニバース学院」。凪に付いているタグ「#さいごのビューティフルズ」。この三つからは、どれも1968年に始まったネズミの実験「ユニバース25」が思い浮かぶ。ユニバース25は、動物学者のCalhounが作ったネズミの楽園の25番目にあたる。病気も天敵もいない囲いの中で、マウスはいったん大きく数を増やした。やがて求愛も子育てもしなくなり、最後は絶えてしまう。この楽園で生まれたマウスは、取り出して普通のマウスの中に入れても、元の行動には戻らなかったといわれている(<a class="src" href="https://www.sciencehistory.org/stories/magazine/mouse-heaven-or-mouse-hell/" target="_blank" rel="noopener">Science History Institute</a>・<a class="src" href="https://www.the-scientist.com/universe-25-1968-1973-69941" target="_blank" rel="noopener">The Scientist</a>・<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1644264" target="_blank" rel="noopener">Calhoun 1973<span class="via">PMC</span></a>)。</p>
+<p>原作者は「本当は実質26番目の実験だし２６楽園だったかもしれないな…」と書いている(<a class="src" href="https://x.com/norainu_unt/status/2131204399854977300" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。私はこれを、ユニバース25の次の実験をネズミではなく人間でやってみた、という意味だと考えた。作中年表では、2028年に無気力な人が増え、出生率が下がっている。2046年からは病気や異常行動が増え、2048年には自殺率が5年続けて上がった(<a class="src" href="https://x.com/norainu_unt/status/2118254700273569830" target="_blank" rel="noopener">作中年表<span class="via">X</span></a>)。この流れは、ユニバース25の後半とよく似ている。人間で試しても、ネズミと同じ結末に向かっているわけだ。</p>
+<p>実験としては、うまくいっていない。だから2050年に、外から「狩人」を入れて楽園を揺さぶったのだと思う。原作者が以前公開した原初のあらすじのメモにも、「時たまその楽園に一滴の毒が垂らされる」という一文がある。「毒の少女(ポイズナー)」という言葉も出てくる(<a class="src" href="https://x.com/norainu_unt/status/2129387365416443940" target="_blank" rel="noopener">12/6<span class="via">X</span></a>)。狩人は、このアイデアから生まれたものだろう。</p>
+<p>ユニバース25では、楽園で育ったマウスは外に出しても元に戻らなかった。それなら、外から誰かが入ってきたとき、箱庭の中で暮らす人は変われるのだろうか。この作品は、そこを描こうとしているのだと思う。満たされた箱庭のような場所で暮らす、読者の私たちにも向けた問いなのかもしれない。原初のあらすじには、「鑑賞する金持ちたちと、研究する観測者(科学者?)」という一行もある。楽園を外から眺めて楽しんでいるという意味では、読者もその「鑑賞する側」に入るのかもしれない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>楽園実験は何を見ようとしているのか。なぜ2050年に狩人を入れたのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>タイトルの「25」、学校名の「聖ユニバース学院」、凪のタグ「#さいごのビューティフルズ」</li>
+<li>原作者「本当は実質26番目の実験だし２６楽園だったかもしれないな…」(<a class="src" href="https://x.com/norainu_unt/status/2131204399854977300" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>原初のあらすじ(<a class="src" href="https://x.com/norainu_unt/status/2129387365416443940" target="_blank" rel="noopener">12/6<span class="via">X</span></a>)。「美しいネズミ」になり、やがて絶滅していく/「では少女たちではどうか?」/「一滴の毒」/「毒の少女(ポイズナー)」/「鑑賞する金持ちたちと、研究する観測者(科学者?)」</li>
+<li>作中年表(<a class="src" href="https://x.com/norainu_unt/status/2118254700273569830" target="_blank" rel="noopener">11/5<span class="via">X</span></a>)。2028年 無気力・出生率低下/2046年 病気・異常行動/2048年 自殺率上昇/2050年 狩人の投入</li>
+<li>ユニバース25の解説(<a class="src" href="https://www.sciencehistory.org/stories/magazine/mouse-heaven-or-mouse-hell/" target="_blank" rel="noopener">Science History Institute</a>・<a class="src" href="https://www.the-scientist.com/universe-25-1968-1973-69941" target="_blank" rel="noopener">The Scientist</a>・<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1644264" target="_blank" rel="noopener">Calhoun 1973<span class="via">PMC</span></a>)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>楽園実験は、ユニバース25を人間でなぞった「26番目」の実験。</li>
+<li>狩人は、行き詰まった楽園を揺らすための刺激。</li>
+<li>「鑑賞する金持ちたち」は作中の誰か。メタ的には、読者の私たちかもしれない。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>人類存続庁を動かしているのは誰で、何のためか。</li>
+<li>26番目の実験で新しく加えたのは、狩人だけなのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s02">
+  <div class="sec-head"><span class="no">02</span><h2>なぜ凪が狙われるのか</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>ゼロの紹介文は、「凪を殺しに来た。」の一言だ(<a class="src" href="https://x.com/norainu_unt/status/2118260739744174577" target="_blank" rel="noopener">キャラクター紹介<span class="via">X</span></a>)。けれど、なぜ凪を殺すのかは、どこにも書かれていない。私は、これがこの作品でいちばん大きな謎の一つだと思っている。</p>
+<p>手がかりになりそうなのが、原作者が「やや不穏な情報のかけら」として出した手書きのメモだ(<a class="src" href="https://x.com/norainu_unt/status/2120987423639580688" target="_blank" rel="noopener">11/13<span class="via">X</span></a>)。はっきり読める所に、凪は「沼らせ恋愛遺伝子もち。」「最初の第一世代の愛人の血筋。」と書かれている。その下に「だが、その本当のおそろしさは、他人にまで」という行がある。そこから先は見切れていて読めない。凪自身は「なんでかわかんないけど、みんなわたしのこと勝手に好きになっちゃうんだよね…?」と言っている(<a class="src" href="https://x.com/norainu_unt/status/2125381078534009133" target="_blank" rel="noopener">発言まとめ<span class="via">X</span></a>)。自分の体質には、まったく気づいていない。</p>
+<p>この楽園では、人が少しずつ恋愛をしなくなっていく。そんな場所で、凪だけが人を好きにさせる遺伝子を持っている。実験をしている側から見れば、凪はかなり目立つ例外のはずだ。狙われる理由は二つのどちらかだろう、と私は予想している。凪が実験にとって大事な観測対象だからか、逆に邪魔な変数だからだ。</p>
+<p>「愛人の血筋」も気になる。第一世代は、2000年に集められた18歳の男女だ。年齢から考えると、凪の祖父母の代にあたる。凪のルーツはフィリピンのクォーターだと公開されていて(<a class="src" href="https://x.com/norainu_unt/status/2129208967465468057" target="_blank" rel="noopener">12/5<span class="via">X</span></a>)、「愛人」はこの血筋と関係していそうだ。ただ、それが第一世代の誰の愛人だったのかは、まだわからない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>ゼロは「凪を殺しに来た」。なぜ凪なのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>ゼロの紹介文「凪を殺しに来た。」(<a class="src" href="https://x.com/norainu_unt/status/2118260739744174577" target="_blank" rel="noopener">キャラクター紹介<span class="via">X</span></a>)</li>
+<li>手書きメモで読める行(<a class="src" href="https://x.com/norainu_unt/status/2120987423639580688" target="_blank" rel="noopener">11/13<span class="via">X</span></a>)。「沼らせ恋愛遺伝子もち。」「最初の第一世代の愛人の血筋。」「だが、その本当のおそろしさは、他人にまで」(この先は読めない)</li>
+<li>凪「みんなわたしのこと勝手に好きになっちゃうんだよね…?」(<a class="src" href="https://x.com/norainu_unt/status/2125381078534009133" target="_blank" rel="noopener">発言まとめ<span class="via">X</span></a>)</li>
+<li>凪のルーツはフィリピンのクォーター(<a class="src" href="https://x.com/norainu_unt/status/2129208967465468057" target="_blank" rel="noopener">12/5<span class="via">X</span></a>)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>凪は実験にとって大事な観測対象か、邪魔な変数で、そのために狙われている。</li>
+<li>「愛人の血筋」は、祖父母の代の話。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>第一世代の、誰の愛人だったのか。</li>
+<li>遺伝子の「本当のおそろしさ」とは何か。</li>
+<li>凪が両親と今は会っていない理由。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s03">
+  <div class="sec-head"><span class="no">03</span><h2>ゼロの気持ちは恋か、遺伝子か</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>サントウカ名義の作業画面の写真に、「恋心感情曲線設定(凪ゼロ)」のメモが少しだけ写っている(<a class="src" href="https://x.com/ftko_beerkuzu/status/2125459829078798611" target="_blank" rel="noopener">11/25<span class="via">X</span></a>)。左側は見切れているが、読める所を並べるとこうなる。「…かい寝床をくれた」「…をあげたいと思った(はじめて)」「…をかなえてあげたい」「…ま、言えよ…あたしにだけ」「…に生きたくなった」。</p>
+<p>寝る場所をもらい、はじめて誰かに何かをあげたいと思う。そして最後には、生きたいと思うようになる。凪を殺しに来たはずのゼロが、凪のおかげで生きる理由を持つ流れだ。メモには「…自身が血を流してで」という切れ端もある。ゼロの設定に後から足された【やたら血を流す】と、どこかでつながりそうだ(<a class="src" href="https://x.com/norainu_unt/status/2119755083718267114" target="_blank" rel="noopener">11/9<span class="via">X</span></a>)。</p>
+<p>ここで、02の遺伝子の話が戻ってくる。物語は、はじめは普通の恋として進むだろう。けれど凪の遺伝子のことがわかれば、問題は避けられなくなる。ゼロの気持ちは本当に恋なのか、それとも遺伝子に動かされているだけなのか。遺伝子のせいなら、迷わず任務どおりに殺せばいい。そんな揺り戻しが来て、最後にゼロは任務か凪かを選ぶことになると思う。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>殺しに来た相手を好きになったゼロの気持ちは、本物の恋なのか。遺伝子のせいなのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>恋心感情曲線のメモ(<a class="src" href="https://x.com/ftko_beerkuzu/status/2125459829078798611" target="_blank" rel="noopener">11/25<span class="via">X</span></a>、左が見切れている)。「…かい寝床をくれた」「…をあげたいと思った(はじめて)」「…をかなえてあげたい」「…ま、言えよ…あたしにだけ」「…に生きたくなった」</li>
+<li>同じメモの切れ端「…自身が血を流してで」/ゼロの追記【やたら血を流す】(<a class="src" href="https://x.com/norainu_unt/status/2119755083718267114" target="_blank" rel="noopener">11/9<span class="via">X</span></a>)</li>
+<li>凪の遺伝子の話(02)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>遺伝子に気づいたところで、ゼロは自分の気持ちを疑う。</li>
+<li>「遺伝子のせいなら、任務どおり殺せばいい」という揺り戻しがある。</li>
+<li>最後にゼロは、任務か凪かを選ぶ。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>ゼロを送り込んだのは誰か。実験の外乱だとしても、なぜ「凪の殺害」なのか。</li>
+<li>ナターシャは「師匠筋のひとり」。ほかの師匠は誰か。</li>
+<li>狩人になるまでに何があったのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s04">
+  <div class="sec-head"><span class="no">04</span><h2>2034年に何があったのか</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>作中年表には、「2034年【立飛の反乱】が起こる。事実上、特区外への出入りが制限される」とある。翌2035年には【情報制限条例】が施行された(<a class="src" href="https://x.com/norainu_unt/status/2118254700273569830" target="_blank" rel="noopener">作中年表<span class="via">X</span></a>)。資料集の用語解説でも、立飛の反乱の詳しいことは「未公開」のままだ。</p>
+<p>原作者が10月28日に公開した初期メモには、少し違うことが書かれている(<a class="src" href="https://x.com/ftko_beerkuzu/status/2115392486084604162" target="_blank" rel="noopener">10/28<span class="via">X</span></a>)。付箋には「人類存続庁」から「極秘。楽園実験を行っている」と書かれ、その横に「ミス・Mはこれにアクセスして知ることとなる」とある。そこから引かれた矢印の先が「立飛の反乱」だ。別の紙には「16年前の」「脱走」という文字があり、矢印がミス・Mにつながっている。その下には「立飛の反」「として語」とあるが、どちらの行も先が見切れていて読めない。</p>
+<p>つまりメモの上では、ミス・Mと立飛の反乱が矢印で結ばれている。年表は「反乱」と書くのに、メモには「脱走」の文字もある。読めない部分がある以上、この二つがどうつながるのかは断定できない。</p>
+<p>ただ、この世界は記録を書き換える世界だ。原作者によると、特区の外では発禁や黒塗り、改ざんが行われている。特区の中では、インターネットが禁止されている(<a class="src" href="https://x.com/norainu_unt/status/2122318603269890297" target="_blank" rel="noopener">11/16<span class="via">X</span></a>)。そのうえ、事件の翌年に情報制限条例ができた。ある人から見れば「脱走」だった出来事が、世界の側の記録では「反乱」と書かれた。そう考えても不自然ではないと思う。そうだとすると、作中年表そのものも、特区か人類存続庁の側の人が書いたものかもしれない。</p>
+<p>ミス・Mは2050年に32歳なので、2034年には16歳だったことになる。今の凪やゼロと同じ年だ。ミス・Mは「mの口述」の中で、「あの時期にあそこで起きたことは全て把握しています」と話している(<a class="src" href="https://x.com/norainu_unt/status/2120916520054534640" target="_blank" rel="noopener">11/12<span class="via">X</span></a>)。この「あの時期」は、2034年のことではないかと思っている。もっとも、全て把握しているという言葉が本当かどうかはわからない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>年表の「立飛の反乱」は、本当に反乱だったのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>作中年表(<a class="src" href="https://x.com/norainu_unt/status/2118254700273569830" target="_blank" rel="noopener">11/5<span class="via">X</span></a>)。2034年【立飛の反乱】/2035年【情報制限条例】</li>
+<li>この世界では発禁・黒塗り・改ざんが行われ、特区内はインターネット禁止(<a class="src" href="https://x.com/norainu_unt/status/2122318603269890297" target="_blank" rel="noopener">11/16<span class="via">X</span></a>)</li>
+<li>初期メモ(<a class="src" href="https://x.com/ftko_beerkuzu/status/2115392486084604162" target="_blank" rel="noopener">10/28<span class="via">X</span></a>)。「人類存続庁 → 極秘。楽園実験を行っている」「ミス・Mはこれにアクセスして知ることとなる → 立飛の反乱」/「16年前の」「脱走」→ミス・M/「立飛の反」「として語」(先は読めない)</li>
+<li>ミス・Mは2034年に16歳/mの口述「あの時期にあそこで起きたことは全て把握しています」(<a class="src" href="https://x.com/norainu_unt/status/2120916520054534640" target="_blank" rel="noopener">11/12<span class="via">X</span></a>)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>立飛の反乱は、もとは誰かの「脱走」だった。</li>
+<li>作中年表を書いたのは、特区か存続庁の側。</li>
+<li>ミス・Mは16歳のとき、この事件に関わった。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>誰の、どこからどこへの脱走だったのか。</li>
+<li>ミス・Mたちはどう関わり、どうなったのか。</li>
+<li>原作者が公開している「歴史」を編纂したのは、作中の誰なのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s05">
+  <div class="sec-head"><span class="no">05</span><h2>マリア・加奈子・めあり</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>サントウカ名義で公開された作業画面の写真に、小説の一場面が写っている(<a class="src" href="https://x.com/ftko_beerkuzu/status/2125017927909011936" target="_blank" rel="noopener">11/24<span class="via">X</span></a>)。行の左右が見切れているので、読めるのは一部だけだ。「…めありの二人は、大きな仏壇と、そこに飾られた笑…」「…浅はかな自分のせいで命を…」。「震える指で線香をあげると、やり方がわからないめありにも教えてあげた。」「ここ、カナちゃんのおうちなの?」「うん、そう」。「これから加奈子の親に伝える時に声が震えてしまわないように、マリアは簡潔な返事し…」。次の節には、「(なんやかや母親との雑談と、父親が会社から帰ってきて激怒するまで)」とだけ書かれている。</p>
+<p>地下室の少女・めありにとって、ミス・Mは「ママ」だ。この場面でめありと一緒にいるのはマリアらしい。だから、ミス・Mの「M」はマリアの頭文字ではないかと思う。ただ、相関図で「ミス・M」とされている場所には、実は3人いるとも公開されている(<a class="src" href="https://x.com/norainu_unt/status/2124336949544771855" target="_blank" rel="noopener">11/22<span class="via">X</span></a>)。マリアは、その3人のうちのひとりなのかもしれない。</p>
+<p>めありは、わざわざ仏壇の前まで連れて来られている。めありは加奈子のことを何かの形で知っていて、加奈子とつながりがあるように思える。</p>
+<p>めありは自分のことを「ふりょうひん」と書いている(<a class="src" href="https://x.com/norainu_unt/status/2118280840140796303" target="_blank" rel="noopener">インターネットの幽霊<span class="via">X</span></a>)。この言葉の意味も、まだわからない。</p>
+<p>原作者は、クローン羊と人間の脳移植の記事を読んでいたと書いている。「メインストーリーの先の先の展開の、とあるキャラクター」のためだという(<a class="src" href="https://x.com/norainu_unt/status/2131150412124434788" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。けれど作中世界の大前提には、「死者の肉体は蘇らない」がある(<a class="src" href="https://x.com/norainu_unt/status/2118743800642404848" target="_blank" rel="noopener">大前提<span class="via">X</span></a>)。クローンは肉体がよみがえることになるので、大前提とぶつかりそうだ。それよりは、脳の知識や記憶を別の何か、あるいは別の人間に移す方がありそうだと思う。ここまで来ると、某アサルトの某教授みたいな話になってきた。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>マリアと加奈子は誰なのか。めありはなぜ加奈子を「カナちゃん」と呼ぶのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>小説の作業画面(<a class="src" href="https://x.com/ftko_beerkuzu/status/2125017927909011936" target="_blank" rel="noopener">11/24<span class="via">X</span></a>、左右が見切れている)。仏壇と笑顔/「浅はかな自分のせいで命を…」/線香/「ここ、カナちゃんのおうちなの?」/加奈子の親に伝える/次の節「父親が会社から帰ってきて激怒するまで」</li>
+<li>めありにとってミス・Mは「ママ」/ミス・Mは実は3人(<a class="src" href="https://x.com/norainu_unt/status/2124336949544771855" target="_blank" rel="noopener">11/22<span class="via">X</span></a>)</li>
+<li>めあり「ふりょうひん」(<a class="src" href="https://x.com/norainu_unt/status/2118280840140796303" target="_blank" rel="noopener">インターネットの幽霊<span class="via">X</span></a>)</li>
+<li>クローン羊と脳移植の記事(<a class="src" href="https://x.com/norainu_unt/status/2131150412124434788" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)/大前提「死者の肉体は蘇らない」</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>マリアはミス・M、もしくはミス・Mの3人のひとり。</li>
+<li>めありと加奈子には、何かのつながりがある。</li>
+<li>クローンや脳移植の話は、このあたりの誰かに関わる。クローンより、知識や記憶の移植の方がありそう。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>加奈子は何者で、なぜ亡くなったのか。</li>
+<li>マリアは加奈子の親に何を伝えに来たのか。父親はなぜ激怒するのか。</li>
+<li>めありの「ふりょうひん」はどういう意味か。地下室はどこにあるのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s06">
+  <div class="sec-head"><span class="no">06</span><h2>反乱分子と特区の外</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>2050年の設定として、反政府レジスタンス(仮)が公開されている(<a class="src" href="https://x.com/norainu_unt/status/2120626613322920307" target="_blank" rel="noopener">11/11<span class="via">X</span></a>)。特区の外では表現の自由が一部規制されているはずだと、原作者は書いている(<a class="src" href="https://x.com/norainu_unt/status/2120683167854280830" target="_blank" rel="noopener">11/12<span class="via">X</span></a>)。2050年の世界には、ニッポン国のほかに「新しい露連邦」と「大米合衆国(USBA)」がある(<a class="src" href="https://x.com/norainu_unt/status/2131185311162265969" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。</p>
+<p>そもそも反乱分子とは何なのかが、まだわからない。どういう人たちが、何に、どこで対抗しているのか。特区の外がどういう世界なのかも、ほとんど見えていない。</p>
+<p>元帥ダグラス・マッケンチーズには、「私は死んでも必ず帰ってくる」という台詞がある(<a class="src" href="https://x.com/norainu_unt/status/2127468844939894989" target="_blank" rel="noopener">12/1<span class="via">X</span></a>)。名前の響きも含めて、実在の軍人マッカーサーの「I shall return」を思わせる。マッケンチーズは、メインストーリーの最初と最後にちらっと出る予定だという。それが何のためなのかは、まだわからない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>2050年の反政府レジスタンスは何者で、何に対抗しているのか。特区の外はどうなっているのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>反政府レジスタンス(仮)(<a class="src" href="https://x.com/norainu_unt/status/2120626613322920307" target="_blank" rel="noopener">11/11<span class="via">X</span></a>)</li>
+<li>特区の外では表現の自由が一部規制(<a class="src" href="https://x.com/norainu_unt/status/2120683167854280830" target="_blank" rel="noopener">11/12<span class="via">X</span></a>)</li>
+<li>2050年の国はニッポン国、新しい露連邦、大米合衆国(<a class="src" href="https://x.com/norainu_unt/status/2131185311162265969" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>マッケンチーズ「私は死んでも必ず帰ってくる」/最初と最後に出る予定(<a class="src" href="https://x.com/norainu_unt/status/2127468844939894989" target="_blank" rel="noopener">12/1<span class="via">X</span></a>)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>まだない。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>反乱分子はどういう人たちで、何に、どこで対抗しているのか。</li>
+<li>特区の外はどういう世界なのか。</li>
+<li>マッケンチーズが「最初と最後」に出るのは何のためか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s07">
+  <div class="sec-head"><span class="no">07</span><h2>狩人は誰か</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>作中年表によると、2050年に「数名」の狩人が特区内へ投入された。けれど、今のところ明かされているのはゼロだけだ。原作者が公開した物語の骨組みのメモには、「人狼?」「推しvs推し…?」「VS白日・サクラペア?」という書き込みがある(<a class="src" href="https://x.com/norainu_unt/status/2123967212658790447" target="_blank" rel="noopener">11/21<span class="via">X</span></a>)。</p>
+<p>人狼ゲームのように、仲間の中に別の狩人が隠れている展開は十分ありそうだ。ただ、ここは原作者のミスリードかもしれない。決めつけないでおきたい。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>狩人は「数名」。明かされているのはゼロだけ。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>作中年表。2050年 特区内に数名の【狩人】が投入される</li>
+<li>骨組みのメモ(<a class="src" href="https://x.com/norainu_unt/status/2123967212658790447" target="_blank" rel="noopener">11/21<span class="via">X</span></a>)。「人狼?」「推しvs推し…?」「VS白日・サクラペア?」</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>主要人物か、その近くに、ゼロ以外の狩人がいる。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>残りの狩人は誰で、もう特区の中にいるのか。</li>
+<li>骨組みにある、風紀委員と凪・ゼロがぶつかるような場面は何なのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s08">
+  <div class="sec-head"><span class="no">08</span><h2>1999年の分岐</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>この作品は、「1999年にこの世界線から分岐した、もしものルートの、フィクション作品の話」だという(<a class="src" href="https://x.com/norainu_unt/status/2131157964916736334" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。原作者は続けて、「そこに意図があっての分岐だったら面白いかもしれないなーってとこを、今ちょっと練っています」と書いている(<a class="src" href="https://x.com/norainu_unt/status/2131158456275177661" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。</p>
+<p>1999年は、人類存続庁ができて楽園実験が始まった年でもある。外からの圧力で世界が分かれた、という話も聞く。けれど、何がどう分かれたのかはまだ見えていない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>この世界は1999年に分かれた「もしものルート」だ。何が分かれたのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>「1999年にこの世界線から分岐した、もしものルート」(<a class="src" href="https://x.com/norainu_unt/status/2131157964916736334" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>「そこに意図があっての分岐だったら面白いかもしれない」(<a class="src" href="https://x.com/norainu_unt/status/2131158456275177661" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>1999年は、人類存続庁の設立と楽園実験の開始の年</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>まだない。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>分岐は偶然か、誰かが起こしたものか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s09">
+  <div class="sec-head"><span class="no">09</span><h2>勇者と、人物の動く理由</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>原作者は、勇者とは「リスクを取って何かを選択する」ことができる全ての人のことかもしれない、と書いた(<a class="src" href="https://x.com/norainu_unt/status/2129973320464662899" target="_blank" rel="noopener">12/8<span class="via">X</span></a>)。そしてそれは「テストに出ます」と言っている(<a class="src" href="https://x.com/norainu_unt/status/2131165517876781163" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。同じく「テストの範囲」とされたのが、登場人物たちが動く理由だ。この作品に善人は出てこない。みんな、欲望や恐れを抱えた普通の人間だという(<a class="src" href="https://x.com/norainu_unt/status/2131167130578235612" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)。</p>
+<p>ユニバース25の「美しいネズミ」は、争わず、何も選ばずに、毛づくろいだけをして過ごした。そう考えると、この作品の勇者は、その反対側にいる人のことだと思う。04で書いたように、初期メモではミス・Mと立飛の反乱が矢印で結ばれていた。2034年に、反乱か脱走かはともかく何かを起こしたミス・Mは、この意味での勇者だったのだろう。2050年の凪とゼロも、いずれ何かを選ぶことになるはずだ。その相手が遺伝子なのか、人類存続庁なのかは、まだわからない。</p>
+<p>もう一つ気になるのは、登場人物たちがなぜ利己的に動くのかということだ。楽園という環境が、そうさせているのだろうか。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>「テストに出る」とされた二つの話。勇者とは何か。登場人物はなぜ利己的に動くのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>勇者とは「リスクを取って何かを選択する」ことができる全ての人(<a class="src" href="https://x.com/norainu_unt/status/2129973320464662899" target="_blank" rel="noopener">12/8<span class="via">X</span></a>)/「テストに出ます」(<a class="src" href="https://x.com/norainu_unt/status/2131165517876781163" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>善人はいない。欲望や恐れを持った普通の人間(<a class="src" href="https://x.com/norainu_unt/status/2131167130578235612" target="_blank" rel="noopener">12/11<span class="via">X</span></a>)</li>
+<li>初期メモで、ミス・Mと立飛の反乱が矢印で結ばれている(04)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>2034年のミス・Mは、この意味での勇者だった。</li>
+<li>2050年の凪とゼロも、何かを選んで勇者になる。相手は遺伝子か、存続庁か。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>登場人物が利己的に動くのは、楽園という環境のせいなのか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s10">
+  <div class="sec-head"><span class="no">10</span><h2>明六家と早生家</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>サクラの父の明六角正は政治家で、白日の父の早生次郎はその私設第一秘書だった。サクラには双子の兄が「いた」と、過去形で書かれている(<a class="src" href="https://x.com/norainu_unt/status/2119719676574052681" target="_blank" rel="noopener">11/9<span class="via">X</span></a>)。原作者は角正について、「権力をもった政治家でしたが、はてさて。」と書いている(<a class="src" href="https://x.com/norainu_unt/status/2122322527150371071" target="_blank" rel="noopener">11/16<span class="via">X</span></a>)。次郎は「明六派の火を絶やさないため」に議員として出馬し、角正を「推し超えてもうわしの宗教みたいなもん」と語っている(<a class="src" href="https://x.com/norainu_unt/status/2121963762030956678" target="_blank" rel="noopener">11/15<span class="via">X</span></a>)。</p>
+<p>「でしたが」という過去形がある。秘書だった次郎が、「火を絶やさないため」に出馬してもいる。この二つを合わせると、角正はもう表舞台にいないと読むのが自然だ。私は、角正はすでに亡くなっていて、次郎がその代わりを務めているのだと思っている。サクラの双子の兄に何があったのかは、まだわからない。</p></div><details class="kn-memo"><summary>箇条書きで見る</summary><div class="kn-memo-in"><ul>
+<li class="kn-lb-0"><span class="kn-lb">謎</span><ul>
+<li>明六角正は今どうしているのか。サクラの双子の兄には何があったのか。</li>
+</ul>
+</li>
+<li class="kn-lb-1"><span class="kn-lb">手がかり</span><ul>
+<li>明六の父は政治家、白日の父はその私設第一秘書、サクラには双子の兄が「いた」(<a class="src" href="https://x.com/norainu_unt/status/2119719676574052681" target="_blank" rel="noopener">11/9<span class="via">X</span></a>)</li>
+<li>「権力をもった政治家でしたが、はてさて。」(<a class="src" href="https://x.com/norainu_unt/status/2122322527150371071" target="_blank" rel="noopener">11/16<span class="via">X</span></a>)</li>
+<li>早生次郎は明六派の火を絶やさないために出馬/「推し超えてもうわしの宗教みたいなもん」(<a class="src" href="https://x.com/norainu_unt/status/2121963762030956678" target="_blank" rel="noopener">11/15<span class="via">X</span></a>)</li>
+</ul>
+</li>
+<li class="kn-lb-2"><span class="kn-lb">予想</span><ul>
+<li>明六角正は亡くなっていて、早生次郎がその代わりを務めている。</li>
+</ul>
+</li>
+<li class="kn-lb-3"><span class="kn-lb">残る問い</span><ul>
+<li>サクラの双子の兄は亡くなったのか。そうなら、なぜか。</li>
+</ul>
+</li>
+</ul></div></details></div>
+</section>
+<section class="kn-sec" id="s11">
+  <div class="sec-head"><span class="no">11</span><h2>ほかの空白</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>原作者は、編纂者が自由に考えられるように、あえて空白を用意すると書いている(<a class="src" href="https://x.com/norainu_unt/status/2118675934291378575" target="_blank" rel="noopener">11/6<span class="via">X</span></a>)。ここには、まだ考えがまとまっていない謎を並べておく。</p>
+<ul>
+<li>ナターシャ。ゼロが10歳のときに亡くなった理由と、新しい露連邦とのつながり。</li>
+<li>ミス・M。天才ハッカーが、なぜ保健医をしているのか。</li>
+<li>地下室の●●。伏字の●●に何が入るのか。</li>
+<li>●●●の個人ブログ。書き手は誰なのか。</li>
+<li>物語。骨組みの「転」と「結」は、公開された画像では消しゴムで隠れていて読めない。春の断片は「彼女たちのハッピーエンドの一部」とされている(<a class="src" href="https://x.com/norainu_unt/status/2130799221897117906" target="_blank" rel="noopener">12/9<span class="via">X</span></a>)。それが誰のハッピーエンドなのか。</li>
+</ul></div></div>
+</section>
+<section class="kn-sec" id="end">
+  <div class="sec-head"><span class="no">--</span><h2>おわりに</h2></div>
+  <div class="kn-body"><div class="kn-prose"><p>ここに書いたのは、すべて私ひとりの読みだ。資料集に編纂するつもりはないし、これが正解だとも思っていない。同じ資料を読んで、まったく違う考えを持つ人がいたら、その読みもぜひ聞いてみたい。</p></div></div>
+</section>
+</main>
