@@ -31,6 +31,10 @@ in_world:
 
   - term: "Country names ((作中の国名))"
     desc: "As of 2050, the countries in the story include “Nippon-koku” (ニッポン国), the “New Russian Federation” (Новая Российская Федерация, 新ロ連), and the “United States of BIG A” (大米合衆国, USBA)."
+  - term: "Novel Dogman virus disease ((新型ドッグマンウイルス感染症))"
+    desc: "A disease caused by the novel Dogman virus, abbreviated DOG-11. Cases have been confirmed abroad and it is spreading worldwide, but no cases have yet been confirmed in Japan. When an infected woman gives birth, the child is very likely to be born with ears shaped much like a dog's. The only confirmed route of infection is “inheritance” from mother to child. It is a setting tied to Part Two."
+  - term: "Dogman ((ドッグマン))"
+    desc: "The name for children born with dog-like ears because of the novel Dogman virus disease. They are few in number, regarded as “a new creature that, by near-common consent, may be treated as a curiosity,” and suffer persecution without cause. A male Dogman and a human have human children."
 meta:
   - term: "#25楽園 (the title) ((タイトル))"
     desc: "The working title was simply “25,” with the subtitle “楽園ネズミはチーズの夢を見るか” (roughly, “Do Paradise Mice Dream of Cheese?”). It was changed to the current form so that it would work as a search tag from the start. There is no fixed reading; the author says “Ni-Go Rakuen” when reading it aloud, but you are free to call it whatever you like. The early cover mock-up can be seen in [the author's post](https://x.com/norainu_unt/status/2125442343818190856)."

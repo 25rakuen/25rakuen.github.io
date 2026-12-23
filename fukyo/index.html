@@ -1,0 +1,219 @@
+---
+layout: sub
+lang: ja
+title: "布教シートジェネレーター"
+description: "好きなキャラを1〜4人並べ、好きな関係性や刺さったセリフ、好きな理由を書いて、#25楽園 の布教用の画像を作れる、資料集のファンの遊びです。"
+# 資料集のトップの「遊ぶ」からリンクしています。
+# 人物は characters.yml と subcharacters.yml、関係性の候補は relations.yml、セリフの候補は quotes.yml から読み込みます。
+# 画像はブラウザの中(HTML5 Canvas)で作り、どこにも送信しません。
+---
+<main class="lab wrap" id="top">
+  <p class="lab-badge">資料集のファンの遊びです。作中の公式設定ではありません。</p>
+  <h1 class="lab-h">#25楽園 布教シートジェネレーター</h1>
+  <p class="lab-lede">好きなキャラを1〜4人選んで並べ、その下に、好きな関係性や刺さったセリフ、好きな理由を書けます。できた画像は保存したり、Xに投稿したりできます。入力した内容はこの端末の中だけに保存され、どこにも送信されません。</p>
+
+  <div class="rc-grid">
+    <form class="rc-form fk-form" id="fkForm" onsubmit="return false">
+      <div class="rc-sub">人数と並べ方</div>
+      <div class="rc-seg" id="fkCount"><button type="button" data-n="1">1人</button><button type="button" data-n="2" class="on">2人</button><button type="button" data-n="3">3人</button><button type="button" data-n="4">4人</button></div>
+      <div class="fk-lays" id="fkLays"></div>
+
+      <div class="rc-sub">キャラ(枠ごとに選べます)</div>
+      <div id="fkSlots"></div>
+      <label class="fk-mark" id="fkMarkL">2人のあいだの印
+        <select id="fkMark"><option value="">なし</option><option value="♥" selected>♥ ハート</option><option value="♡">♡ 白いハート</option><option value="⇔">⇔ 両方向</option><option value="→">→ 左(上)から</option><option value="←">← 右(下)から</option><option value="⚡">⚡ 衝突</option><option value="★">★ 星</option><option value="✦">✦ きらめき</option><option value="∞">∞ ずっと</option><option value="✚">✚ 十字</option><option value="☾">☾ 月</option><option value="♪">♪ 音符</option><option value="!">! びっくり</option><option value="?">? わからない</option><option value="other">その他(自分で入れる)</option></select>
+        <input id="fkMarkOwn" maxlength="2" placeholder="1〜2文字(例:🍪、♣、vs)" hidden>
+      </label>
+
+      <label>好きな関係性
+        <select id="fkRelPick"><option value="">候補から選ぶ(資料集の人物相関図より)</option>{% for r in site.data.relations %}<option>{{ r.who }}</option>{% endfor %}</select>
+        <input id="fkRel" maxlength="30" placeholder="例:凪 ⇔ ゼロ、幼馴染コンビ など">
+      </label>
+      <label>刺さったセリフ
+        <select id="fkQuotePick"><option value="">なし(書かない)</option><optgroup label="資料集に載っている言葉">{% for q in site.data.quotes %}<option value="{{ forloop.index0 }}">{{ q.who }}「{{ q.text }}」</option>{% endfor %}</optgroup><option value="other">その他(自分で書く)</option></select>
+        <span class="fk-own" id="fkQuoteOwn" hidden><textarea id="fkQuote" maxlength="70" rows="2" placeholder="セリフ(「」は付けなくてかまいません)"></textarea>
+        <input id="fkQuoteWho" maxlength="16" placeholder="だれのセリフか(例:ゼロ)"></span>
+      </label>
+      <label>好きな理由・語りたいこと<textarea id="fkWhy" maxlength="240" rows="5" placeholder="例:殺しに来たはずの相手に、自分の食べ物を差し出してしまうところ。"></textarea></label>
+      <label>布教する人(ハンドルネーム)<input id="fkName" maxlength="20" placeholder="例:ジャッキー"></label>
+      <div class="rc-sub">シートの色</div>
+      <div class="rc-seg fk-theme" id="fkTheme"><button type="button" data-t="auto" class="on">1人目の色</button><button type="button" data-t="#f29bb8" style="--c:#f29bb8">ピンク</button><button type="button" data-t="#e23b4a" style="--c:#e23b4a">赤</button><button type="button" data-t="#4f7fe0" style="--c:#4f7fe0">青</button><button type="button" data-t="#f08a3c" style="--c:#f08a3c">オレンジ</button><button type="button" data-t="#efc23f" style="--c:#efc23f">黄</button><button type="button" data-t="#f2efe9" style="--c:#f2efe9">白</button></div>
+      <p class="lab-note">画像はSNSに投稿されることを前提に作られます。公開してよい内容だけを書いてください。</p>
+
+      <div class="rc-out">
+        <div class="rc-btns">
+          <button type="button" id="fkShare" class="main" hidden>Xなどに送る…</button>
+          <button type="button" id="fkSave">画像を保存</button>
+          <button type="button" id="fkCopy" hidden>画像をコピー</button>
+          <a id="fkPost" class="rc-post" href="#" target="_blank" rel="noopener">Xで投稿する(文だけ)</a>
+        </div>
+        <p class="lab-status" id="fkStatus" aria-live="polite"></p>
+      </div>
+      <p class="lab-note">スマホでは「Xなどに送る…」から、Xのアプリでそのまま投稿したり、写真に保存したりできます。パソコンでは「画像をコピー」してXの投稿画面に貼り付けられます。</p>
+    </form>
+    <div class="rc-view">
+      <canvas id="fkCanvas" width="1200" height="1500" aria-label="布教シートのプレビュー"></canvas>
+    </div>
+  </div>
+</main>
+<div hidden id="fkFaces">{% for c in site.data.characters %}{% if c.image %}<img data-f="{{ c.id }}" src="{{ c.image | relative_url }}" alt="">{% endif %}{% endfor %}</div>
+<script type="application/json" id="fkChars">[{% for c in site.data.characters %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"role":{{ c.role | default: '' | jsonify }}},{% endfor %}{% for c in site.data.subcharacters %}{% if c.members %}{% for m in c.members %}{"id":{{ m.id | jsonify }},"name":{{ m.name | jsonify }},"color":{{ c.color | jsonify }},"role":""},{% endfor %}{% else %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"role":{{ c.role | default: '' | jsonify }}},{% endif %}{% endfor %}{"id":""}]</script>
+<script type="application/json" id="fkQuotes">[{% for q in site.data.quotes %}{"who":{{ q.who | jsonify }},"text":{{ q.text | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+{% include lab-share.html %}
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var CH=JSON.parse($('fkChars').textContent).filter(function(c){return c.id;});
+  var QS=JSON.parse($('fkQuotes').textContent);
+  var INI={nagi:'凪',zero:'ゼ',hakujitsu:'白',sakura:'サ','miss-m':'M',basement:'地',natasha:'ナ',mac:'マ',eiko:'A',kakusei:'角',jiro:'次'};
+  var cv=$('fkCanvas'), g=cv.getContext('2d'), W=1200, H=1500, FH=118;
+  var KEY='25rakuen-fukyo-v1';
+  var SERIF='"Shippori Mincho","Noto Serif JP",serif', SANS='"Zen Kaku Gothic New","Noto Sans JP",sans-serif', MONO='"IBM Plex Mono",monospace';
+  /* 並べ方。枠の位置は、キャラを置く範囲に対する割合 [x, y, 幅, 高さ] */
+  var LAYS={
+    1:[{k:'1',t:'1人',r:[[0,0,1,1]]}],
+    2:[{k:'2h',t:'左右',r:[[0,0,.5,1],[.5,0,.5,1]]},{k:'2v',t:'上下',r:[[0,0,1,.5],[0,.5,1,.5]]}],
+    3:[{k:'3h',t:'横に3人',r:[[0,0,1/3,1],[1/3,0,1/3,1],[2/3,0,1/3,1]]},{k:'3t',t:'上1・下2',r:[[0,0,1,.5],[0,.5,.5,.5],[.5,.5,.5,.5]]},{k:'3l',t:'左1・右2',r:[[0,0,.5,1],[.5,0,.5,.5],[.5,.5,.5,.5]]},{k:'3b',t:'上2・下1',r:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,1,.5]]}],
+    4:[{k:'4g',t:'2×2',r:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]]},{k:'4h',t:'横に4人',r:[[0,0,.25,1],[.25,0,.25,1],[.5,0,.25,1],[.75,0,.25,1]]},{k:'4t',t:'上1・下3',r:[[0,0,1,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]]}]
+  };
+  var st={n:2,lay:'2h',slots:[{id:'nagi',w:''},{id:'zero',w:''},{id:'hakujitsu',w:''},{id:'sakura',w:''}],theme:'auto'};
+  var FACE={}; [].forEach.call(document.querySelectorAll('#fkFaces img'),function(im){ var i=new Image(); i.onload=function(){ draw(); }; i.src=im.src; FACE[im.dataset.f]=i; });
+  function ch(id){ return CH.filter(function(c){return c.id===id;})[0]||CH[0]; }
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function fit(s,w){ if(g.measureText(s).width<=w) return s; var a=Array.from(s); while(a.length&&g.measureText(a.join('')+'…').width>w) a.pop(); return a.join('')+'…'; }
+  var NOHEAD=/^[ーｰ～〜ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ、。，．・：；！？!?)）」』】〕〉》…‥♡]/;
+  /* 1行ずつ折り返す。行頭に来てはいけない字は前の行にぶら下げる */
+  function wrap(s,w,max){ var out=[],line=''; Array.from(s.replace(/\s*\n\s*/g,'\n')).forEach(function(c){ if(c==='\n'){ out.push(line); line=''; return; } if(g.measureText(line+c).width>w&&line&&!NOHEAD.test(c)){ out.push(line); line=c.trim(); } else line+=c; }); if(line) out.push(line); if(out.length>max){ out=out.slice(0,max); out[max-1]=fit(out[max-1]+'……',w); } return out; }
+  function kind(c){ return /[\u4e00-\u9fff々〆]/.test(c)?'k':/[\u30a0-\u30ff]/.test(c)?'K':/[\u3040-\u309f]/.test(c)?'h':/[A-Za-z0-9]/.test(c)?'a':'o'; }
+  /* 長い名前を、語の切れ目(・や、文字の種類の境目)で2行に分ける */
+  function twoLines(s,w){ var a=Array.from(s), best=null;
+    function tryAt(i){ var l1=a.slice(0,i).join('').trim(), l2=a.slice(i).join('').trim(); if(!l1||!l2) return; var w1=g.measureText(l1).width, w2=g.measureText(l2).width; if(w1>w||w2>w) return; var sc=Math.abs(w1-w2); if(!best||sc<best.sc) best={l:[l1,l2],sc:sc}; }
+    for(var i=1;i<a.length;i++){ var p=a[i-1], c=a[i]; if(NOHEAD.test(c)) continue; if(/[\s・\/]/.test(p)||(kind(p)!==kind(c)&&!(kind(p)==='k'&&kind(c)==='h'))) tryAt(i); }
+    if(!best) for(var j=1;j<a.length;j++) if(!NOHEAD.test(a[j])) tryAt(j);
+    return best&&best.l; }
+  function nameLines(s,w,size){ for(var z=size;z>=Math.round(size*.62);z-=2){ g.font='800 '+z+'px '+SERIF; if(g.measureText(s).width<=w) return {z:z,l:[s]}; if(z<=size*.86){ var L=twoLines(s,w); if(L) return {z:z,l:L}; } } g.font='800 '+Math.round(size*.62)+'px '+SERIF; return {z:Math.round(size*.62),l:[fit(s,w)]}; }
+  function hex(c,a){ var m=/^#?([0-9a-f]{6})$/i.exec(c||''); if(!m) return 'rgba(240,122,168,'+a+')'; var n=parseInt(m[1],16); return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
+
+  /* ---- 枠を1つ描く ---- */
+  function slot(x,y,w,h,s){
+    var c=ch(s.id), col=c.color||'#f07aa8', im=FACE[c.id];
+    var bg=g.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,hex(col,.30)); bg.addColorStop(1,hex(col,.06));
+    g.save(); rr(x,y,w,h,22); g.fillStyle='#17141d'; g.fill(); g.fillStyle=bg; g.fill(); g.clip();
+    /* 背景の大きな1文字 */
+    g.fillStyle=hex(col,.10); g.font='800 '+Math.round(Math.min(w,h)*.95)+'px '+SERIF; g.textAlign='right'; g.textBaseline='alphabetic'; g.fillText(INI[c.id]||Array.from(c.name)[0],x+w+Math.min(w,h)*.08,y+h+Math.min(w,h)*.12); g.textAlign='left';
+    g.restore();
+    g.save(); rr(x,y,w,h,22); g.lineWidth=3; g.strokeStyle=hex(col,.85); g.stroke(); g.restore();
+    var wide=w/h>1.9, pad=Math.max(18,Math.min(w,h)*.07), d,cx,cy,tx,tw,ty,al;
+    /* 名前と、ひとことの大きさ(先に測って、丸の大きさを決める) */
+    tw=wide?w-pad*3-Math.min(h-pad*2,300,w*.42):w-pad*2;
+    var base=Math.max(24,Math.min(52,tw/7.5,(wide?h*.17:h*.12)));
+    var N=nameLines(c.name,tw,base), lh=Math.round(N.z*1.18), wl=[], wz=Math.round(base*.56);
+    g.font='500 '+wz+'px '+SANS; if(s.w) wl=wrap(s.w,tw,wide?3:2);
+    var roleZ=Math.round(base*.42), blockH=(c.role?roleZ+10:0)+N.l.length*lh+(wl.length?10+wl.length*Math.round(wz*1.45):0);
+    if(wide){ d=Math.min(h-pad*2,300,w*.42); cx=x+pad+d/2; cy=y+h/2; tx=x+pad*2+d; al='left'; ty=y+(h-blockH)/2; }
+    else { d=Math.max(80,Math.min(w-pad*2,300,h-pad*2-blockH-20)); var gap=(h-pad*2-d-blockH-20)/2; cx=x+w/2; cy=y+pad+Math.max(0,gap*.6)+d/2; tx=x+w/2; al='center'; ty=cy+d/2+20; }
+    /* 丸い顔(絵がない人物は1文字) */
+    g.save(); g.beginPath(); g.arc(cx,cy,d/2,0,Math.PI*2); g.fillStyle='#221d2b'; g.fill();
+    if(im&&im.complete&&im.naturalWidth){ g.clip(); g.drawImage(im,cx-d/2,cy-d/2,d,d); }
+    else { g.fillStyle=col; g.font='800 '+Math.round(d*.5)+'px '+SERIF; g.textAlign='center'; g.textBaseline='middle'; g.fillText(INI[c.id]||Array.from(c.name)[0],cx,cy+d*.03); }
+    g.restore(); g.save(); g.beginPath(); g.arc(cx,cy,d/2,0,Math.PI*2); g.lineWidth=Math.max(4,d*.025); g.strokeStyle=col; g.stroke(); g.restore();
+    /* 名前と、ひとこと */
+    g.textAlign=al; g.textBaseline='top';
+    if(c.role){ g.fillStyle=hex(col,.95); g.font='700 '+roleZ+'px '+MONO; g.fillText(c.role,tx,ty); ty+=roleZ+10; }
+    g.fillStyle='#ece6ef'; g.font='800 '+N.z+'px '+SERIF; N.l.forEach(function(l){ g.fillText(l,tx,ty); ty+=lh; });
+    if(wl.length){ ty+=10; g.fillStyle='#d8d0de'; g.font='500 '+wz+'px '+SANS; wl.forEach(function(l){ g.fillText(l,tx,ty); ty+=Math.round(wz*1.45); }); }
+    g.textAlign='left'; g.textBaseline='alphabetic';
+    return {cx:cx,cy:cy,x:x,y:y,w:w,h:h};
+  }
+
+  function acc(){ return st.theme==='auto'?(ch(st.slots[0].id).color||'#f07aa8'):st.theme; }
+  function label(t,x,y,a){ g.fillStyle=a; g.font='700 20px '+MONO; g.fillText(t,x,y); }
+  function draw(){
+    if(!ready) return;
+    var A=acc();
+    /* 下の文章の量に合わせて、画像の高さを決める */
+    var rel=$('fkRel').value.trim(), qp=$('fkQuotePick').value, qo=qp==='other', qc=QS[+qp], q=qo?$('fkQuote').value.trim().replace(/^「|」$/g,''):(qp!==''&&qc?qc.text:''), qw=qo?$('fkQuoteWho').value.trim():(qp!==''&&qc?qc.who:''), why=$('fkWhy').value.trim();
+    var X0=40, Y0=168, AW=W-80, AH=st.n===1?760:700;
+    g.font='500 30px '+SERIF; var ql=q?wrap('「'+q+'」',AW-40,3):[];
+    g.font='500 27px '+SANS; var wl=why?wrap(why,AW-40,8):[];
+    var textH=(rel?96:0)+(q?60+ql.length*50+(qw?36:0)+20:0)+(why?56+wl.length*44+10:0);
+    H=Y0+AH+(textH?30+textH:24)+FH+16; if(cv.height!==H) cv.height=H;
+    var FOOT=H-16-FH;
+    g.clearRect(0,0,W,H);
+    var bg=g.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#1b1722'); bg.addColorStop(1,'#0f0d13'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+    g.strokeStyle='#352e40'; g.lineWidth=2; rr(16,16,W-32,H-32,26); g.stroke();
+    /* 見出し */
+    g.fillStyle='#857b90'; g.font='500 18px '+MONO; g.fillText('#25楽園 · RECOMMENDATION SHEET',52,58);
+    g.fillStyle='#ece6ef'; g.font='800 46px '+SERIF; g.fillText('布教シート',52,112);
+    var nm=$('fkName').value.trim();
+    g.textAlign='right'; g.fillStyle='#857b90'; g.font='500 20px '+SANS; g.fillText(nm?'布教する人':'',W-52,70); g.fillStyle='#ece6ef'; g.font='700 30px '+SANS; g.fillText(nm?fit(nm,520):'#25楽園',W-52,110); g.textAlign='left';
+    g.fillStyle=A; g.fillRect(16,138,W-32,4);
+    var L=(LAYS[st.n].filter(function(l){return l.k===st.lay;})[0]||LAYS[st.n][0]), G=16, pos=[];
+    L.r.forEach(function(r,i){ var x=X0+r[0]*AW+(r[0]>0?G/2:0), y=Y0+r[1]*AH+(r[1]>0?G/2:0), w=r[2]*AW-(r[0]>0?G/2:0)-(r[0]+r[2]<.999?G/2:0), h=r[3]*AH-(r[1]>0?G/2:0)-(r[1]+r[3]<.999?G/2:0); pos.push(slot(x,y,w,h,st.slots[i])); });
+    /* 2人のあいだの印 */
+    var mk=$('fkMark').value==='other'?$('fkMarkOwn').value.trim():$('fkMark').value;
+    if(st.n===2&&mk){ var a=pos[0], b=pos[1], mx=(a.x+a.w+b.x)/2, my=(a.y+a.h/2+b.y+b.h/2)/2; if(st.lay==='2v'){ mx=W/2; my=(a.y+a.h+b.y)/2; }
+      var t=mk; if(st.lay==='2v'){ t=mk==='→'?'↓':mk==='←'?'↑':mk==='⇔'?'⇕':mk; }
+      g.beginPath(); g.arc(mx,my,40,0,Math.PI*2); g.fillStyle='#0f0d13'; g.fill(); g.lineWidth=4; g.strokeStyle=A; g.stroke();
+      g.fillStyle=A; g.font='800 '+(Array.from(t).length>1?30:44)+'px '+SANS; g.textAlign='center'; g.textBaseline='middle'; g.fillText(t,mx,my+2); g.textAlign='left'; g.textBaseline='alphabetic'; }
+    /* 文章 */
+    var y=Y0+AH+40, x=X0+20;
+    if(rel){ label('好きな関係性',x,y,A); y+=46; g.fillStyle='#ece6ef'; g.font='800 36px '+SERIF; g.fillText(fit(rel,AW-40),x,y); y+=50; }
+    if(q){ label('刺さったセリフ',x,y,A); y+=10; g.fillStyle='#ece6ef'; g.font='500 30px '+SERIF; ql.forEach(function(l){ y+=50; g.fillText(l,x,y); }); if(qw){ y+=40; g.textAlign='right'; g.fillStyle='#b9b0c2'; g.font='500 24px '+SANS; g.fillText('― '+qw,X0+AW-20,y); g.textAlign='left'; } y+=50; }
+    if(why){ label('好きな理由',x,y,A); y+=6; g.fillStyle='#d8d0de'; g.font='500 27px '+SANS; wl.forEach(function(l){ y+=44; g.fillText(l,x,y); }); }
+    /* 下の帯 */
+    g.fillStyle='#16131c'; g.fillRect(16,FOOT,W-32,H-16-FOOT);
+    var faces=st.slots.slice(0,st.n).some(function(s){ return FACE[s.id]; });
+    g.fillStyle='#857b90'; g.font='500 19px '+SANS;
+    g.fillText('この布教シートは「#25楽園 資料集」のファンの遊びで作ったものです。作中の公式設定ではありません。',52,FOOT+44);
+    g.fillText('25rakuen.github.io/fukyo/'+(faces?'  ・  人物の絵:原作者(野良犬アンタッチャブル)の投稿より':''),52,FOOT+76);
+    post(); save();
+  }
+
+  /* ---- 入力欄 ---- */
+  function lays(){ var box=$('fkLays'); box.innerHTML='';
+    LAYS[st.n].forEach(function(l){ var b=document.createElement('button'); b.type='button'; b.dataset.k=l.k; b.className=l.k===st.lay?'on':''; b.setAttribute('aria-pressed',l.k===st.lay);
+      b.innerHTML='<span class="fk-mini">'+l.r.map(function(r){ return '<i style="left:'+(r[0]*100)+'%;top:'+(r[1]*100)+'%;width:'+(r[2]*100)+'%;height:'+(r[3]*100)+'%"></i>'; }).join('')+'</span>'+l.t; box.appendChild(b); });
+    [].forEach.call(document.querySelectorAll('#fkCount button'),function(b){ b.classList.toggle('on',+b.dataset.n===st.n); });
+    $('fkMarkL').hidden=st.n!==2; }
+  function slots(){ var box=$('fkSlots'); box.innerHTML='';
+    for(var i=0;i<st.n;i++){ var s=st.slots[i], row=document.createElement('div'); row.className='fk-slot'; row.dataset.i=i;
+      row.innerHTML='<span class="fk-no">'+(i+1)+'</span><select aria-label="'+(i+1)+'人目のキャラ">'+CH.map(function(c){ return '<option value="'+c.id+'"'+(c.id===s.id?' selected':'')+'>'+c.name+'</option>'; }).join('')+'</select><input maxlength="24" placeholder="ひとこと(例:ごはんをあげたい)" aria-label="'+(i+1)+'人目のひとこと">';
+      row.querySelector('input').value=s.w; box.appendChild(row); } }
+  $('fkCount').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.n=+b.dataset.n; st.lay=LAYS[st.n][0].k; lays(); slots(); draw(); });
+  $('fkLays').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.lay=b.dataset.k; lays(); draw(); });
+  $('fkSlots').addEventListener('input',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; var s=st.slots[+r.dataset.i]; s.id=r.querySelector('select').value; s.w=r.querySelector('input').value; draw(); });
+  $('fkSlots').addEventListener('change',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; st.slots[+r.dataset.i].id=r.querySelector('select').value; draw(); });
+  $('fkTheme').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.theme=b.dataset.t; syncTheme(); draw(); });
+  function syncTheme(){ [].forEach.call(document.querySelectorAll('#fkTheme button'),function(b){ b.classList.toggle('on',b.dataset.t===st.theme); }); }
+  $('fkRelPick').addEventListener('change',function(){ if(this.value){ $('fkRel').value=this.value; this.value=''; draw(); } });
+  function syncOwn(){ $('fkQuoteOwn').hidden=$('fkQuotePick').value!=='other'; $('fkMarkOwn').hidden=$('fkMark').value!=='other'; }
+  $('fkQuotePick').addEventListener('change',function(){ syncOwn(); draw(); if(this.value==='other') $('fkQuote').focus(); });
+  ['fkRel','fkQuote','fkQuoteWho','fkWhy','fkName','fkMarkOwn'].forEach(function(id){ $(id).addEventListener('input',draw); });
+  $('fkMark').addEventListener('change',function(){ syncOwn(); draw(); if(this.value==='other') $('fkMarkOwn').focus(); });
+
+  var postText='';
+  function post(){ var names=st.slots.slice(0,st.n).map(function(s){ return ch(s.id).name; });
+    postText='#25楽園_編纂\n#25楽園 の布教シートを作りました。\n推し:'+names.join('、')+'\n(資料集のファンの遊びです)\n';
+    $('fkPost').href='https://x.com/intent/post?text='+encodeURIComponent(postText+'https://25rakuen.github.io/fukyo/'); }
+
+  /* ---- 入力の保存(この端末のブラウザの中だけ) ---- */
+  var FIELDS=['fkRel','fkQuotePick','fkQuote','fkQuoteWho','fkWhy','fkName','fkMark','fkMarkOwn'];
+  function save(){ try{ var d={st:st,f:{}}; FIELDS.forEach(function(i){ d.f[i]=$(i).value; }); localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+  function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    FIELDS.forEach(function(i){ if(d.f&&typeof d.f[i]==='string') $(i).value=d.f[i]; });
+    if($('fkQuotePick').selectedIndex<0) $('fkQuotePick').value=''; if($('fkMark').selectedIndex<0) $('fkMark').value='♥';
+    /* 前の版で保存したセリフ(選ぶ欄がなかったころ)は「その他」として残す */
+    if(d.f&&d.f.fkQuotePick==null&&d.f.fkQuote) $('fkQuotePick').value='other';
+    var s=d.st||{}; if(LAYS[s.n]){ st.n=s.n; st.lay=LAYS[s.n].some(function(l){return l.k===s.lay;})?s.lay:LAYS[s.n][0].k; }
+    (s.slots||[]).slice(0,4).forEach(function(o,i){ if(o&&CH.some(function(c){return c.id===o.id;})) st.slots[i].id=o.id; if(o&&typeof o.w==='string') st.slots[i].w=o.w.slice(0,24); });
+    if(s.theme==='auto'||/^#[0-9a-f]{6}$/i.test(s.theme||'')) st.theme=s.theme; }catch(e){} }
+
+  LabImg.wire({save:$('fkSave'),share:$('fkShare'),copy:$('fkCopy'),status:$('fkStatus'),
+    canvas:function(){ return cv; }, name:function(){ return '25rakuen-fukyo-sheet.png'; }, text:function(){ return postText+'https://25rakuen.github.io/fukyo/'; }});
+
+  var ready=false;
+  var fl=document.fonts?Promise.all(['800 46px "Shippori Mincho"','500 30px "Shippori Mincho"','500 22px "Zen Kaku Gothic New"','700 30px "Zen Kaku Gothic New"','500 18px "IBM Plex Mono"'].map(function(f){return document.fonts.load(f,'布教シート好きな関係性刺さったセリフ理由渡辺シャングリラ凪山田ゼロ早生白日明六サクラ');})).catch(function(){}):Promise.resolve();
+  var go=function(){ load(); lays(); slots(); syncTheme(); syncOwn(); ready=true; draw(); }; fl.then(go,go);
+})();
+</script>

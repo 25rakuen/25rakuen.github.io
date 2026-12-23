@@ -229,7 +229,7 @@
   </div>
 </section>{% endunless %}
 
-{% if L == 'ja' %}<!-- 遊ぶ(住民証・考察ボード。日本語版だけ) -->
+{% if L == 'ja' %}<!-- 遊ぶ(住民証・考察ボード・布教シート。日本語版だけ) -->
 <section id="play">
   <div class="wrap">
     <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>遊ぶ</h2><span class="sub">資料集のデータで遊ぶ</span></div>
@@ -246,8 +246,14 @@
         <span class="play-d">人物・出来事・用語のカードを並べ、矢印やハートでつないで、関係性や世界観を考えられます。タイトルと解説を付けて、画像や共有リンクにできます。</span>
         <span class="play-go">ボードを開く →</span>
       </a>
+      <a class="play-card" href="{{ '/fukyo/' | relative_url }}">
+        <span class="play-k">布教する</span>
+        <b>布教シートジェネレーター</b>
+        <span class="play-d">好きなキャラを1〜4人、好きな並べ方で選び、その下に好きな関係性や刺さったセリフ、好きな理由を書けます。画像にして、Xで布教できます。</span>
+        <span class="play-go">布教シートを作る →</span>
+      </a>
     </div>
-    <p class="play-note">どちらも資料集のファンの遊びで、作中の公式設定ではありません。入力した内容は、その端末の中だけに保存されます。</p>
+    <p class="play-note">どれも資料集のファンの遊びで、作中の公式設定ではありません。入力した内容は、その端末の中だけに保存されます。</p>
   </div>
 </section>{% endif %}
 

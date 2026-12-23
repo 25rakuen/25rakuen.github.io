@@ -463,6 +463,25 @@ html.srch-on{overflow:hidden}
 .rc-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.rc-card{transition:none}}
 @media (max-width:860px){.rc-grid{grid-template-columns:1fr}}
+/* 布教シート(/fukyo/) */
+.fk-lays{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.lab .fk-lays button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;padding:6px 8px}
+.lab .fk-lays button.on{border-color:var(--accent);background:var(--accent-soft)}
+.fk-mini{position:relative;display:block;width:44px;height:34px}
+.fk-mini i{position:absolute;box-sizing:border-box;border:2px solid var(--bg,#0f0d13);background:var(--text-3);border-radius:3px}
+.lab .fk-lays button.on .fk-mini i{background:var(--accent)}
+.fk-slot{display:grid;grid-template-columns:22px 1fr;gap:4px 6px;align-items:center;margin-bottom:10px}
+.fk-slot .fk-no{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:center}
+.fk-slot select,.fk-slot input{padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13.5px;min-width:0}
+.fk-slot input{grid-column:2}
+.fk-form label>select+input,.fk-form label>select+textarea,.fk-form label>textarea+input{margin-top:6px}
+.fk-mark[hidden],.fk-form [hidden]{display:none}
+.fk-own{display:block;margin-top:6px}
+.fk-own input{margin-top:6px}
+.lab .fk-theme button[data-t^="#"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+#fkMarkOwn{margin-top:6px}
+#fkCanvas{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@media (min-width:861px){.rc-view #fkCanvas{max-height:calc(100vh - 100px);width:auto;max-width:100%;margin:0 auto}}
 .board-page{--maxw:1260px}
 .bd-wrap{display:grid;grid-template-columns:240px minmax(0,960px);justify-content:center;gap:16px;margin-top:18px;align-items:start}
 .bd-side{position:sticky;top:70px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg-2)}
