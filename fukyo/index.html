@@ -79,6 +79,9 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
   var st={n:2,lay:'2h',slots:[{id:'nagi',w:''},{id:'zero',w:''},{id:'hakujitsu',w:''},{id:'sakura',w:''}],theme:'auto'};
   var FACE={}; [].forEach.call(document.querySelectorAll('#fkFaces img'),function(im){ var i=new Image(); i.onload=function(){ draw(); }; i.src=im.src; FACE[im.dataset.f]=i; });
   function ch(id){ return CH.filter(function(c){return c.id===id;})[0]||CH[0]; }
+  /* 枠の人物。「その他」なら、自分で入れた名前と色を使う */
+  var OWNCOL=[['#f29bb8','ピンク'],['#e23b4a','赤'],['#4f7fe0','青'],['#f08a3c','オレンジ'],['#efc23f','黄'],['#f2efe9','白'],['#9aa6b5','灰'],['#8c7fb0','紫'],['#6b8f71','緑']];
+  function who(s){ if(s.id!=='other') return ch(s.id); var n=(s.nm||'').trim()||'だれか'; return {id:'other',name:n,color:s.col||'#9aa6b5',role:(s.rl||'').trim()}; }
   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
   function fit(s,w){ if(g.measureText(s).width<=w) return s; var a=Array.from(s); while(a.length&&g.measureText(a.join('')+'…').width>w) a.pop(); return a.join('')+'…'; }
   var NOHEAD=/^[ーｰ～〜ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ、。，．・：；！？!?)）」』】〕〉》…‥♡]/;
@@ -96,7 +99,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
 
   /* ---- 枠を1つ描く ---- */
   function slot(x,y,w,h,s){
-    var c=ch(s.id), col=c.color||'#f07aa8', im=FACE[c.id];
+    var c=who(s), col=c.color||'#f07aa8', im=FACE[c.id];
     var bg=g.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,hex(col,.30)); bg.addColorStop(1,hex(col,.06));
     g.save(); rr(x,y,w,h,22); g.fillStyle='#17141d'; g.fill(); g.fillStyle=bg; g.fill(); g.clip();
     /* 背景の大きな1文字 */
@@ -126,7 +129,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     return {cx:cx,cy:cy,x:x,y:y,w:w,h:h};
   }
 
-  function acc(){ return st.theme==='auto'?(ch(st.slots[0].id).color||'#f07aa8'):st.theme; }
+  function acc(){ return st.theme==='auto'?(who(st.slots[0]).color||'#f07aa8'):st.theme; }
   function label(t,x,y,a){ g.fillStyle=a; g.font='700 20px '+MONO; g.fillText(t,x,y); }
   function draw(){
     if(!ready) return;
@@ -178,12 +181,15 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     $('fkMarkL').hidden=st.n!==2; }
   function slots(){ var box=$('fkSlots'); box.innerHTML='';
     for(var i=0;i<st.n;i++){ var s=st.slots[i], row=document.createElement('div'); row.className='fk-slot'; row.dataset.i=i;
-      row.innerHTML='<span class="fk-no">'+(i+1)+'</span><select aria-label="'+(i+1)+'人目のキャラ">'+CH.map(function(c){ return '<option value="'+c.id+'"'+(c.id===s.id?' selected':'')+'>'+c.name+'</option>'; }).join('')+'</select><input maxlength="24" placeholder="ひとこと(例:ごはんをあげたい)" aria-label="'+(i+1)+'人目のひとこと">';
-      row.querySelector('input').value=s.w; box.appendChild(row); } }
+      row.innerHTML='<span class="fk-no">'+(i+1)+'</span><select class="fk-who" aria-label="'+(i+1)+'人目のキャラ">'+CH.map(function(c){ return '<option value="'+c.id+'"'+(c.id===s.id?' selected':'')+'>'+c.name+'</option>'; }).join('')+'<option value="other"'+(s.id==='other'?' selected':'')+'>その他(自分で入力)</option></select>'
+        +'<span class="fk-ownc"'+(s.id==='other'?'':' hidden')+'><input class="fk-nm" maxlength="20" placeholder="名前(例:通りすがりの住民)" aria-label="'+(i+1)+'人目の名前"><input class="fk-rl" maxlength="12" placeholder="肩書き(なくてもよい)" aria-label="'+(i+1)+'人目の肩書き"><select class="fk-col" aria-label="'+(i+1)+'人目の色">'+OWNCOL.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===(s.col||'#9aa6b5')?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></span>'
+        +'<input class="fk-w" maxlength="24" placeholder="ひとこと(例:ごはんをあげたい)" aria-label="'+(i+1)+'人目のひとこと">';
+      row.querySelector('.fk-w').value=s.w; row.querySelector('.fk-nm').value=s.nm||''; row.querySelector('.fk-rl').value=s.rl||''; box.appendChild(row); } }
   $('fkCount').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.n=+b.dataset.n; st.lay=LAYS[st.n][0].k; lays(); slots(); draw(); });
   $('fkLays').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.lay=b.dataset.k; lays(); draw(); });
-  $('fkSlots').addEventListener('input',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; var s=st.slots[+r.dataset.i]; s.id=r.querySelector('select').value; s.w=r.querySelector('input').value; draw(); });
-  $('fkSlots').addEventListener('change',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; st.slots[+r.dataset.i].id=r.querySelector('select').value; draw(); });
+  function readSlot(r){ var s=st.slots[+r.dataset.i]; s.id=r.querySelector('.fk-who').value; s.w=r.querySelector('.fk-w').value; s.nm=r.querySelector('.fk-nm').value; s.rl=r.querySelector('.fk-rl').value; s.col=r.querySelector('.fk-col').value; r.querySelector('.fk-ownc').hidden=s.id!=='other'; }
+  $('fkSlots').addEventListener('input',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; readSlot(r); draw(); });
+  $('fkSlots').addEventListener('change',function(e){ var r=e.target.closest('.fk-slot'); if(!r) return; readSlot(r); draw(); if(e.target.classList.contains('fk-who')&&e.target.value==='other') r.querySelector('.fk-nm').focus(); });
   $('fkTheme').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.theme=b.dataset.t; syncTheme(); draw(); });
   function syncTheme(){ [].forEach.call(document.querySelectorAll('#fkTheme button'),function(b){ b.classList.toggle('on',b.dataset.t===st.theme); }); }
   $('fkRelPick').addEventListener('change',function(){ if(this.value){ $('fkRel').value=this.value; this.value=''; draw(); } });
@@ -193,7 +199,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
   $('fkMark').addEventListener('change',function(){ syncOwn(); draw(); if(this.value==='other') $('fkMarkOwn').focus(); });
 
   var postText='';
-  function post(){ var names=st.slots.slice(0,st.n).map(function(s){ return ch(s.id).name; });
+  function post(){ var names=st.slots.slice(0,st.n).map(function(s){ return who(s).name; });
     postText='#25楽園_編纂\n#25楽園 の布教シートを作りました。\n推し:'+names.join('、')+'\n(資料集のファンの遊びです)\n';
     $('fkPost').href='https://x.com/intent/post?text='+encodeURIComponent(postText+'https://25rakuen.github.io/fukyo/'); }
 
@@ -206,7 +212,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     /* 前の版で保存したセリフ(選ぶ欄がなかったころ)は「その他」として残す */
     if(d.f&&d.f.fkQuotePick==null&&d.f.fkQuote) $('fkQuotePick').value='other';
     var s=d.st||{}; if(LAYS[s.n]){ st.n=s.n; st.lay=LAYS[s.n].some(function(l){return l.k===s.lay;})?s.lay:LAYS[s.n][0].k; }
-    (s.slots||[]).slice(0,4).forEach(function(o,i){ if(o&&CH.some(function(c){return c.id===o.id;})) st.slots[i].id=o.id; if(o&&typeof o.w==='string') st.slots[i].w=o.w.slice(0,24); });
+    (s.slots||[]).slice(0,4).forEach(function(o,i){ if(!o) return; var t=st.slots[i]; if(o.id==='other'||CH.some(function(c){return c.id===o.id;})) t.id=o.id; if(typeof o.w==='string') t.w=o.w.slice(0,24); if(typeof o.nm==='string') t.nm=o.nm.slice(0,20); if(typeof o.rl==='string') t.rl=o.rl.slice(0,12); if(OWNCOL.some(function(c){return c[0]===o.col;})) t.col=o.col; });
     if(s.theme==='auto'||/^#[0-9a-f]{6}$/i.test(s.theme||'')) st.theme=s.theme; }catch(e){} }
 
   LabImg.wire({save:$('fkSave'),share:$('fkShare'),copy:$('fkCopy'),status:$('fkStatus'),

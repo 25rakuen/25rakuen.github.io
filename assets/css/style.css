@@ -473,7 +473,10 @@ html.srch-on{overflow:hidden}
 .fk-slot{display:grid;grid-template-columns:22px 1fr;gap:4px 6px;align-items:center;margin-bottom:10px}
 .fk-slot .fk-no{font-family:var(--mono);font-size:13px;color:var(--accent);text-align:center}
 .fk-slot select,.fk-slot input{padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13.5px;min-width:0}
-.fk-slot input{grid-column:2}
+.fk-slot>input,.fk-slot>.fk-ownc{grid-column:2}
+.fk-ownc{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}
+.fk-ownc .fk-nm{grid-column:1/-1}
+.fk-ownc[hidden]{display:none}
 .fk-form label>select+input,.fk-form label>select+textarea,.fk-form label>textarea+input{margin-top:6px}
 .fk-mark[hidden],.fk-form [hidden]{display:none}
 .fk-own{display:block;margin-top:6px}
