@@ -483,6 +483,15 @@ html.srch-on{overflow:hidden}
 .fk-own input{margin-top:6px}
 .lab .fk-theme button[data-t^="#"]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
 #fkMarkOwn{margin-top:6px}
+.fk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.lab .fk-tools>button{font-size:12.5px;padding:5px 10px}
+.fk-tools b{color:var(--accent);font-size:1.15em}
+.fk-tools b.fk-xl{font-size:1.4em}
+.fk-zl{font-size:12px;color:var(--text-3);margin-left:6px}
+.fk-tools .fk-z{margin:0}
+.lab .fk-z button{padding:4px 10px;font-size:12.5px}
+.fk-hint{margin:6px 0 14px}
+.rc-form label[for=fkWhy]{margin-bottom:0}
 #fkCanvas{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media (min-width:861px){.rc-view #fkCanvas{max-height:calc(100vh - 100px);width:auto;max-width:100%;margin:0 auto}}
 .board-page{--maxw:1260px}

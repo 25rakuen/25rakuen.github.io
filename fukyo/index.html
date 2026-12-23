@@ -34,7 +34,13 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
         <span class="fk-own" id="fkQuoteOwn" hidden><textarea id="fkQuote" maxlength="70" rows="2" placeholder="セリフ(「」は付けなくてかまいません)"></textarea>
         <input id="fkQuoteWho" maxlength="16" placeholder="だれのセリフか(例:ゼロ)"></span>
       </label>
-      <label>好きな理由・語りたいこと<textarea id="fkWhy" maxlength="240" rows="5" placeholder="例:殺しに来たはずの相手に、自分の食べ物を差し出してしまうところ。"></textarea></label>
+      <label for="fkWhy">好きな理由・語りたいこと</label>
+      <div class="fk-tools" role="group" aria-label="文字の大きさ">
+        <button type="button" data-wrap="**">選んだ所を<b>大きく</b></button><button type="button" data-wrap="##">選んだ所を<b class="fk-xl">特大</b>に</button>
+        <span class="fk-zl">全体の文字</span><span class="rc-seg fk-z" id="fkWhyZ"><button type="button" data-z="23">小</button><button type="button" data-z="27" class="on">中</button><button type="button" data-z="33">大</button></span>
+      </div>
+      <textarea id="fkWhy" maxlength="280" rows="5" placeholder="例:殺しに来たはずの相手に、**自分の食べ物**を差し出してしまうところ。"></textarea>
+      <p class="lab-note fk-hint">文字を選んでボタンを押すと、その部分が大きくなります。**で囲んだ所が大きく、##で囲んだ所がもっと大きくなります。</p>
       <label>布教する人(ハンドルネーム)<input id="fkName" maxlength="20" placeholder="例:ジャッキー"></label>
       <div class="rc-sub">シートの色</div>
       <div class="rc-seg fk-theme" id="fkTheme"><button type="button" data-t="auto" class="on">1人目の色</button><button type="button" data-t="#f29bb8" style="--c:#f29bb8">ピンク</button><button type="button" data-t="#e23b4a" style="--c:#e23b4a">赤</button><button type="button" data-t="#4f7fe0" style="--c:#4f7fe0">青</button><button type="button" data-t="#f08a3c" style="--c:#f08a3c">オレンジ</button><button type="button" data-t="#efc23f" style="--c:#efc23f">黄</button><button type="button" data-t="#f2efe9" style="--c:#f2efe9">白</button></div>
@@ -87,6 +93,19 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
   var NOHEAD=/^[ーｰ～〜ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ、。，．・：；！？!?)）」』】〕〉》…‥♡]/;
   /* 1行ずつ折り返す。行頭に来てはいけない字は前の行にぶら下げる */
   function wrap(s,w,max){ var out=[],line=''; Array.from(s.replace(/\s*\n\s*/g,'\n')).forEach(function(c){ if(c==='\n'){ out.push(line); line=''; return; } if(g.measureText(line+c).width>w&&line&&!NOHEAD.test(c)){ out.push(line); line=c.trim(); } else line+=c; }); if(line) out.push(line); if(out.length>max){ out=out.slice(0,max); out[max-1]=fit(out[max-1]+'……',w); } return out; }
+  /* 好きな理由:**大きく** と ##特大## を混ぜて折り返す */
+  var MW={};
+  function cw(c,f){ var k=f+c; if(MW[k]==null){ g.font=f; MW[k]=g.measureText(c).width; } return MW[k]; }
+  function rich(s,w,base,maxH){
+    var big=false, huge=false, ch=[];
+    s.replace(/\s*\n\s*/g,'\n').split(/(\*\*|##)/).forEach(function(p){ if(p==='**'){ big=!big; return; } if(p==='##'){ huge=!huge; return; } Array.from(p).forEach(function(c){ var z=Math.round(base*(huge?2.3:big?1.6:1)); ch.push({c:c,z:z,f:(z>base?'800 ':'500 ')+z+'px '+SANS,em:z>base}); }); });
+    var lines=[], L={r:[],w:0,z:base};
+    function push(){ lines.push(L); L={r:[],w:0,z:base}; }
+    ch.forEach(function(o){ if(o.c==='\n'){ push(); return; } var ww=cw(o.c,o.f); if(L.w+ww>w&&L.r.length&&!NOHEAD.test(o.c)){ push(); if(!o.c.trim()) return; } L.r.push({c:o.c,f:o.f,em:o.em,w:ww}); L.w+=ww; if(o.z>L.z) L.z=o.z; });
+    if(L.r.length) push();
+    var out=[], h=0;
+    for(var i=0;i<lines.length;i++){ var lh=Math.round(lines[i].z*1.63); if(h+lh>maxH){ var last=out[out.length-1]; if(last) last.r.push({c:'……',f:'500 '+base+'px '+SANS,em:false}); break; } lines[i].h=lh; out.push(lines[i]); h+=lh; }
+    out.h=h; return out; }
   function kind(c){ return /[\u4e00-\u9fff々〆]/.test(c)?'k':/[\u30a0-\u30ff]/.test(c)?'K':/[\u3040-\u309f]/.test(c)?'h':/[A-Za-z0-9]/.test(c)?'a':'o'; }
   /* 長い名前を、語の切れ目(・や、文字の種類の境目)で2行に分ける */
   function twoLines(s,w){ var a=Array.from(s), best=null;
@@ -138,8 +157,8 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     var rel=$('fkRel').value.trim(), qp=$('fkQuotePick').value, qo=qp==='other', qc=QS[+qp], q=qo?$('fkQuote').value.trim().replace(/^「|」$/g,''):(qp!==''&&qc?qc.text:''), qw=qo?$('fkQuoteWho').value.trim():(qp!==''&&qc?qc.who:''), why=$('fkWhy').value.trim();
     var X0=40, Y0=168, AW=W-80, AH=st.n===1?760:700;
     g.font='500 30px '+SERIF; var ql=q?wrap('「'+q+'」',AW-40,3):[];
-    g.font='500 27px '+SANS; var wl=why?wrap(why,AW-40,8):[];
-    var textH=(rel?96:0)+(q?60+ql.length*50+(qw?36:0)+20:0)+(why?56+wl.length*44+10:0);
+    var WZ=st.whyZ||27, wl=why?rich(why,AW-40,WZ,Math.round(WZ*1.63*9)):[];
+    var textH=(rel?96:0)+(q?60+ql.length*50+(qw?36:0)+20:0)+(why?56+wl.h+10:0);
     H=Y0+AH+(textH?30+textH:24)+FH+16; if(cv.height!==H) cv.height=H;
     var FOOT=H-16-FH;
     g.clearRect(0,0,W,H);
@@ -163,7 +182,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     var y=Y0+AH+40, x=X0+20;
     if(rel){ label('好きな関係性',x,y,A); y+=46; g.fillStyle='#ece6ef'; g.font='800 36px '+SERIF; g.fillText(fit(rel,AW-40),x,y); y+=50; }
     if(q){ label('刺さったセリフ',x,y,A); y+=10; g.fillStyle='#ece6ef'; g.font='500 30px '+SERIF; ql.forEach(function(l){ y+=50; g.fillText(l,x,y); }); if(qw){ y+=40; g.textAlign='right'; g.fillStyle='#b9b0c2'; g.font='500 24px '+SANS; g.fillText('― '+qw,X0+AW-20,y); g.textAlign='left'; } y+=50; }
-    if(why){ label('好きな理由',x,y,A); y+=6; g.fillStyle='#d8d0de'; g.font='500 27px '+SANS; wl.forEach(function(l){ y+=44; g.fillText(l,x,y); }); }
+    if(why){ label('好きな理由',x,y,A); y+=6; wl.forEach(function(l){ y+=l.h; var xx=x, bl=y-Math.round((l.h-l.z)*.45); l.r.forEach(function(r){ g.font=r.f; g.fillStyle=r.em?A:'#d8d0de'; g.fillText(r.c,xx,bl); xx+=r.w!=null?r.w:g.measureText(r.c).width; }); }); }
     /* 下の帯 */
     g.fillStyle='#16131c'; g.fillRect(16,FOOT,W-32,H-16-FOOT);
     var faces=st.slots.slice(0,st.n).some(function(s){ return FACE[s.id]; });
@@ -193,6 +212,10 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
   $('fkTheme').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.theme=b.dataset.t; syncTheme(); draw(); });
   function syncTheme(){ [].forEach.call(document.querySelectorAll('#fkTheme button'),function(b){ b.classList.toggle('on',b.dataset.t===st.theme); }); }
   $('fkRelPick').addEventListener('change',function(){ if(this.value){ $('fkRel').value=this.value; this.value=''; draw(); } });
+  [].forEach.call(document.querySelectorAll('.fk-tools [data-wrap]'),function(b){ b.addEventListener('click',function(){ var t=$('fkWhy'), m=b.dataset.wrap, a=t.selectionStart, z=t.selectionEnd, v=t.value, sel=v.slice(a,z)||'ここ';
+    t.value=v.slice(0,a)+m+sel+m+v.slice(z); t.focus(); t.setSelectionRange(a+m.length,a+m.length+sel.length); draw(); }); });
+  $('fkWhyZ').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; st.whyZ=+b.dataset.z; syncZ(); draw(); });
+  function syncZ(){ [].forEach.call(document.querySelectorAll('#fkWhyZ button'),function(b){ b.classList.toggle('on',+b.dataset.z===(st.whyZ||27)); }); }
   function syncOwn(){ $('fkQuoteOwn').hidden=$('fkQuotePick').value!=='other'; $('fkMarkOwn').hidden=$('fkMark').value!=='other'; }
   $('fkQuotePick').addEventListener('change',function(){ syncOwn(); draw(); if(this.value==='other') $('fkQuote').focus(); });
   ['fkRel','fkQuote','fkQuoteWho','fkWhy','fkName','fkMarkOwn'].forEach(function(id){ $(id).addEventListener('input',draw); });
@@ -213,6 +236,7 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
     if(d.f&&d.f.fkQuotePick==null&&d.f.fkQuote) $('fkQuotePick').value='other';
     var s=d.st||{}; if(LAYS[s.n]){ st.n=s.n; st.lay=LAYS[s.n].some(function(l){return l.k===s.lay;})?s.lay:LAYS[s.n][0].k; }
     (s.slots||[]).slice(0,4).forEach(function(o,i){ if(!o) return; var t=st.slots[i]; if(o.id==='other'||CH.some(function(c){return c.id===o.id;})) t.id=o.id; if(typeof o.w==='string') t.w=o.w.slice(0,24); if(typeof o.nm==='string') t.nm=o.nm.slice(0,20); if(typeof o.rl==='string') t.rl=o.rl.slice(0,12); if(OWNCOL.some(function(c){return c[0]===o.col;})) t.col=o.col; });
+    if([23,27,33].indexOf(s.whyZ)>=0) st.whyZ=s.whyZ;
     if(s.theme==='auto'||/^#[0-9a-f]{6}$/i.test(s.theme||'')) st.theme=s.theme; }catch(e){} }
 
   LabImg.wire({save:$('fkSave'),share:$('fkShare'),copy:$('fkCopy'),status:$('fkStatus'),
@@ -220,6 +244,6 @@ description: "好きなキャラを1〜4人並べ、好きな関係性や刺さ�
 
   var ready=false;
   var fl=document.fonts?Promise.all(['800 46px "Shippori Mincho"','500 30px "Shippori Mincho"','500 22px "Zen Kaku Gothic New"','700 30px "Zen Kaku Gothic New"','500 18px "IBM Plex Mono"'].map(function(f){return document.fonts.load(f,'布教シート好きな関係性刺さったセリフ理由渡辺シャングリラ凪山田ゼロ早生白日明六サクラ');})).catch(function(){}):Promise.resolve();
-  var go=function(){ load(); lays(); slots(); syncTheme(); syncOwn(); ready=true; draw(); }; fl.then(go,go);
+  var go=function(){ load(); lays(); slots(); syncTheme(); syncOwn(); syncZ(); ready=true; draw(); }; fl.then(go,go);
 })();
 </script>
