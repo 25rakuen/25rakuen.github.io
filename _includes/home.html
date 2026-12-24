@@ -35,9 +35,11 @@
       <a class="qc" href="{{ hero.visual.credit_url }}" target="_blank" rel="noopener" aria-label="{{ hero.visual.credit }}">
         <span class="qc-head"><span class="qc-av" aria-hidden="true">野</span><span class="qc-who"><b>{{ hero.visual.source_name }}</b><small>{{ hero.visual.source_handle }} · {{ hero.visual.source_date }}</small></span><span class="qc-where">{{ hero.visual.source_where }} ↗</span></span>
         <span class="qc-text">{{ hero.visual.source_text }}</span>
-        <span class="qc-img"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="645" height="490"></span><span class="qc-badge">{{ hero.visual.crop_note }} ↗</span>
+        <span class="qc-img"><img src="{{ hero.visual.image | relative_url }}" alt="{{ hero.visual.alt }}" width="{{ hero.visual.width | default: 645 }}" height="{{ hero.visual.height | default: 490 }}"></span><span class="qc-badge">{{ hero.visual.crop_note }} ↗</span>
       </a>
       {% if hero.visual.caption %}<p class="key-caption">{{ hero.visual.caption }}{% if hero.visual.caption_sub %}<span>{{ hero.visual.caption_sub }}</span>{% endif %}</p>{% endif %}
+      {% if hero.reads %}<div class="key-reads">{% for r in hero.reads %}<a class="key-read{% if r.r18g %} is-r18g{% endif %}" href="{{ r.url }}" target="_blank" rel="noopener">{% if r.thumb %}<img src="{{ r.thumb | relative_url }}" alt="{{ r.thumb_alt }}" width="64" height="64" loading="lazy">{% endif %}<span class="key-read-t"><span class="key-read-sub">{% if r.r18g %}<b class="key-r18g">R-18G</b>{% endif %}{{ r.sub }}</span><span class="key-read-main">{{ r.label }}</span>{% if r.note %}<span class="key-read-note">{{ r.note }}</span>{% endif %}</span><span class="key-cta-arrow" aria-hidden="true">↗</span></a>{% endfor %}</div>{% endif %}
+      {% if hero.more %}<ul class="key-more">{% for m in hero.more %}<li><a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.label }} <span>{{ m.where }} ↗</span></a></li>{% endfor %}</ul>{% endif %}
       {% if hero.visual.link_url %}<a class="key-cta" href="{{ hero.visual.link_url }}" target="_blank" rel="noopener"><span class="key-cta-sub">{{ hero.visual.link_sub }}</span><span class="key-cta-main">{{ hero.visual.link_label }}</span><span class="key-cta-arrow" aria-hidden="true">→</span></a>{% endif %}
     </figure>{% endif %}
     <aside class="dossier" aria-label="{{ ui.dossier_aria }}">

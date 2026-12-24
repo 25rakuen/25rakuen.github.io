@@ -24,22 +24,46 @@ dossier:
   - label: "期限"
     value: "2029年11月末まで(原作者が中心となる期間)"
   - label: "状況"
-    value: "プロローグ作画中(12月公開目標・R-18G指定の予定)"
+    value: "プロローグ公開(12月24日・pixiv。ナーフ版とR-18Gのオリジン版)"
 
 # トップの画像(原作者のイラスト。出典の投稿へのリンクを必ず付けます)
 visual:
-  image: "/assets/img/key-teaser-top.jpg"
-  alt: "ティザーイラスト「楽園と恋と狂気。」の上部:夜の路地裏で、凪がゼロを見上げている"
-  caption: "進行型シェアード・ワールド<br>オリジナル創作百合"
-  caption_sub: "鋭意製作中"
-  credit: "ティザーイラスト(一部):野良犬アンタッチャブル"
+  image: "/assets/img/key-kaikin-top.jpg"
+  width: 900
+  height: 691
+  alt: "告知イラストの中ほど:ゼロと凪の顔に重ねて「#25楽園 20261224 衝撃のGL、解禁。」の文字"
+  caption: "プロローグ<br>pixivで公開中"
+  caption_sub: "2026.12.24 解禁"
+  credit: "告知イラスト(一部):野良犬アンタッチャブル"
   source_name: "野良犬アンタッチャブル"
   source_handle: "@norainu_unt"
-  source_date: "2026.11.05"
+  source_date: "2026.12.23"
   source_where: "X"
-  source_text: "ティザーイラスト「楽園と恋と狂気。」"
+  source_text: "告知。「衝撃(モンスター)のGL、解禁。」"
   crop_note: "画像の一部・全体は元の投稿で"
-  credit_url: "https://x.com/norainu_unt/status/2118252837864177913"
-  link_label: "公式設定資料「凪とゼロ」"
-  link_sub: "BOOTHで無料配布中"
-  link_url: "https://santouka.booth.pm/items/9217431"
+  credit_url: "https://x.com/norainu_unt/status/2135706531522060492"
+
+# 画像の下の「読む」ボタン(上から順に表示されます)
+# thumb は告知イラストの切り抜き。r18g: true にすると、R-18Gの印と注意が付きます。
+reads:
+  - label: "プロローグ【ナーフ版】"
+    sub: "pixiv・全年齢・9ページ"
+    thumb: "/assets/img/kaikin-zero.jpg"
+    thumb_alt: "告知イラストのゼロ(一部)"
+    url: "https://www.pixiv.net/artworks/153620204"
+  - label: "プロローグ【オリジン版】"
+    sub: "pixiv・流血あり・8ページ"
+    note: "18歳以上の方のみ。pixivでR-18Gの表示をオンにすると読めます。"
+    r18g: true
+    thumb: "/assets/img/kaikin-nagi.jpg"
+    thumb_alt: "告知イラストの凪(一部)"
+    url: "https://www.pixiv.net/artworks/153620309"
+
+# その下の小さなリンク
+more:
+  - label: "原作者の解禁のお知らせ"
+    where: "X"
+    url: "https://x.com/norainu_unt/status/2135888322090438988"
+  - label: "公式設定資料「凪とゼロ」(無料配布中)"
+    where: "BOOTH"
+    url: "https://santouka.booth.pm/items/9217431"
