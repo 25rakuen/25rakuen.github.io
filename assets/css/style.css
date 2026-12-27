@@ -998,7 +998,26 @@ html.bday-on{overflow:hidden}
 @keyframes bdayIn{from{opacity:0}to{opacity:1}}
 @keyframes bdayPop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
 @keyframes bdayFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){.bday,.bday-card,.bday-pface{animation:none}.bday-fx{display:none}}
+/* プレゼント(ケーキ)を渡す */
+.bday-cake{position:absolute;left:62px;bottom:2px;width:62px;height:58px;padding:0;border:0;background:none;cursor:pointer;z-index:2;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:bdayWobble 2.2s ease-in-out infinite}
+.bday-cake[hidden]{display:none}
+.bday-cake.solo{left:auto;right:6px}
+.bday-cake svg{display:block;width:100%;height:100%}
+.bday-cake .bc-f{fill:#ffcf5c;opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.bday-stage.given .bday-cake{left:calc(50% - 46px);right:auto;bottom:-30px;width:92px;height:86px;animation:none;cursor:default}
+.bday-stage.lit .bc-f{opacity:1;animation:bdayFlame .5s ease-in-out infinite alternate}
+.bday-stage.given{margin-bottom:36px}
+.bday-stage::after{content:"";position:absolute;left:calc(50% + 62px);top:6px;font-family:var(--serif,serif);font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--bc),0 0 12px var(--bc);opacity:0;transform:scale(.4)}
+.bday-stage.lit::after{content:"!?";opacity:1;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.bday-give{min-width:200px;padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#7a4630,#4b2616);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 0 2px #f29bb8 inset}
+.bday-give:hover{filter:brightness(1.15)}
+.bday-give[hidden]{display:none}
+.bday-ok.is-sub{min-width:0;padding:7px 16px;background:none;border:1px solid var(--bc);color:var(--bc);font-size:13px}
+.bday-fx b{position:absolute;left:50%;top:42%;width:8px;height:12px;border-radius:2px;animation:bdayBurst 1.4s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes bdayWobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes bdayFlame{from{transform:scaleY(.85) rotate(-4deg)}to{transform:scaleY(1.12) rotate(4deg)}}
+@keyframes bdayBurst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(420deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bday,.bday-card,.bday-pface,.bday-cake,.bc-f{animation:none!important}.bday-fx{display:none}}
 
 /* 編纂者の幻覚(#fanworks) */
 .fw-lede{margin:0 0 18px;font-size:14.5px;line-height:1.9;color:var(--text-2);word-break:auto-phrase}

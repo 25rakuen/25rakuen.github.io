@@ -54,6 +54,10 @@
   birthday_source: "https://x.com/norainu_unt/status/2136617940443386058"
   # birthday_partner … お祝いのカードで、横からお祝いしてくれる相方(人物の id)
   birthday_partner: "nagi"
+  # birthday_gift … お祝いのカードで渡せるプレゼント(いまはケーキの絵だけ)。_en は英語版の名前
+  birthday_gift: "チョコレートケーキ"
+  birthday_gift_en: "chocolate cake"
+  birthday_gift_source: "https://x.com/norainu_unt/status/2137152620129366453"
   name: "山田ゼロ"
   romaji: "YAMADA ZERO"
   role: "狩人"
