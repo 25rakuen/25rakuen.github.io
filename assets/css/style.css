@@ -979,11 +979,23 @@ html.bday-on{overflow:hidden}
 .bday-h{margin:0;font-family:var(--serif,serif);font-size:26px;line-height:1.4;font-weight:800}
 .bday-d{margin:10px 0 18px;font-size:14px;line-height:1.75;color:#d8d0de}
 .bday-btns{display:flex;flex-direction:column;align-items:center;gap:10px}
-.bday-ok{min-width:180px;padding:11px 20px;border:0;border-radius:999px;background:var(--bc);color:#15121b;font-size:15px;font-weight:800;cursor:pointer}
+.bday-ok{display:inline-block;min-width:200px;padding:11px 20px;border:0;border-radius:999px;background:var(--bc);color:#15121b;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
+.bday-later{border:0;background:none;color:#b9b0c2;font-size:13px;cursor:pointer;padding:2px 8px}
+.bday-later:hover{color:#fff}
+.bday-stage{position:relative;width:250px;margin:0 auto}
+.bday-pal{position:absolute;left:-14px;bottom:-4px;display:flex;flex-direction:column;align-items:center;width:96px}
+.bday-pal[hidden]{display:none}
+.bday-pface{width:76px;height:76px;border-radius:50%;overflow:hidden;border:4px solid var(--pc);background:#221d2b;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.5);animation:bdayHop 1.6s ease-in-out infinite}
+.bday-pface img{display:block;width:100%;height:100%;object-fit:cover}
+.bday-pface span{font-family:var(--serif,serif);font-size:32px;font-weight:800;color:var(--pc)}
+.bday-bub{position:relative;margin-bottom:8px;padding:5px 10px;border-radius:12px;background:var(--pc);color:#15121b;font-size:12.5px;font-weight:800;white-space:nowrap}
+.bday-bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--pc)}
+.bday-pname{margin-top:4px;font-size:11px;color:#d8d0de;white-space:nowrap}
+@keyframes bdayHop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 .bday-ok:hover{filter:brightness(1.1)}
 .bday-src{font-size:12px;color:#b9b0c2;text-decoration:none}
 .bday-src:hover{color:#fff}
 @keyframes bdayIn{from{opacity:0}to{opacity:1}}
 @keyframes bdayPop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
 @keyframes bdayFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){.bday,.bday-card{animation:none}.bday-fx{display:none}}
+@media (prefers-reduced-motion:reduce){.bday,.bday-card,.bday-pface{animation:none}.bday-fx{display:none}}

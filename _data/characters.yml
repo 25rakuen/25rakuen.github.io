@@ -52,6 +52,8 @@
   # birthday … 誕生日(月-日)。この日にサイトを開くと、お祝いのカードが出ます。
   birthday: "12-24"
   birthday_source: "https://x.com/norainu_unt/status/2136617940443386058"
+  # birthday_partner … お祝いのカードで、横からお祝いしてくれる相方(人物の id)
+  birthday_partner: "nagi"
   name: "山田ゼロ"
   romaji: "YAMADA ZERO"
   role: "狩人"

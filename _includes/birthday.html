@@ -3,16 +3,17 @@
   characters.yml / subcharacters.yml で birthday: "月-日" がある人物の誕生日(見ている人の端末の日付)にサイトを開くと、1日に1回だけ出ます。
   試しに見るときは、URLの最後に ?birthday=zero (人物の id)を付けてください。
 {% endcomment %}{% assign BL = include.L | default: 'ja' %}
-<script type="application/json" id="bdayData">[{% assign first = true %}{% for c in site.data.characters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":{{ c.image | relative_url | jsonify }},"av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }}}{% endif %}{% endfor %}{% for c in site.data.subcharacters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":"","av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }}}{% endif %}{% endfor %}]</script>
+<script type="application/json" id="bdayData">[{% assign first = true %}{% for c in site.data.characters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":{{ c.image | relative_url | jsonify }},"av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }},"partner":{{ c.birthday_partner | default: '' | jsonify }}}{% endif %}{% endfor %}{% for c in site.data.subcharacters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":"","av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }}}{% endif %}{% endfor %}]</script>
+<script type="application/json" id="bdayPeople">{ {% for c in site.data.characters %}{{ c.id | jsonify }}:{"name":{{ c.name | jsonify }},"short":{{ c.avatar | jsonify }},"color":{{ c.color | jsonify }},"img":{% if c.image %}{{ c.image | relative_url | jsonify }}{% else %}""{% endif %}},{% endfor %}"":{} }</script>
 <div class="bday" id="bday" hidden>
   <div class="bday-fx" aria-hidden="true"></div>
   <div class="bday-card" role="dialog" aria-modal="true" aria-labelledby="bdayH">
     <button type="button" class="bday-x" data-bday-close aria-label="{% if BL == 'en' %}Close{% else %}閉じる{% endif %}">×</button>
     <p class="bday-k">HAPPY BIRTHDAY<span id="bdayDate"></span></p>
-    <div class="bday-face" id="bdayFace"></div>
+    <div class="bday-stage"><div class="bday-face" id="bdayFace"></div><div class="bday-pal" id="bdayPal" hidden><span class="bday-bub" id="bdayBub"></span><span class="bday-pface" id="bdayPFace"></span><span class="bday-pname" id="bdayPName"></span></div></div>
     <h2 class="bday-h" id="bdayH"></h2>
     <p class="bday-d" id="bdayD"></p>
-    <div class="bday-btns"><button type="button" class="bday-ok" data-bday-close id="bdayOk"></button><a class="bday-src" id="bdaySrc" href="#" target="_blank" rel="noopener"></a></div>
+    <div class="bday-btns"><a class="bday-ok" id="bdayOk" href="#" target="_blank" rel="noopener"></a><button type="button" class="bday-later" data-bday-close id="bdayLater"></button><a class="bday-src" id="bdaySrc" href="#" target="_blank" rel="noopener"></a></div>
   </div>
 </div>
 <script>
@@ -29,25 +30,39 @@
   var T=L==='en'?{
     h:'Happy birthday,<br>'+c.name+'!',
     d:(['','January','February','March','April','May','June','July','August','September','October','November','December'][m])+' '+dd+' is '+c.name+'’s birthday. Out here, at least, let’s celebrate until we’re full.',
-    ok:'Happy birthday!', src:'The author’s post ↗'
+    ok:'Post “Happy birthday!” on X', later:'Close', bub:'Happy birthday!',
+    post:'Happy birthday, '+c.name+'! ('+(['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m])+' '+dd+')', src:'The author’s post ↗'
   }:{
     h:'お誕生日おめでとう、<br>'+c.name,
     d:m+'月'+dd+'日は、'+c.name+'の誕生日。せめてこちらの世界では、おなかいっぱいのお祝いを。',
-    ok:'おめでとう!', src:'原作者の投稿 ↗'
+    ok:'「おめでとう!」をXでポスト', later:'閉じる', bub:'おめでとう!',
+    post:m+'月'+dd+'日は'+c.name+'の誕生日。おめでとう!', src:'原作者の投稿 ↗'
   };
+  /* Xに投稿する文。ハッシュタグは「#25楽園_編纂」と「#(名前)生誕祭(年)」 */
+  var tag='#'+c.name.replace(/[^\p{L}\p{N}_]/gu,'')+'生誕祭'+now.getFullYear();
+  var postText=T.post+'\n#25楽園_編纂 '+tag+'\n'+location.origin+(L==='en'?'/en/':'/');
   document.getElementById('bdayDate').textContent=' · '+('0'+m).slice(-2)+'.'+('0'+dd).slice(-2);
   document.getElementById('bdayH').innerHTML=T.h;
   document.getElementById('bdayD').textContent=T.d;
-  document.getElementById('bdayOk').textContent=T.ok;
+  var ok=document.getElementById('bdayOk'); ok.textContent=T.ok; ok.href='https://x.com/intent/post?text='+encodeURIComponent(postText);
+  document.getElementById('bdayLater').textContent=T.later;
   var s=document.getElementById('bdaySrc'); if(c.src){ s.href=c.src; s.textContent=T.src; } else s.remove();
   document.getElementById('bdayFace').innerHTML=c.img?'<img src="'+c.img+'" alt="'+c.name+'" width="240" height="240">':'<span>'+c.av+'</span>';
   box.style.setProperty('--bc',c.color||'#f07aa8');
+  /* 相方がお祝いしている */
+  var P={}; try{ P=JSON.parse(document.getElementById('bdayPeople').textContent)||{}; }catch(e){}
+  var pa=c.partner&&P[c.partner];
+  if(pa&&pa.name){ var pal=document.getElementById('bdayPal'); pal.hidden=false; pal.style.setProperty('--pc',pa.color||'#f29bb8');
+    document.getElementById('bdayPFace').innerHTML=pa.img?'<img src="'+pa.img+'" alt="" width="120" height="120">':'<span>'+pa.short+'</span>';
+    document.getElementById('bdayBub').textContent=T.bub;
+    var sn=pa.name.split('・').pop(); document.getElementById('bdayPName').textContent=L==='en'?'from '+sn:sn+'より'; }
   /* 紙吹雪 */
   var fx=box.querySelector('.bday-fx'), cols=[c.color||'#f07aa8','#efc23f','#f2efe9','#f29bb8'];
   for(var i=0;i<46;i++){ var p=document.createElement('i'); p.style.left=(Math.random()*100)+'%'; p.style.background=cols[i%cols.length]; p.style.animationDelay=(Math.random()*2.4)+'s'; p.style.animationDuration=(3.2+Math.random()*2.6)+'s'; p.style.transform='rotate('+(Math.random()*360)+'deg)'; if(i%3===0) p.style.borderRadius='50%'; fx.appendChild(p); }
   var last=document.activeElement;
   function close(){ box.hidden=true; document.documentElement.classList.remove('bday-on'); try{ if(!want) localStorage.setItem(key,'1'); }catch(e){} if(last&&last.focus) last.focus(); }
   [].forEach.call(box.querySelectorAll('[data-bday-close]'),function(b){ b.addEventListener('click',close); });
+  ok.addEventListener('click',function(){ setTimeout(close,300); });
   box.addEventListener('click',function(e){ if(e.target===box||e.target===fx) close(); });
   document.addEventListener('keydown',function(e){ if(!box.hidden&&e.key==='Escape') close(); });
   function open(){ box.hidden=false; document.documentElement.classList.add('bday-on'); document.getElementById('bdayOk').focus(); }
