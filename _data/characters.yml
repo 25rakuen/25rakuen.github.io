@@ -5,6 +5,7 @@
 #   main: true … 横幅いっぱいの大きなカードになります
 #   color     … カードの色(#から始まる色コード)
 #   avatar    … 丸いアイコンに入れる1文字
+#   short_name … 下の名前など、短い呼び名(誕生日のカードなどで使います)
 #   cast      … 「作品概要」の登場人物一覧に出る短い説明
 #   line      … 名前の下の一言 / line_style: kill で赤字
 #   stats     … 年齢・身長などの小さな表
@@ -12,12 +13,17 @@
 #   points    … 箇条書き(**太字** などMarkdownが使えます)
 #   details   … 折りたたみの中身(details_title が見出し)
 #   likes / dislikes … 好きなもの・嫌いなもの
+#   birthday … 誕生日(月-日)。この日にサイトを開くと、お祝いのカードが出ます(_includes/birthday.html)
+#   birthday_partner … お祝いのカードで、プレゼントを渡してくれる相方(人物の id)。ないときは、読者がバースデーケーキを渡します
+#   birthday_gift / birthday_gift_en … 相方からのプレゼントの名前 / birthday_gift_art … 絵(choco・tart・ikebana・tea・cake)
+#   birthday_react … 受け取ったときの反応(3文字までは大きな印、それより長いと吹き出し)/ birthday_gift_source … プレゼントのわけの投稿
 
 - id: nagi
   image: "/assets/img/face-nagi.jpg"
   image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   main: true
   name: "渡辺・シャングリラ・凪"
+  short_name: "凪"
   romaji: "WATANABE SHANGRI-LA NAGI"
   role: "主人公"
   color: "#f29bb8"
@@ -43,22 +49,28 @@
     - "路地裏で襲われたところを「黒猫みたいな女の子」に助けられ、ゼロと出会う。傷を心配し、手作りのお菓子で餌付けしている。"
     - "呼び方:ゼロ→「ゼロちゃん」、白日→「早生せんぱい」。"
   likes: "フルーツタルト、シュークリーム、パステルカラー、ぬいぐるみ(かわいいもの)、お菓子作り"
+  # 誕生日はまだ不明。わかったら birthday: "月-日" を足すと、ゼロからいちごタルト(少し崩れ気味)が届きます
+  birthday_partner: "zero"
+  birthday_gift: "いちごタルト"
+  birthday_gift_en: "strawberry tart"
+  birthday_gift_art: "tart"
+  birthday_react: "♡"
   dislikes: "虫全般"
 
 - id: zero
   image: "/assets/img/face-zero.jpg"
   image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   main: true
-  # birthday … 誕生日(月-日)。この日にサイトを開くと、お祝いのカードが出ます。
   birthday: "12-24"
   birthday_source: "https://x.com/norainu_unt/status/2136617940443386058"
-  # birthday_partner … お祝いのカードで、横からお祝いしてくれる相方(人物の id)
   birthday_partner: "nagi"
-  # birthday_gift … お祝いのカードで渡せるプレゼント(いまはケーキの絵だけ)。_en は英語版の名前
   birthday_gift: "チョコレートケーキ"
   birthday_gift_en: "chocolate cake"
+  birthday_gift_art: "choco"
+  birthday_react: "!?"
   birthday_gift_source: "https://x.com/norainu_unt/status/2137152620129366453"
   name: "山田ゼロ"
+  short_name: "ゼロ"
   romaji: "YAMADA ZERO"
   role: "狩人"
   color: "#e23b4a"
@@ -104,6 +116,7 @@
   image: "/assets/img/face-hakujitsu.jpg"
   image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   name: "早生白日"
+  short_name: "白日"
   romaji: "WASE HAKUJITU"
   role: "風紀委員"
   color: "#4f7fe0"
@@ -123,12 +136,19 @@
     - "結婚・出産・周囲の視線を含めた社会的な意味で「男の立場」を求めてしまう女性として造形されている。"
     - "一人称は「ワタシ」。サクラからは「ハク」と呼ばれる。"
   likes: "煮豆、剣道、サクラの生けた花、料理、緑茶"
+  # 誕生日はまだ不明。わかったら birthday: "月-日" を足すと、サクラから生けた花が届きます
+  birthday_partner: "sakura"
+  birthday_gift: "生けた花"
+  birthday_gift_en: "flowers she arranged"
+  birthday_gift_art: "ikebana"
+  birthday_react: "///"
   dislikes: "無駄なもの"
 
 - id: sakura
   image: "/assets/img/face-sakura.jpg"
   image_source: "https://x.com/norainu_unt/status/2118260739744174577"
   name: "明六サクラ"
+  short_name: "サクラ"
   romaji: "AKEMUTSU SAKURA"
   role: "風紀委員"
   color: "#f08a3c"
@@ -150,6 +170,14 @@
     - "一人称は「わたくし」で、お嬢様口調。"
     - "制服のスカートの下にパニエをはいているのは、サクラだけ。理由は「お嬢様だから」。"
     - "白日とサクラは、家・国・男女の役割に悩む「一般誌/青年誌」の世界観で生きている。"
+  likes: "鰆の西京焼き、生け花、稽古中の白日、読書、紅茶"
+  dislikes: "美しくないもの"
+  # 誕生日はまだ不明。わかったら birthday: "月-日" を足すと、白日から紅茶の茶葉が届きます
+  birthday_partner: "hakujitsu"
+  birthday_gift: "紅茶の茶葉"
+  birthday_gift_en: "tea leaves"
+  birthday_gift_art: "tea"
+  birthday_react: "ありがとう、ハク♡"
 
 - id: miss-m
   image: "/assets/img/face-miss-m.jpg"

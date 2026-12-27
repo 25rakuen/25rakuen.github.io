@@ -1007,8 +1007,12 @@ html.bday-on{overflow:hidden}
 .bday-stage.given .bday-cake{left:calc(50% - 46px);right:auto;bottom:-30px;width:92px;height:86px;animation:none;cursor:default}
 .bday-stage.lit .bc-f{opacity:1;animation:bdayFlame .5s ease-in-out infinite alternate}
 .bday-stage.given{margin-bottom:36px}
-.bday-stage::after{content:"";position:absolute;left:calc(50% + 62px);top:6px;font-family:var(--serif,serif);font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--bc),0 0 12px var(--bc);opacity:0;transform:scale(.4)}
-.bday-stage.lit::after{content:"!?";opacity:1;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.bday-react{position:absolute;left:calc(50% + 60px);top:4px;font-family:var(--serif,serif);font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--bc),0 0 12px var(--bc);opacity:0;transform:scale(.4);pointer-events:none;white-space:nowrap}
+.bday-react.is-long{left:auto;right:-18px;top:-6px;padding:5px 11px;border-radius:12px;background:var(--bc);color:#15121b;font-family:inherit;font-size:13px;text-shadow:none}
+.bday-react.is-long::after{content:"";position:absolute;left:24px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bc)}
+.bday-stage.lit .bday-react{opacity:1;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.bday-cake[data-art="ikebana"],.bday-cake[data-art="tea"]{width:58px;height:58px}
+.bday-stage.given .bday-cake[data-art="ikebana"],.bday-stage.given .bday-cake[data-art="tea"]{width:84px;height:84px;left:calc(50% - 42px)}
 .bday-give{min-width:200px;padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#7a4630,#4b2616);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 0 0 2px #f29bb8 inset}
 .bday-give:hover{filter:brightness(1.15)}
 .bday-give[hidden]{display:none}
@@ -1033,3 +1037,5 @@ html.bday-on{overflow:hidden}
 .fw-note{font-size:12px;color:#ffb35c}
 .fw-go{margin-top:auto;padding-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
 body.v2 .fw-card{border-radius:4px;border:0;border-top:2px solid var(--accent);transition:none}
+.bday-card .bday-ok,.bday-card .bday-ok:hover,.bday-card .bday-ok:focus,.bday-card .bday-ok:visited{color:#15121b}
+.bday-card .bday-ok.is-sub,.bday-card .bday-ok.is-sub:hover,.bday-card .bday-ok.is-sub:visited{color:var(--bc)}

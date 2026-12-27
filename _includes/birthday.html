@@ -1,87 +1,103 @@
 {% comment %}
   キャラクターの誕生日のお祝いカード。
-  characters.yml / subcharacters.yml で birthday: "月-日" がある人物の誕生日(見ている人の端末の日付)にサイトを開くと、1日に1回だけ出ます。
-  試しに見るときは、URLの最後に ?birthday=zero (人物の id)を付けてください。
+  characters.yml / subcharacters.yml で birthday: "月-日" がある人物の誕生日(見ている人の端末の日付)にサイトを開くと、1年に1回だけ出ます。
+  birthday_partner(相方)がいれば、相方から birthday_gift が届きます。いなければ、読者がバースデーケーキを渡します。
+  試しに見るときは、URLの最後に ?birthday=zero (人物の id)を付けてください。誕生日が未設定の人物でも見られます。
 {% endcomment %}{% assign BL = include.L | default: 'ja' %}
-<script type="application/json" id="bdayData">[{% assign first = true %}{% for c in site.data.characters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":{{ c.image | relative_url | jsonify }},"av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }},"partner":{{ c.birthday_partner | default: '' | jsonify }},"gift":{{ c.birthday_gift | default: '' | jsonify }},"gift_en":{{ c.birthday_gift_en | default: '' | jsonify }},"gift_src":{{ c.birthday_gift_source | default: '' | jsonify }}}{% endif %}{% endfor %}{% for c in site.data.subcharacters %}{% if c.birthday %}{% unless first %},{% endunless %}{% assign first = false %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"color":{{ c.color | jsonify }},"img":"","av":{{ c.avatar | jsonify }},"day":{{ c.birthday | jsonify }},"src":{{ c.birthday_source | jsonify }}}{% endif %}{% endfor %}]</script>
-<script type="application/json" id="bdayPeople">{ {% for c in site.data.characters %}{{ c.id | jsonify }}:{"name":{{ c.name | jsonify }},"short":{{ c.avatar | jsonify }},"color":{{ c.color | jsonify }},"img":{% if c.image %}{{ c.image | relative_url | jsonify }}{% else %}""{% endif %}},{% endfor %}"":{} }</script>
+<script type="application/json" id="bdayData">[{% for c in site.data.characters %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"short":{{ c.short_name | default: c.name | jsonify }},"color":{{ c.color | jsonify }},"img":{% if c.image %}{{ c.image | relative_url | jsonify }}{% else %}""{% endif %},"av":{{ c.avatar | jsonify }},"day":{{ c.birthday | default: '' | jsonify }},"src":{{ c.birthday_source | default: '' | jsonify }},"partner":{{ c.birthday_partner | default: '' | jsonify }},"gift":{{ c.birthday_gift | default: '' | jsonify }},"gift_en":{{ c.birthday_gift_en | default: '' | jsonify }},"art":{{ c.birthday_gift_art | default: '' | jsonify }},"react":{{ c.birthday_react | default: '' | jsonify }},"gift_src":{{ c.birthday_gift_source | default: '' | jsonify }}},{% endfor %}{% for c in site.data.subcharacters %}{"id":{{ c.id | jsonify }},"name":{{ c.name | jsonify }},"short":{{ c.short_name | default: c.name | jsonify }},"color":{{ c.color | jsonify }},"img":"","av":{{ c.avatar | jsonify }},"day":{{ c.birthday | default: '' | jsonify }},"src":{{ c.birthday_source | default: '' | jsonify }},"partner":{{ c.birthday_partner | default: '' | jsonify }},"gift":{{ c.birthday_gift | default: '' | jsonify }},"gift_en":{{ c.birthday_gift_en | default: '' | jsonify }},"art":{{ c.birthday_gift_art | default: '' | jsonify }},"react":{{ c.birthday_react | default: '' | jsonify }},"gift_src":{{ c.birthday_gift_source | default: '' | jsonify }}},{% endfor %}{"id":""}]</script>
+<template id="bdayArt">
+  <svg data-art="cake" viewBox="0 0 100 92"><ellipse cx="50" cy="82" rx="47" ry="8" fill="#e9e2ea"/><ellipse cx="50" cy="80" rx="40" ry="6" fill="#cfc4d2"/><path d="M14 46v26a36 9 0 0 0 72 0V46z" fill="#fbf6f0"/><path d="M14 60a36 9 0 0 0 72 0v4a36 9 0 0 1-72 0z" fill="#f29bb8"/><ellipse cx="50" cy="46" rx="36" ry="9" fill="#fffdf9"/><g fill="#fffdf9"><circle cx="18" cy="50" r="4"/><circle cx="27" cy="53" r="4"/><circle cx="38" cy="55" r="4"/><circle cx="50" cy="55.5" r="4"/><circle cx="62" cy="55" r="4"/><circle cx="73" cy="53" r="4"/><circle cx="82" cy="50" r="4"/></g><g class="bc-c"><rect x="39" y="22" width="4" height="21" rx="1.5" fill="#7fb2ff"/><rect x="48" y="19" width="4" height="24" rx="1.5" fill="#f29bb8"/><rect x="57" y="22" width="4" height="21" rx="1.5" fill="#efc23f"/><path class="bc-f" d="M41 13q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M50 10q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M59 13q4 5 0 8q-4-3 0-8z"/></g><g fill="#e23b4a"><circle cx="28" cy="44" r="4.2"/><circle cx="72" cy="44" r="4.2"/><circle cx="50" cy="49" r="4.2"/></g><g fill="#fff" opacity=".6"><circle cx="26.6" cy="42.6" r="1.1"/><circle cx="70.6" cy="42.6" r="1.1"/><circle cx="48.6" cy="47.6" r="1.1"/></g></svg>
+  <svg data-art="choco" viewBox="0 0 100 92"><ellipse cx="50" cy="82" rx="47" ry="8" fill="#e9e2ea"/><ellipse cx="50" cy="80" rx="40" ry="6" fill="#cfc4d2"/><path d="M14 46v26a36 9 0 0 0 72 0V46z" fill="#5b3321"/><path d="M14 58a36 9 0 0 0 72 0v3a36 9 0 0 1-72 0z" fill="#7a4630"/><ellipse cx="50" cy="46" rx="36.5" ry="9.5" fill="#3f1e12"/><g fill="#3f1e12"><rect x="19" y="47" width="5" height="9" rx="2.5"/><rect x="30" y="49" width="5" height="13" rx="2.5"/><rect x="42" y="50" width="5" height="8" rx="2.5"/><rect x="54" y="50" width="5" height="14" rx="2.5"/><rect x="66" y="49" width="5" height="9" rx="2.5"/><rect x="76" y="47" width="5" height="11" rx="2.5"/></g><ellipse cx="50" cy="45" rx="33" ry="7.5" fill="#4b2616"/><path d="M28 42q10-4 22-4" stroke="#7d4a33" stroke-width="2" fill="none" stroke-linecap="round"/><g class="bc-c"><rect x="39" y="22" width="4" height="21" rx="1.5" fill="#f2efe9"/><rect x="48" y="19" width="4" height="24" rx="1.5" fill="#f29bb8"/><rect x="57" y="22" width="4" height="21" rx="1.5" fill="#f2efe9"/><path class="bc-f" d="M41 13q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M50 10q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M59 13q4 5 0 8q-4-3 0-8z"/></g><g fill="#e23b4a"><circle cx="31" cy="44" r="4.2"/><circle cx="69" cy="44" r="4.2"/></g><g fill="#fff" opacity=".6"><circle cx="29.6" cy="42.6" r="1.1"/><circle cx="67.6" cy="42.6" r="1.1"/></g></svg>
+  <svg data-art="tart" viewBox="0 0 100 92"><ellipse cx="50" cy="80" rx="47" ry="8" fill="#e9e2ea"/><g transform="rotate(-7 50 64)"><path d="M10 58l6 16h68l6-16z" fill="#d9a45c"/><path d="M10 58l6 16h68l6-16" fill="none" stroke="#b9853f" stroke-width="2" stroke-dasharray="4 3"/><ellipse cx="50" cy="58" rx="40" ry="9" fill="#f6e3b4"/><path d="M47 50l-3 9 4 6-2 9" stroke="#b9853f" stroke-width="1.6" fill="none"/><g fill="#e23b4a"><path d="M24 54q6-9 12 0q-6 6-12 0z"/><path d="M36 51q6-10 12 0q-6 6-12 0z"/><path d="M53 50q6-10 12 0q-6 6-12 0z"/><path d="M64 53q6-9 12 1q-6 5-12-1z"/><path d="M42 58q6-9 12 1q-6 5-12-1z"/></g><g fill="#5fa35a"><path d="M27 50l3 2 3-2"/><path d="M39 46l3 2 3-2"/><path d="M56 45l3 2 3-2"/></g></g><g transform="rotate(25 84 74)"><path d="M78 72q6-10 12 0q-6 6-12 0z" fill="#e23b4a"/><path d="M81 68l3 2 3-2" fill="#5fa35a"/></g><g fill="#f6e3b4"><circle cx="18" cy="82" r="1.6"/><circle cx="24" cy="85" r="1.2"/><circle cx="70" cy="86" r="1.3"/></g></svg>
+  <svg data-art="ikebana" viewBox="0 0 100 92"><path d="M46 62C44 44 38 30 26 18" stroke="#5b4a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 62C56 46 64 36 78 30" stroke="#5b4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M49 62C50 50 50 42 48 32" stroke="#4c7a45" stroke-width="2" fill="none"/><g fill="#5fa35a"><path d="M36 38q-10-2-12 6q9 2 12-6z"/><path d="M62 44q8-6 15-1q-8 6-15 1z"/><path d="M48 46q-7-5-11 0q6 5 11 0z"/></g><g><circle cx="26" cy="18" r="7" fill="#f29bb8"/><circle cx="26" cy="18" r="2.6" fill="#efc23f"/><circle cx="78" cy="30" r="6" fill="#f08a3c"/><circle cx="78" cy="30" r="2.2" fill="#fff3c4"/><circle cx="48" cy="31" r="5.5" fill="#f2efe9"/><circle cx="48" cy="31" r="2" fill="#efc23f"/><circle cx="36" cy="28" r="3" fill="#f29bb8"/></g><path d="M18 62h64l-6 16H24z" fill="#2f3b52"/><path d="M18 62h64" stroke="#4f7fe0" stroke-width="3"/><ellipse cx="50" cy="82" rx="40" ry="5" fill="rgba(0,0,0,.25)"/></svg>
+  <svg data-art="tea" viewBox="0 0 100 92"><ellipse cx="50" cy="84" rx="34" ry="5" fill="rgba(0,0,0,.25)"/><path d="M24 30v48a26 6 0 0 0 52 0V30z" fill="#4f7fe0"/><path d="M24 44h52v20H24z" fill="#f2efe9"/><ellipse cx="50" cy="30" rx="26" ry="6" fill="#6f99ec"/><ellipse cx="50" cy="28" rx="26" ry="6" fill="#c9a24a"/><ellipse cx="50" cy="27" rx="20" ry="3.6" fill="#e2c46c"/><text x="50" y="58" text-anchor="middle" font-family="serif" font-weight="700" font-size="11" fill="#2f3b52" letter-spacing="1.5">TEA</text><path d="M40 50q5-6 10 0q-5 5-10 0z" fill="#5fa35a"/><path d="M76 40c10-2 12 8 2 10" stroke="#f08a3c" stroke-width="2.4" fill="none"/><path d="M64 26l12-12m-12 0l12 12" stroke="#f08a3c" stroke-width="3" stroke-linecap="round"/></svg>
+</template>
 <div class="bday" id="bday" hidden>
   <div class="bday-fx" aria-hidden="true"></div>
   <div class="bday-card" role="dialog" aria-modal="true" aria-labelledby="bdayH">
     <button type="button" class="bday-x" data-bday-close aria-label="{% if BL == 'en' %}Close{% else %}閉じる{% endif %}">×</button>
     <p class="bday-k">HAPPY BIRTHDAY<span id="bdayDate"></span></p>
-    <div class="bday-stage"><div class="bday-face" id="bdayFace"></div><div class="bday-pal" id="bdayPal" hidden><span class="bday-bub" id="bdayBub"></span><span class="bday-pface" id="bdayPFace"></span><span class="bday-pname" id="bdayPName"></span></div><button type="button" class="bday-cake" id="bdayCake" hidden><svg viewBox="0 0 100 92" aria-hidden="true"><ellipse cx="50" cy="82" rx="47" ry="8" fill="#e9e2ea"/><ellipse cx="50" cy="80" rx="40" ry="6" fill="#cfc4d2"/><path d="M14 46v26a36 9 0 0 0 72 0V46z" fill="#5b3321"/><path d="M14 58a36 9 0 0 0 72 0v3a36 9 0 0 1-72 0z" fill="#7a4630"/><ellipse cx="50" cy="46" rx="36.5" ry="9.5" fill="#3f1e12"/><g fill="#3f1e12"><rect x="19" y="47" width="5" height="9" rx="2.5"/><rect x="30" y="49" width="5" height="13" rx="2.5"/><rect x="42" y="50" width="5" height="8" rx="2.5"/><rect x="54" y="50" width="5" height="14" rx="2.5"/><rect x="66" y="49" width="5" height="9" rx="2.5"/><rect x="76" y="47" width="5" height="11" rx="2.5"/></g><ellipse cx="50" cy="45" rx="33" ry="7.5" fill="#4b2616"/><path d="M28 42q10-4 22-4" stroke="#7d4a33" stroke-width="2" fill="none" stroke-linecap="round"/><g class="bc-c"><rect x="39" y="22" width="4" height="21" rx="1.5" fill="#f2efe9"/><rect x="48" y="19" width="4" height="24" rx="1.5" fill="#f29bb8"/><rect x="57" y="22" width="4" height="21" rx="1.5" fill="#f2efe9"/><path class="bc-f" d="M41 13q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M50 10q4 5 0 8q-4-3 0-8z"/><path class="bc-f" d="M59 13q4 5 0 8q-4-3 0-8z"/></g><g fill="#e23b4a"><circle cx="31" cy="44" r="4.2"/><circle cx="69" cy="44" r="4.2"/></g><g fill="#fff" opacity=".6"><circle cx="29.6" cy="42.6" r="1.1"/><circle cx="67.6" cy="42.6" r="1.1"/></g></svg></button></div>
+    <div class="bday-stage"><div class="bday-face" id="bdayFace"></div><span class="bday-react" id="bdayReact" aria-hidden="true"></span><div class="bday-pal" id="bdayPal" hidden><span class="bday-bub" id="bdayBub"></span><span class="bday-pface" id="bdayPFace"></span><span class="bday-pname" id="bdayPName"></span></div><button type="button" class="bday-cake" id="bdayCake"></button></div>
     <h2 class="bday-h" id="bdayH"></h2>
     <p class="bday-d" id="bdayD"></p>
-    <div class="bday-btns"><button type="button" class="bday-give" id="bdayGive" hidden></button><a class="bday-ok" id="bdayOk" href="#" target="_blank" rel="noopener"></a><button type="button" class="bday-later" data-bday-close id="bdayLater"></button><a class="bday-src" id="bdaySrc" href="#" target="_blank" rel="noopener"></a><a class="bday-src" id="bdayGiftSrc" href="#" target="_blank" rel="noopener" hidden></a></div>
+    <div class="bday-btns"><button type="button" class="bday-give" id="bdayGive"></button><a class="bday-ok is-sub" id="bdayOk" href="#" target="_blank" rel="noopener"></a><button type="button" class="bday-later" data-bday-close id="bdayLater"></button><a class="bday-src" id="bdaySrc" href="#" target="_blank" rel="noopener"></a><a class="bday-src" id="bdayGiftSrc" href="#" target="_blank" rel="noopener" hidden></a></div>
   </div>
 </div>
 <script>
 (function(){
   var L={{ BL | jsonify }}, box=document.getElementById('bday'); if(!box) return;
-  var list=[]; try{ list=JSON.parse(document.getElementById('bdayData').textContent)||[]; }catch(e){}
+  var list=[]; try{ list=JSON.parse(document.getElementById('bdayData').textContent).filter(function(x){ return x.id; }); }catch(e){}
   var now=new Date(), md=('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
   var want=(location.search.match(/[?&]birthday=([\w-]+)/)||[])[1];
-  var c=list.filter(function(x){ return want?x.id===want:(x.day===md||x.day===md.replace(/^0/,'')); })[0];
+  function norm(d){ var p=(d||'').split('-'); return p.length===2?('0'+(+p[0])).slice(-2)+'-'+('0'+(+p[1])).slice(-2):''; }
+  var c=list.filter(function(x){ return want?x.id===want:norm(x.day)===md; })[0];
   if(!c) return;
   var key='25rakuen-bday-'+c.id+'-'+now.getFullYear();
   if(!want){ try{ if(localStorage.getItem(key)) return; }catch(e){} }
-  var d=c.day.split('-'), m=+d[0], dd=+d[1];
+  var byId={}; list.forEach(function(x){ byId[x.id]=x; });
+  var d=(c.day||md).split('-'), m=+d[0], dd=+d[1];
+  var MO=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  /* 相方がいれば相方から、いなければ読者からバースデーケーキ */
+  var pa=c.partner&&byId[c.partner];
+  var who=pa?pa.short:'';
+  var gift=pa?(L==='en'?(c.gift_en||c.gift):c.gift):(L==='en'?'birthday cake':'バースデーケーキ');
+  var art=pa?(c.art||'cake'):'cake';
+  var EMO={cake:'🎂',choco:'🎂',tart:'🍓',ikebana:'💐',tea:'🫖'}[art]||'🎁';
+  var react=c.react||'♡';
   var T=L==='en'?{
     h:'Happy birthday,<br>'+c.name+'!',
-    d:(['','January','February','March','April','May','June','July','August','September','October','November','December'][m])+' '+dd+' is '+c.name+'’s birthday. Out here, at least, let’s celebrate until we’re full.',
-    ok:'Post “Happy birthday!” on X', later:'Close', bub:'Happy birthday!',
-    give:function(g,who){ return who?'Give a '+g+' from '+who+' 🎂':'Give a '+g+' 🎂'; },
-    given:function(g,who){ return (who?'You and '+who+' gave '+c.name+' a '+g+'. ':'You gave '+c.name+' a '+g+'. ')+'No one in the story has ever celebrated this birthday, so here it is, from out here.'; },
-    gpost:function(g,who){ return (who?'Together with '+who+', I gave '+c.name+' a '+g+'. ':'I gave '+c.name+' a '+g+'. ')+'Happy birthday! ('+(['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m])+' '+dd+')'; },
-    gok:'Post the gift on X', gsrc:'Why a chocolate cake (the author’s post) ↗', gbub:'🎂♡',
-    post:'Happy birthday, '+c.name+'! ('+(['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m])+' '+dd+')', src:'The author’s post ↗'
+    d:MO[m]+' '+dd+' is '+c.name+'’s birthday. Out here, at least, let’s celebrate until we’re full.',
+    ok:'Post “Happy birthday!” on X', later:'Close', bub:'Happy birthday!', from:who?'from '+who:'',
+    give:(who?'Give a '+gift+' from '+who:'Give a '+gift)+' '+EMO,
+    given:who?'You and '+who+' gave '+c.short+' a '+gift+'.':'You gave '+c.short+' a '+gift+'.',
+    post:'Happy birthday, '+c.name+'! ('+MO[m].slice(0,3)+' '+dd+')',
+    gpost:(who?'Together with '+who+', I gave '+c.name+' a '+gift+'. ':'I gave '+c.name+' a '+gift+'. ')+'Happy birthday! ('+MO[m].slice(0,3)+' '+dd+')',
+    gok:'Post the gift on X', src:'The author’s post ↗', gsrc:'Why this gift (the author’s post) ↗'
   }:{
     h:'お誕生日おめでとう、<br>'+c.name,
     d:m+'月'+dd+'日は、'+c.name+'の誕生日。せめてこちらの世界では、おなかいっぱいのお祝いを。',
-    ok:'「おめでとう!」をXでポスト', later:'閉じる', bub:'おめでとう!',
-    give:function(g,who){ return (who?who+'から':'')+g+'を渡す 🎂'; },
-    given:function(g,who){ return (who?who+'といっしょに、':'')+g+'を渡しました。作中ではまだ誰も祝ったことのない誕生日を、こちらの世界から。'; },
-    gpost:function(g,who){ return m+'月'+dd+'日は'+c.name+'の誕生日。'+(who?who+'といっしょに、':'')+g+'を渡しました。おめでとう!'; },
-    gok:'渡したことをXでポスト', gsrc:'チョコレートケーキのわけ(原作者の投稿) ↗', gbub:'🎂♡',
-    post:m+'月'+dd+'日は'+c.name+'の誕生日。おめでとう!', src:'原作者の投稿 ↗'
+    ok:'「おめでとう!」をXでポスト', later:'閉じる', bub:'おめでとう!', from:who?who+'より':'',
+    give:(who?who+'から':'')+gift+'を渡す '+EMO,
+    given:(who?who+'といっしょに、':'')+c.short+'に'+gift+'を渡しました。',
+    post:m+'月'+dd+'日は'+c.name+'の誕生日。おめでとう!',
+    gpost:m+'月'+dd+'日は'+c.name+'の誕生日。'+(who?who+'といっしょに、':'')+gift+'を渡しました。おめでとう!',
+    gok:'渡したことをXでポスト', src:'原作者の投稿 ↗', gsrc:gift+'のわけ(原作者の投稿) ↗'
   };
+  /* ゼロの誕生日は、作中ではまだ誰も祝ったことがない(原作者の投稿より) */
+  if(c.id==='zero') T.given+=L==='en'?' No one in the story has ever celebrated this birthday, so here it is, from out here.':'作中ではまだ誰も祝ったことのない誕生日を、こちらの世界から。';
   /* Xに投稿する文。ハッシュタグは「#25楽園_編纂」と「#(名前)生誕祭(年)」 */
   var tag='#'+c.name.replace(/[^\p{L}\p{N}_]/gu,'')+'生誕祭'+now.getFullYear();
   function mkPost(t){ return 'https://x.com/intent/post?text='+encodeURIComponent(t+'\n#25楽園_編纂 '+tag+'\n'+location.origin+(L==='en'?'/en/':'/')); }
-  document.getElementById('bdayDate').textContent=' · '+('0'+m).slice(-2)+'.'+('0'+dd).slice(-2);
-  document.getElementById('bdayH').innerHTML=T.h;
-  document.getElementById('bdayD').textContent=T.d;
-  var ok=document.getElementById('bdayOk'); ok.textContent=T.ok; ok.href=mkPost(T.post);
-  document.getElementById('bdayLater').textContent=T.later;
-  var s=document.getElementById('bdaySrc'); if(c.src){ s.href=c.src; s.textContent=T.src; } else s.remove();
-  document.getElementById('bdayFace').innerHTML=c.img?'<img src="'+c.img+'" alt="'+c.name+'" width="240" height="240">':'<span>'+c.av+'</span>';
+  var $=function(id){ return document.getElementById(id); };
+  $('bdayDate').textContent=' · '+('0'+m).slice(-2)+'.'+('0'+dd).slice(-2);
+  $('bdayH').innerHTML=T.h; $('bdayD').textContent=T.d;
+  var ok=$('bdayOk'); ok.textContent=T.ok; ok.href=mkPost(T.post);
+  $('bdayLater').textContent=T.later;
+  if(c.src){ $('bdaySrc').href=c.src; $('bdaySrc').textContent=T.src; } else $('bdaySrc').remove();
+  $('bdayFace').innerHTML=c.img?'<img src="'+c.img+'" alt="'+c.name+'" width="240" height="240">':'<span>'+c.av+'</span>';
   box.style.setProperty('--bc',c.color||'#f07aa8');
-  /* 相方がお祝いしている */
-  var P={}; try{ P=JSON.parse(document.getElementById('bdayPeople').textContent)||{}; }catch(e){}
-  var pa=c.partner&&P[c.partner];
-  if(pa&&pa.name){ var pal=document.getElementById('bdayPal'); pal.hidden=false; pal.style.setProperty('--pc',pa.color||'#f29bb8');
-    document.getElementById('bdayPFace').innerHTML=pa.img?'<img src="'+pa.img+'" alt="" width="120" height="120">':'<span>'+pa.short+'</span>';
-    document.getElementById('bdayBub').textContent=T.bub;
-    var sn=pa.name.split('・').pop(); document.getElementById('bdayPName').textContent=L==='en'?'from '+sn:sn+'より'; }
-  /* プレゼントを渡す(相方から) */
-  var gift=L==='en'?(c.gift_en||''):c.gift, who=(pa&&pa.name)?pa.name.split('・').pop():'';
-  if(gift){ var give=document.getElementById('bdayGive'), cake=document.getElementById('bdayCake'), stage=box.querySelector('.bday-stage');
-    give.hidden=false; cake.hidden=false; give.textContent=T.give(gift,who); cake.setAttribute('aria-label',T.give(gift,who)); ok.classList.add('is-sub');
-    if(!who) cake.classList.add('solo');
-    var done=false;
-    function doGive(){ if(done) return; done=true;
-      var a=cake.getBoundingClientRect(); stage.classList.add('given'); var b=cake.getBoundingClientRect();
-      var dx=a.left+a.width/2-(b.left+b.width/2), dy=a.top+a.height/2-(b.top+b.height/2), sc=a.width/b.width;
-      var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(!calm&&cake.animate) cake.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'},{transform:'translate('+(dx/2)+'px,'+(dy/2-70)+'px) scale('+((sc+1)/2)+') rotate(-8deg)',offset:.5},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.7,.4,1)'});
-      setTimeout(function(){ stage.classList.add('lit'); burst(); },calm?0:850);
-      document.getElementById('bdayBub').textContent=T.gbub;
-      document.getElementById('bdayD').textContent=T.given(gift,who);
-      give.hidden=true; ok.classList.remove('is-sub'); ok.textContent=T.gok; ok.href=mkPost(T.gpost(gift,who)); ok.focus();
-      var gs=document.getElementById('bdayGiftSrc'); if(c.gift_src){ gs.href=c.gift_src; gs.textContent=T.gsrc; gs.hidden=false; } }
-    give.addEventListener('click',doGive); cake.addEventListener('click',doGive); }
-  function burst(){ var cols2=[c.color||'#f07aa8','#efc23f','#f2efe9','#7a4630','#f29bb8'], f=box.querySelector('.bday-fx');
+  var stage=box.querySelector('.bday-stage'), cake=$('bdayCake'), give=$('bdayGive');
+  if(pa){ var pal=$('bdayPal'); pal.hidden=false; pal.style.setProperty('--pc',pa.color||'#f29bb8');
+    $('bdayPFace').innerHTML=pa.img?'<img src="'+pa.img+'" alt="" width="120" height="120">':'<span>'+pa.av+'</span>';
+    $('bdayBub').textContent=T.bub; $('bdayPName').textContent=T.from; }
+  else cake.classList.add('solo');
+  var tpl=$('bdayArt').content.querySelector('[data-art="'+art+'"]'); cake.appendChild(tpl.cloneNode(true)); cake.dataset.art=art;
+  cake.setAttribute('aria-label',T.give); give.textContent=T.give;
+  var rc=$('bdayReact'); rc.textContent=react; rc.classList.toggle('is-long',Array.from(react).length>3);
+  /* 渡す */
+  var done=false;
+  function doGive(){ if(done) return; done=true;
+    var a=cake.getBoundingClientRect(); stage.classList.add('given'); var b=cake.getBoundingClientRect();
+    var dx=a.left+a.width/2-(b.left+b.width/2), dy=a.top+a.height/2-(b.top+b.height/2), sc=a.width/b.width;
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!calm&&cake.animate) cake.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'},{transform:'translate('+(dx/2)+'px,'+(dy/2-70)+'px) scale('+((sc+1)/2)+') rotate(-8deg)',offset:.5},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.7,.4,1)'});
+    setTimeout(function(){ stage.classList.add('lit'); burst(); },calm?0:850);
+    if(pa) $('bdayBub').textContent=EMO+'♡';
+    $('bdayD').textContent=T.given;
+    give.hidden=true; ok.classList.remove('is-sub'); ok.textContent=T.gok; ok.href=mkPost(T.gpost); ok.focus();
+    if(c.gift_src&&pa){ var gs=$('bdayGiftSrc'); gs.href=c.gift_src; gs.textContent=T.gsrc; gs.hidden=false; } }
+  give.addEventListener('click',doGive); cake.addEventListener('click',doGive);
+  function burst(){ var cols2=[c.color||'#f07aa8','#efc23f','#f2efe9','#f29bb8',(pa&&pa.color)||'#7fb2ff'], f=box.querySelector('.bday-fx');
     for(var i=0;i<36;i++){ var q=document.createElement('b'); var ang=Math.random()*Math.PI*2, r=120+Math.random()*220; q.style.setProperty('--dx',Math.cos(ang)*r+'px'); q.style.setProperty('--dy',Math.sin(ang)*r-80+'px'); q.style.background=cols2[i%cols2.length]; q.style.animationDelay=(Math.random()*.15)+'s'; f.appendChild(q); setTimeout(function(n){ return function(){ n.remove(); }; }(q),1800); } }
   /* 紙吹雪 */
   var fx=box.querySelector('.bday-fx'), cols=[c.color||'#f07aa8','#efc23f','#f2efe9','#f29bb8'];
@@ -92,7 +108,7 @@
   ok.addEventListener('click',function(){ setTimeout(close,300); });
   box.addEventListener('click',function(e){ if(e.target===box||e.target===fx) close(); });
   document.addEventListener('keydown',function(e){ if(!box.hidden&&e.key==='Escape') close(); });
-  function open(){ box.hidden=false; document.documentElement.classList.add('bday-on'); var g=document.getElementById('bdayGive'); (g.hidden?document.getElementById('bdayOk'):g).focus(); }
+  function open(){ box.hidden=false; document.documentElement.classList.add('bday-on'); give.focus(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(open,500); }); else setTimeout(open,500);
 })();
 </script>
