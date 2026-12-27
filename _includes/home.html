@@ -259,6 +259,24 @@
   </div>
 </section>{% endif %}
 
+{% if site.data.fanworks.size > 0 %}<!-- 編纂者の幻覚(ファンの二次創作へのリンク。_data/fanworks.yml) -->
+<section id="fanworks">
+  <div class="wrap">
+    <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{% if L == 'en' %}Editors’ visions{% else %}編纂者の幻覚{% endif %}</h2><span class="sub">{% if L == 'en' %}Fan works by #25楽園 editors{% else %}編纂者のみなさんの二次創作{% endif %}</span></div>
+    <p class="fw-lede">{% if L == 'en' %}#25楽園 grows through the “editing” (hensan) of its fans. Here are fan works by editors, linked with each creator’s permission. They are not official canon. Images are not reposted here: please see them in the original posts.{% else %}#25楽園 は、編纂によって広がっていく作品です。ここでは、編纂者のみなさんが見た「幻覚」(二次創作)を、作者本人の許可をもらって紹介しています。公式の設定ではありません。画像は転載していないので、元の投稿で見てください。{% endif %}</p>
+    <ul class="fw-list">{% for w in site.data.fanworks %}
+      <li><a class="fw-card" href="{{ w.url }}" target="_blank" rel="noopener">
+        <span class="fw-meta"><span class="fw-kind">{{ w.kind }}</span><span>{{ w.date }}</span></span>
+        <b class="fw-title">{{ w.title }}</b>
+        <span class="fw-by">{{ w.author }} <span>@{{ w.handle }}</span></span>
+        {% if w.note %}<span class="fw-note">⚠ {{ w.note }}</span>{% endif %}
+        <span class="fw-go">{% if L == 'en' %}View on X ↗{% else %}Xで見る ↗{% endif %}</span>
+      </a></li>{% endfor %}
+    </ul>
+    <p class="play-note">{% if L == 'en' %}Want your work listed? Mention ジャッキー (@jucky0154) on X. Requests to remove a link are handled right away.{% else %}自分の作品を載せてほしい方は、X でジャッキー(@jucky0154)まで声をかけてください。外してほしいときも、すぐに外します。{% endif %}</p>
+  </div>
+</section>{% endif %}
+
 {% unless L == 'en' and srcsec_fb %}<!-- 09 公開資料・今後の予定 -->
 <section id="sources">
   <div class="wrap">

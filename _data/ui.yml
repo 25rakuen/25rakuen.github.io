@@ -9,7 +9,7 @@ ja:
   switch_label: "English"
   switch_url: "/en/"
   nav_aria: "ページ内メニュー"
-  nav: ["作品概要", "遊び方", "世界観", "年表", "キャラクター", "物語", "相関図", "用語", "資料・予定"]
+  nav: ["作品概要", "遊び方", "世界観", "年表", "キャラクター", "物語", "相関図", "用語", "幻覚", "資料・予定"]
   kicker: "原作者の許可を得た非公式資料集"
   tagline: "「恋が全てを狂わせる」"
   tagline2: "楽園<em>×</em>恋<em class='r'>×</em>狂気。"
@@ -123,7 +123,7 @@ en:
   switch_label: "日本語"
   switch_url: "/"
   nav_aria: "Page menu"
-  nav: ["Overview", "How to enjoy", "Setting", "Timeline", "Characters", "Story", "Relations", "Glossary", "Sources"]
+  nav: ["Overview", "How to enjoy", "Setting", "Timeline", "Characters", "Story", "Relations", "Glossary", "Fan works", "Sources"]
   kicker: "Unofficial Archive — run with the author's permission"
   title_en: "Paradise 25"
   tagline: "“Love Drives Everything Mad”"
