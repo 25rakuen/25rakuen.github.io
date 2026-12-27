@@ -16,6 +16,7 @@
 #   birthday … 誕生日(月-日)。この日にサイトを開くと、お祝いのカードが出ます(_includes/birthday.html)
 #   birthday_partner … お祝いのカードで、プレゼントを渡してくれる相方(人物の id)。ないときは、読者がバースデーケーキを渡します
 #   birthday_gift / birthday_gift_en … 相方からのプレゼントの名前 / birthday_gift_art … 絵(choco・tart・ikebana・tea・cake)
+#   birthday_message / birthday_message_en … カードのお祝いの言葉(「○月○日は、○○の誕生日。」のあとに続きます)。ないときは決まった言葉
 #   birthday_react … 受け取ったときの反応(3文字までは大きな印、それより長いと吹き出し)/ birthday_gift_source … プレゼントのわけの投稿
 
 - id: nagi
@@ -55,6 +56,8 @@
   birthday_gift_en: "strawberry tart"
   birthday_gift_art: "tart"
   birthday_react: "♡"
+  birthday_message: "いつもお菓子を作る側の凪に、今日はこちらから甘いお祝いを。"
+  birthday_message_en: "Nagi is usually the one making the sweets, so today, the sweet wishes come from us."
   dislikes: "虫全般"
 
 - id: zero
@@ -68,6 +71,8 @@
   birthday_gift_en: "chocolate cake"
   birthday_gift_art: "choco"
   birthday_react: "!?"
+  birthday_message: "せめてこちらの世界では、おなかいっぱいのお祝いを。"
+  birthday_message_en: "Out here, at least, let’s celebrate until she’s full."
   birthday_gift_source: "https://x.com/norainu_unt/status/2137152620129366453"
   name: "山田ゼロ"
   short_name: "ゼロ"
@@ -142,6 +147,8 @@
   birthday_gift_en: "flowers she arranged"
   birthday_gift_art: "ikebana"
   birthday_react: "///"
+  birthday_message: "無駄のない言葉で、まっすぐにお祝いを。"
+  birthday_message_en: "No wasted words: just a straightforward happy birthday."
   dislikes: "無駄なもの"
 
 - id: sakura
@@ -178,6 +185,8 @@
   birthday_gift_en: "tea leaves"
   birthday_gift_art: "tea"
   birthday_react: "ありがとう、ハク♡"
+  birthday_message: "美しいものを愛するサクラに、こちらの世界から、とびきり美しいお祝いを。"
+  birthday_message_en: "For Sakura, who loves beautiful things, the most beautiful wishes we can send from out here."
 
 - id: miss-m
   image: "/assets/img/face-miss-m.jpg"
