@@ -263,7 +263,7 @@
 <section id="fanworks">
   <div class="wrap">
     <div class="sec-head">{% assign n = n | plus: 1 %}<span class="no">{% if n < 10 %}0{% endif %}{{ n }}</span><h2>{% if L == 'en' %}Editors’ visions{% else %}編纂者の幻覚{% endif %}</h2><span class="sub">{% if L == 'en' %}Fan works by #25楽園 editors{% else %}編纂者のみなさんの二次創作{% endif %}</span></div>
-    <p class="fw-lede">{% if L == 'en' %}#25楽園 grows through the “editing” (hensan) of its fans. Here are fan works by editors, linked with each creator’s permission. They are not official canon. Images are not reposted here: please see them in the original posts.{% else %}#25楽園 は、編纂によって広がっていく作品です。ここでは、編纂者のみなさんが見た「幻覚」(二次創作)を、作者本人の許可をもらって紹介しています。公式の設定ではありません。画像は転載していないので、元の投稿で見てください。{% endif %}</p>
+    <p class="fw-lede">{% if L == 'en' %}#25楽園 grows through the “editing” (hensan) of its fans. Here are fan works by editors, linked with each editor’s own permission.<br>They are not official canon. Images are not reposted here, so please see them in the original posts.{% else %}#25楽園 は、編纂によって広がっていく作品です。ここでは、編纂者のみなさんが見た「幻覚」(二次創作)を、編纂者本人の許可をもらって紹介しています。<br>公式の設定ではありません。画像は転載していないので、元の投稿で見てください。{% endif %}</p>
     <ul class="fw-list">{% for w in site.data.fanworks %}
       <li><a class="fw-card" href="{{ w.url }}" target="_blank" rel="noopener">
         <span class="fw-meta"><span class="fw-kind">{{ w.kind }}</span><span>{{ w.date }}</span></span>
@@ -273,7 +273,7 @@
         <span class="fw-go">{% if L == 'en' %}View on X ↗{% else %}Xで見る ↗{% endif %}</span>
       </a></li>{% endfor %}
     </ul>
-    <p class="play-note">{% if L == 'en' %}Want your work listed? Mention ジャッキー (@jucky0154) on X. Requests to remove a link are handled right away.{% else %}自分の作品を載せてほしい方は、X でジャッキー(@jucky0154)まで声をかけてください。外してほしいときも、すぐに外します。{% endif %}</p>
+    <p class="play-note">{% if L == 'en' %}Want your work listed? Open an <a href="https://github.com/25rakuen/25rakuen.github.io/issues" target="_blank" rel="noopener">Issue</a> or a pull request on GitHub. The site admin or editors with edit access may also contact you when they find your work. If you want a link removed, we will remove it right away.{% else %}自分の作品を載せてほしい方は、GitHub の <a href="https://github.com/25rakuen/25rakuen.github.io/issues" target="_blank" rel="noopener">Issues</a> かプルリクエストで知らせてください。作品を見つけたときに、サイト管理人やサイトの編集権限を持つ編纂者から声をかけることもあります。外してほしいときは、すぐに外します。{% endif %}</p>
   </div>
 </section>{% endif %}
 
