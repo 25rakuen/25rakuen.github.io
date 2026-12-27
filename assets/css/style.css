@@ -962,3 +962,28 @@ body.v2 .filter[aria-pressed="false"]{opacity:1}
 
 /* フッターの「ジャッキー」:管理者の考察ノートへの入口。見た目ではリンクとわからないようにしている */
 footer a.jk,footer a.jk:hover,footer a.jk:focus,body.v2 footer a.jk,body.v2 footer a.jk:hover{color:inherit;text-decoration:none;cursor:text;border:0;background:none;outline:none}
+
+/* 誕生日のお祝いカード(_includes/birthday.html) */
+.bday{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(8,6,12,.72);backdrop-filter:blur(3px);animation:bdayIn .35s ease}
+.bday[hidden]{display:none}
+html.bday-on{overflow:hidden}
+.bday-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bday-fx i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.9;animation:bdayFall linear infinite}
+.bday-card{position:relative;width:min(380px,100%);padding:30px 26px 24px;border:2px solid var(--bc);border-radius:18px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--bc) 30%,transparent),transparent 70%),#15121b;color:#ece6ef;text-align:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--bc) 16%,transparent),0 30px 80px rgba(0,0,0,.6);animation:bdayPop .5s cubic-bezier(.2,1.4,.4,1)}
+.bday-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:none;color:#b9b0c2;font-size:24px;line-height:1;cursor:pointer}
+.bday-x:hover{color:#fff}
+.bday-k{margin:0;font-family:var(--mono,monospace);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--bc)}
+.bday-face{width:168px;height:168px;margin:16px auto 14px;border-radius:50%;overflow:hidden;border:5px solid var(--bc);background:#221d2b;display:grid;place-items:center;box-shadow:0 0 30px color-mix(in srgb,var(--bc) 45%,transparent)}
+.bday-face img{display:block;width:100%;height:100%;object-fit:cover}
+.bday-face span{font-family:var(--serif,serif);font-size:72px;font-weight:800;color:var(--bc)}
+.bday-h{margin:0;font-family:var(--serif,serif);font-size:26px;line-height:1.4;font-weight:800}
+.bday-d{margin:10px 0 18px;font-size:14px;line-height:1.75;color:#d8d0de}
+.bday-btns{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bday-ok{min-width:180px;padding:11px 20px;border:0;border-radius:999px;background:var(--bc);color:#15121b;font-size:15px;font-weight:800;cursor:pointer}
+.bday-ok:hover{filter:brightness(1.1)}
+.bday-src{font-size:12px;color:#b9b0c2;text-decoration:none}
+.bday-src:hover{color:#fff}
+@keyframes bdayIn{from{opacity:0}to{opacity:1}}
+@keyframes bdayPop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes bdayFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.bday,.bday-card{animation:none}.bday-fx{display:none}}

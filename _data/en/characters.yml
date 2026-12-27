@@ -29,6 +29,8 @@ items:
     stats:
       - label: "Age"
         value: "16"
+      - label: "Birthday"
+        value: "December 24"
       - label: "Height"
         value: "156 cm"
       - label: "Class"
@@ -67,6 +69,7 @@ items:
     points:
       - "Long orange hair with a ribbon, and blue eyes."
       - "Speaks like a refined young lady. Her father is a powerful government official."
+      - "She is the only one who wears a petticoat (pannier) under her uniform skirt, because she is “a young lady of a good family” (お嬢様)."
 
   - id: miss-m
     name: "Miss M"
