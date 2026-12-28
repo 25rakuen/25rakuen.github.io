@@ -1210,3 +1210,68 @@ body.v2 .gd-card,body.v2 .gd-pair,body.v2 .gd-steps li,body.v2 .gd-others a{bord
   .gd-big{font-size:36px}
   .gd-lede,.gd-core-lede{font-size:16px}
 }
+
+/* 04 どう楽しむ?:3つめ(幻覚する)を主役にする */
+.gd-play .gd-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}
+.gd-play .gd-steps li{display:flex;flex-direction:column;padding:24px}
+.gd-play .gd-steps li .gd-btns{margin-top:auto!important;padding-top:16px}
+.gd-play .gd-steps li.is-core{border:2px solid var(--accent);box-shadow:none;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),var(--panel)}
+.gd-play .gd-steps li.is-core::before{color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.gd-play .gd-steps li.is-core h3{font-size:28px;line-height:1.5;letter-spacing:.01em}
+.gd-play .gd-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.gd-play .gd-flow span{padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:rgba(0,0,0,.3);font-size:16px;line-height:1;font-weight:700;color:var(--text)}
+.gd-play .gd-flow i{font-style:normal;color:var(--accent);font-weight:700}
+.gd-play .gd-rule{margin:16px 0 0;font-size:16px;line-height:1.7;color:var(--text-2)}
+@media (max-width:860px){.gd-play .gd-steps{grid-template-columns:1fr}.gd-play .gd-steps li.is-core h3{font-size:24px}}
+.gd-play .gd-steps li::before{content:none}
+.gd-play .gd-step{align-self:flex-start}
+.gd .gd-btn{text-decoration:none}
+.gd-play .gd-btn.is-main{color:#15121b}
+/* スマホ:各セクションが1画面に収まるよう詰める(スクショしやすく) */
+@media (max-width:767px){
+  .gd-sec{padding-top:24px;margin-top:16px}
+  .gd-sec h2{margin-bottom:16px}
+  .gd-p{margin:-8px 0 16px}
+  .gd-3,.gd-pairs,.gd-others,.gd-steps{gap:8px}
+  .gd-card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;padding:16px}
+  .gd-card .gd-big{grid-row:span 2;font-size:32px;line-height:1.4}
+  .gd-card .gd-big small{font-size:16px}
+  .gd-card h3{margin:0 0 4px;font-size:18px;line-height:1.6}
+  .gd-world{display:block}
+  .gd-pair{padding:16px;gap:4px}
+  .gd-faces img{width:56px;height:56px}
+  .gd-faces{margin-bottom:0}
+  .gd-pair b{font-size:18px;line-height:1.6}
+  .gd-others{margin-top:8px}
+  .gd-others a{padding:8px 12px}
+  .gd-others img,.gd-av{width:44px;height:44px}
+  .gd-quote{margin-top:16px;padding:8px 16px;font-size:18px;line-height:1.6}
+  .gd-play .gd-steps li{padding:16px}
+  .gd-play .gd-steps li .gd-btns{padding-top:8px}
+  .gd-play .gd-steps li.is-core h3{font-size:24px}
+  .gd-play .gd-flow{margin-top:12px}
+  .gd-play .gd-flow span{padding:8px}
+  .gd-play .gd-rule{margin-top:12px}
+  .gd-more{margin-top:12px}
+}
+@media (max-width:767px){
+  .gd-pair{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+  .gd-pair .gd-faces{gap:2px}
+  .gd-pair .gd-faces img{width:48px;height:48px;border-width:2px}
+  .gd-pair .gd-faces i{font-size:16px}
+  .gd-pair b,.gd-pair span:last-child{grid-column:1/-1}
+  .gd-play .gd-steps li:not(.is-core) > p:not(.gd-btns){display:none}
+  .gd-play .gd-steps li:not(.is-core) h3{margin:8px 0 0}
+  .gd-play .gd-flow{gap:4px;flex-wrap:nowrap}
+  .gd-play .gd-flow span{padding:8px 6px;font-size:14px;white-space:nowrap}
+  .gd-play .gd-btn.is-main{min-height:48px}
+}
+@media (max-width:767px){
+  .gd-play .gd-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gd-play .gd-steps li.is-core{grid-column:1/-1}
+  .gd-play .gd-steps li:not(.is-core){padding:12px}
+  .gd-play .gd-steps li:not(.is-core) h3{font-size:16px;line-height:1.5}
+  .gd-play .gd-steps li:not(.is-core) .gd-btn{padding:8px 12px;font-size:14px}
+  .gd-play .gd-steps li:not(.is-core) .gd-btns{gap:4px}
+  .gd-play .gd-p{font-size:16px}
+}
