@@ -4,6 +4,8 @@ lang: ja
 title: "ざっくりわかる #25楽園"
 description: "#25楽園 がどんな話なのかを、ひと目でつかめるように並べたページです。世界、ふたりとふたり、物語の手ざわり、楽しみ方。"
 # 資料集のトップの「作品概要」からリンクしています。
+# このページだけで使う Google Fonts(デジタル庁デザインシステムの基本書体)
+extra_fonts: "family=Noto+Sans+JP:wght@400;700"
 # 人物の顔と色は characters.yml、3つの世界線は story.yml から読み込みます。文はこのファイルに直接書いています。
 ---
 {% assign C = site.data.characters %}{% assign nagi = C | where: "id", "nagi" | first %}{% assign zero = C | where: "id", "zero" | first %}{% assign haku = C | where: "id", "hakujitsu" | first %}{% assign sakura = C | where: "id", "sakura" | first %}{% assign mm = C | where: "id", "miss-m" | first %}{% assign base = C | where: "id", "basement" | first %}
@@ -18,8 +20,8 @@ description: "#25楽園 がどんな話なのかを、ひと目でつかめる�
       <p class="gd-k">#25楽園 を3分で</p>
       <h1>ざっくりわかる<br>#25楽園</h1>
       <p class="gd-catch">「恋が全てを狂わせる」</p>
-      <p class="gd-lede">コミック、小説、SNSにまたがって進んでいく、オリジナル百合のシェアード・ワールド。舞台は2050年の東京。楽園と呼ばれた街で、恋と狂気が交錯する。</p>
-      <ul class="gd-chips"><li>楽園 × 恋 × 狂気</li><li>2050年・東京</li><li>創作百合</li><li>全年齢版とR-18G版</li></ul>
+      <p class="gd-lede">コミック、小説、SNSにまたがって進んでいく、オリジナル百合のシェアード・ワールド。舞台は2050年の東京。楽園と呼ばれた街で、恋と狂気が交錯する。そして、語られない空白を、読者が想像で埋めていく作品でもある。</p>
+      <ul class="gd-chips"><li>楽園 × 恋 × 狂気</li><li>2050年・東京</li><li>創作百合</li><li>全年齢版とR-18G版</li><li class="is-core"><a href="#gd-core">空白を幻覚で埋める</a></li></ul>
     </div>
   </header>
 
@@ -65,20 +67,44 @@ description: "#25楽園 がどんな話なのかを、ひと目でつかめる�
     <blockquote class="gd-quote">不器用なあいつらと、幸せになってほしい。<cite><a href="https://x.com/norainu_unt/status/2135717875457704156" target="_blank" rel="noopener">原作者「#25楽園 によせて」↗</a></cite></blockquote>
   </section>
 
-  <section class="gd-sec wrap" aria-labelledby="gd4">
-    <p class="gd-no">04</p><h2 id="gd4">どう楽しむ?</h2>
+  <section class="gd-core wrap" id="gd-core" aria-labelledby="gd4">
+    <div class="gd-core-in">
+      <p class="gd-no">04 · いちばんの醍醐味</p>
+      <h2 id="gd4">空白を、あなたの幻覚で埋める。</h2>
+      <p class="gd-core-lede">#25楽園 の物語には、はじめから空白がある。語り手は全てを語らず、資料はばらばらに散らばっていて、置かれているのは答えのかけらだけだ。その空白を、読者が自由に想像して埋めていく。想像したものを、二次創作や考察にしてかたちにする。この作品ではそれを「編纂」と呼ぶ。読むことと同じくらい、編纂すること自体が、この作品の楽しみになっている。</p>
+      <ol class="gd-flow">
+        <li><b>空白がある</b><span>語られない関係、描かれない場面、伏せられた過去。物語には、わざと足りないピースがある。</span></li>
+        <li><b>想像する</b><span>足りないところを、自分の中の「幻覚」で補う。正解はひとつではない。</span></li>
+        <li><b>かたちにする</b><span>イラスト、まんが、小話、考察、キャラあそび。#25楽園_編纂 のタグで、自由に出していける。</span></li>
+      </ol>
+      <div class="gd-voices">
+        <blockquote>ピースが足りないからこそ、補おうとして考えて補足する。その部分こそ楽しんで欲しいのです<cite><a href="https://x.com/norainu_unt/status/2124896519426052531" target="_blank" rel="noopener">原作者 11/24 ↗</a></cite></blockquote>
+        <blockquote>想像はいつでもどこでもどんな立場でもだれにでも許された（許されるべき）自由<cite><a href="https://x.com/norainu_unt/status/2132224019726467165" target="_blank" rel="noopener">原作者 12/13 ↗</a></cite></blockquote>
+        <blockquote>現在公開中のオリジンの情報をふまえたみんなの幻覚や疑問、小話二次創作…など自由にやってください。<cite><a href="https://x.com/norainu_unt/status/2122321623592370194" target="_blank" rel="noopener">原作者 11/16 ↗</a></cite></blockquote>
+      </div>
+      <ul class="gd-core-notes">
+        <li><b>ひとつだけ守ること</b><a href="https://x.com/norainu_unt/status/2118743800642404848" target="_blank" rel="noopener">作中世界の大前提</a>と、オリジンの設定は変えない。その上でなら、何を想像してもいい。</li>
+        <li><b>もっと自由に描きたいときは</b>#25楽園_学習不可 のタグを付けると、公式に取り入れられることはない。</li>
+        <li><b>原作者もたまに見ている</b>編纂者の幻覚が、公式に「逆輸入」されたこともある。</li>
+      </ul>
+      <p class="gd-btns"><a class="gd-btn is-main" href="https://x.com/search?q=%2325%E6%A5%BD%E5%9C%92_%E7%B7%A8%E7%BA%82&amp;f=live" target="_blank" rel="noopener">#25楽園_編纂 の投稿を見る ↗</a><a class="gd-btn" href="{{ '/#fanworks' | relative_url }}">編纂者の幻覚 →</a><a class="gd-btn" href="{{ '/#play' | relative_url }}">資料集で遊ぶ →</a></p>
+    </div>
+  </section>
+
+  <section class="gd-sec wrap" aria-labelledby="gd5x">
+    <p class="gd-no">05</p><h2 id="gd5x">どう楽しむ?</h2>
     <ol class="gd-steps">
       <li><span class="gd-step">読む</span><h3>プロローグから</h3><p>コミックのプロローグが、pixivで公開されています。全年齢のナーフ版と、R-18G指定のオリジン版があります。</p>
         <p class="gd-btns"><a class="gd-btn" href="https://www.pixiv.net/artworks/153620204" target="_blank" rel="noopener">ナーフ版(全年齢)↗</a><a class="gd-btn is-r18g" href="https://www.pixiv.net/artworks/153620309" target="_blank" rel="noopener">オリジン版(R-18G)↗</a></p></li>
       <li><span class="gd-step">集める</span><h3>散らばった断片を拾う</h3><p>設定や小説の断片は、Xやpixivにばらばらに置かれています。この資料集は、それをまとめたものです。検索は「好物」「お菓子」のような、ざっくりした言葉でも探せます。</p>
         <p class="gd-btns"><a class="gd-btn" href="{{ '/#sources' | relative_url }}">公開資料の一覧 →</a><a class="gd-btn" href="{{ '/' | relative_url }}">資料集で照会する →</a></p></li>
-      <li><span class="gd-step">幻覚する</span><h3>空白を想像で埋める</h3><p>物語には、あえて空白が残されています。語られていない関係や場面を想像して、#25楽園_編纂 のタグで遊べます。それが「編纂」です。</p>
+      <li class="is-core"><span class="gd-step">幻覚する</span><h3>空白を想像で埋める</h3><p>いちばんの醍醐味です。語られていない関係や場面を想像して、二次創作や考察にして、#25楽園_編纂 のタグで出してみてください。くわしくは<a href="#gd-core">04</a>で。</p>
         <p class="gd-btns"><a class="gd-btn" href="{{ '/#play' | relative_url }}">資料集で遊ぶ →</a><a class="gd-btn" href="{{ '/#fanworks' | relative_url }}">編纂者の幻覚 →</a></p></li>
     </ol>
   </section>
 
   <section class="gd-sec wrap" aria-labelledby="gd5">
-    <p class="gd-no">05</p><h2 id="gd5">物語はいまどこ?</h2>
+    <p class="gd-no">06</p><h2 id="gd5">物語はいまどこ?</h2>
     <ol class="gd-line">
       <li class="is-now"><b>2026.12.24</b><span>コミックのプロローグ【雨と血と死体】を公開</span></li>
       <li><b>第一部</b><span>不立川特区を舞台にした物語</span></li>

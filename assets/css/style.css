@@ -1124,3 +1124,89 @@ body.v2 .gd-card,body.v2 .gd-pair,body.v2 .gd-steps li,body.v2 .gd-others a{bord
 .srch-try:hover{background:var(--accent-soft)}
 .srch-try[hidden]{display:none}
 .srch-src{display:block;margin:2px 0 1px;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+
+/* ざっくりわかる:いちばんの醍醐味(空白を埋める) */
+.gd-core{margin-top:34px}
+.gd-core-in{position:relative;padding:34px 36px 30px;border-radius:16px;border:2px solid var(--accent);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(226,59,74,.16),transparent 60%),var(--panel);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 10%,transparent),0 24px 60px rgba(0,0,0,.45)}
+.gd-core .gd-no{font-weight:700;letter-spacing:.08em}
+.gd-core h2{margin:6px 0 14px;font-family:var(--serif);font-weight:800;font-size:clamp(28px,4.6vw,46px);line-height:1.3}
+.gd-core-lede{margin:0 0 22px;font-size:15.5px;line-height:2;color:var(--text);max-width:880px}
+.gd-flow{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;counter-reset:fl}
+.gd-flow li{position:relative;padding:16px 18px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);counter-increment:fl}
+.gd-flow li::before{content:counter(fl);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--accent);color:#15121b;font-weight:800;font-size:14px}
+.gd-flow li+li::after{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--accent)}
+.gd-flow b{font-size:17px}
+.gd-flow span{display:block;margin-top:8px;font-size:13.5px;line-height:1.8;color:var(--text-2)}
+.gd-voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.gd-voices blockquote{margin:0;padding:14px 16px;border-left:3px solid var(--accent);background:rgba(0,0,0,.2);border-radius:0 8px 8px 0;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.75}
+.gd-voices cite{display:block;margin-top:8px;font-family:var(--sans,inherit);font-style:normal;font-weight:400;font-size:12px}
+.gd-voices cite a{color:var(--text-3);text-decoration:none}
+.gd-core-notes{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.8;color:var(--text-2)}
+.gd-core-notes b{display:inline-block;margin-right:10px;color:var(--text)}
+.gd-core-notes a{color:var(--accent)}
+.gd-chips li.is-core{border-color:var(--accent);background:var(--accent-soft)}
+.gd-chips li.is-core a{color:var(--accent);text-decoration:none;font-weight:700}
+.gd-steps li.is-core{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.gd-steps li.is-core a{color:var(--accent)}
+@media (max-width:860px){.gd-core-in{padding:24px 20px}.gd-flow,.gd-voices{grid-template-columns:1fr;gap:22px}.gd-flow li+li::after{content:"↓";left:50%;top:-20px;transform:translateX(-50%)}}
+
+
+/* ざっくりわかる:文字組みはデジタル庁デザインシステム(DADS)のタイポグラフィに合わせる
+   書体 Noto Sans JP / 太さ 400・700 / 本文16px以上・行高1.5倍以上 / 文字サイズと行高はDADSのテキストスタイル */
+.gd{
+  --gd-sans:"Noto Sans JP",sans-serif;
+  --text-3:#9a90a5;            /* 文字のコントラスト 4.5:1 以上 */
+  --line:#74698a;              /* 枠線のコントラスト 3:1 以上 */
+  font-family:var(--gd-sans);font-size:16px;line-height:1.7;letter-spacing:.02em}
+.gd :is(h1,h2,h3,p,li,b,span,small,i,blockquote,cite,figcaption,a,strong){font-family:var(--gd-sans)}
+.gd :is(h1,h2,h3,b,strong){font-weight:700}
+/* 見出し(Dsp-48B-140 / Std-32B-150 / Std-20B-150) */
+.gd-hero h1{margin:8px 0 8px;font-size:48px;line-height:1.4;letter-spacing:0;text-shadow:none}
+.gd-catch{margin:0 0 16px;font-size:24px;line-height:1.5;font-weight:700;letter-spacing:.02em;color:#ff6b78}
+.gd-sec h2{margin:0 0 24px;font-size:32px;line-height:1.5;letter-spacing:.01em}
+.gd-core h2{margin:8px 0 16px;font-size:45px;line-height:1.4;letter-spacing:0}
+.gd-card h3,.gd-steps h3{margin:8px 0 8px;font-size:20px;line-height:1.5}
+.gd-flow b,.gd-pair b{font-size:20px;line-height:1.5}
+/* ラベル(Std-16B-170) */
+.gd-k,.gd-no{font-size:16px;line-height:1.7;font-weight:700;letter-spacing:.02em}
+.gd-names{font-size:16px;line-height:1.7;letter-spacing:.02em;color:var(--text-3)}
+.gd-line b{font-size:16px;line-height:1.7;font-weight:700;letter-spacing:.02em}
+/* 本文(Std-17N-170 / Std-16N-170) */
+.gd-lede,.gd-core-lede{font-size:17px;line-height:1.7}
+.gd-p,.gd-card p,.gd-steps p,.gd-flow span,.gd-pair span:last-child,.gd-core-notes,.gd-line span,.gd-others a{font-size:16px;line-height:1.7}
+.gd-others b{font-size:16px;font-weight:700}
+.gd-more{font-size:16px;gap:16px}
+.gd-core-notes{gap:8px}
+/* 大きな数字(Dsp-48B-140) */
+.gd-big{font-size:48px;line-height:1.4;font-weight:700;letter-spacing:0;margin-bottom:0}
+.gd-big small{font-size:20px;font-weight:700}
+.gd-faces i{font-size:24px;font-weight:400}
+.gd-av{font-size:22px;font-weight:700}
+.gd-steps li::before{font-size:45px;line-height:1.4;font-weight:700}
+/* 引用(原作者の言葉):本文と同じ書体で、太さだけ B */
+.gd-quote{font-size:20px;line-height:1.5;font-weight:700}
+.gd-voices blockquote{font-size:18px;line-height:1.6;font-weight:700}
+.gd-quote cite,.gd-voices cite{font-size:16px;line-height:1.7;font-weight:400}
+/* 補足・キャプション(領域の都合で 14px。Dns-14N-130 相当) */
+.gd-key figcaption,.gd-note,.gd-link span{font-size:14px;line-height:1.5}
+/* チップ・バッジ(Oln-14B-100 / Oln-16N-100) */
+.gd-chips li{padding:8px 12px;font-size:16px;line-height:1}
+.gd-step{padding:4px 12px;font-size:14px;line-height:1;font-weight:700}
+.gd-flow li::before{font-weight:700}
+/* ボタン(Oln-16B-100、ターゲット領域 44px 以上) */
+.gd-btn,.gd-link a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font-size:16px;line-height:1;font-weight:700}
+.gd-btn.is-main{min-height:56px;padding:8px 24px;font-size:16px}
+/* リンクは色だけで示さない(下線) */
+.gd-more a,.gd-core-notes a,.gd-quote cite a,.gd-voices cite a,.gd-steps a,.gd-key a,.gd-lede a{text-decoration:underline;text-underline-offset:3px}
+.gd-chips li.is-core a{text-decoration:underline;text-underline-offset:3px}
+/* フォーカスインジケーター:Yellow-300 と Black の2重(DADS の指定どおり、変更しない) */
+.gd a:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px #ffd43d;background-color:#ffd43d!important;color:#000!important;text-decoration:none}
+.gd a:focus-visible *{color:#000!important}
+@media (max-width:767px){
+  .gd-hero h1{font-size:32px;line-height:1.5;letter-spacing:.01em}
+  .gd-catch{font-size:20px}
+  .gd-sec h2{font-size:26px;line-height:1.5}
+  .gd-core h2{font-size:28px;line-height:1.5;letter-spacing:.01em}
+  .gd-big{font-size:36px}
+  .gd-lede,.gd-core-lede{font-size:16px}
+}
