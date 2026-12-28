@@ -68,6 +68,7 @@
     <div class="grid-2 about-grid">
       <div class="synopsis">
         {% capture ja %}{% include text/synopsis.md %}{% endcapture %}{% capture en %}{% include text/en/synopsis.md %}{% endcapture %}{% include pick.html ja=ja en=en L=L id="about" %}
+        {% if L == 'ja' %}<p class="gd-link"><a href="{{ '/guide/' | relative_url }}">ざっくりわかる #25楽園 →</a><span>どんな話なのかを、ひと目で</span></p>{% endif %}
       </div>
       <div class="card cast">
         <h4>{{ ui.cast_h }}</h4>

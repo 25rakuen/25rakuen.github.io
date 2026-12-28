@@ -1,0 +1,92 @@
+---
+layout: sub
+lang: ja
+title: "ざっくりわかる #25楽園"
+description: "#25楽園 がどんな話なのかを、ひと目でつかめるように並べたページです。世界、ふたりとふたり、物語の手ざわり、楽しみ方。"
+# 資料集のトップの「作品概要」からリンクしています。
+# 人物の顔と色は characters.yml、3つの世界線は story.yml から読み込みます。文はこのファイルに直接書いています。
+---
+{% assign C = site.data.characters %}{% assign nagi = C | where: "id", "nagi" | first %}{% assign zero = C | where: "id", "zero" | first %}{% assign haku = C | where: "id", "hakujitsu" | first %}{% assign sakura = C | where: "id", "sakura" | first %}{% assign mm = C | where: "id", "miss-m" | first %}{% assign base = C | where: "id", "basement" | first %}
+<main class="gd" id="top">
+
+  <header class="gd-hero wrap">
+    <figure class="gd-key">
+      <a href="https://x.com/norainu_unt/status/2118252837864177913" target="_blank" rel="noopener"><img src="{{ '/assets/img/key-teaser-top.jpg' | relative_url }}" alt="ティザーイラスト「楽園と恋と狂気。」(上部):夜の路地裏で、凪がゼロを見上げている" width="645" height="490"></a>
+      <figcaption>ティザーイラスト(一部):野良犬アンタッチャブル ↗</figcaption>
+    </figure>
+    <div class="gd-hero-t">
+      <p class="gd-k">#25楽園 を3分で</p>
+      <h1>ざっくりわかる<br>#25楽園</h1>
+      <p class="gd-catch">「恋が全てを狂わせる」</p>
+      <p class="gd-lede">コミック、小説、SNSにまたがって進んでいく、オリジナル百合のシェアード・ワールド。舞台は2050年の東京。楽園と呼ばれた街で、恋と狂気が交錯する。</p>
+      <ul class="gd-chips"><li>楽園 × 恋 × 狂気</li><li>2050年・東京</li><li>創作百合</li><li>全年齢版とR-18G版</li></ul>
+    </div>
+  </header>
+
+  <section class="gd-sec wrap" aria-labelledby="gd1">
+    <p class="gd-no">01</p><h2 id="gd1">どんな世界?</h2>
+    <div class="gd-3">
+      <div class="gd-card"><b class="gd-big">2050</b><h3>閉ざされた特区</h3><p>舞台は、東京・立川を改めた<strong>不立川特区</strong>。2034年以降は、事実上閉鎖されている。</p></div>
+      <div class="gd-card"><b class="gd-big">50<small>年</small></b><h3>【楽園実験】の果て</h3><p>2000年に始まった、国による少子化対策の実験。飢えも不自由もないはずの街は、ゆっくりと息を止めかけている。</p></div>
+      <div class="gd-card"><b class="gd-big">2035</b><h3>外の情報が届かない</h3><p>情報制限条例で、特区の中では外とつながらないネットしか使えない。作中のまんがにも、発禁になった巻がある。</p></div>
+    </div>
+    <p class="gd-more"><a href="{{ '/#world' | relative_url }}">世界観をくわしく →</a> <a href="{{ '/#timeline' | relative_url }}">年表 →</a></p>
+  </section>
+
+  <section class="gd-sec wrap" aria-labelledby="gd2">
+    <p class="gd-no">02</p><h2 id="gd2">だれの話?</h2>
+    <div class="gd-pairs">
+      <a class="gd-pair" href="{{ '/#nagi' | relative_url }}" style="--a:{{ nagi.color }};--b:{{ zero.color }}">
+        <span class="gd-faces"><img src="{{ nagi.image | relative_url }}" alt="" width="120" height="120"><i aria-hidden="true">×</i><img src="{{ zero.image | relative_url }}" alt="" width="120" height="120"></span>
+        <span class="gd-names">{{ nagi.short_name }} × {{ zero.short_name }}</span>
+        <b>殺すはずの相手と、殺しに来た相手。</b>
+        <span>誰からも好かれてしまう少女・凪と、国に飼われた【狩人】・ゼロ。出会うはずのなかったふたりの恋が、物語の軸になる。</span>
+      </a>
+      <a class="gd-pair" href="{{ '/#hakujitsu' | relative_url }}" style="--a:{{ haku.color }};--b:{{ sakura.color }}">
+        <span class="gd-faces"><img src="{{ haku.image | relative_url }}" alt="" width="120" height="120"><i aria-hidden="true">×</i><img src="{{ sakura.image | relative_url }}" alt="" width="120" height="120"></span>
+        <span class="gd-names">{{ haku.short_name }} × {{ sakura.short_name }}</span>
+        <b>家と国の重さを背負う、風紀委員の恋人たち。</b>
+        <span>質実剛健な白日と、美しいものを愛するお嬢様のサクラ。家・国・男女の役割に悩みながら、ふたりで生きている。</span>
+      </a>
+    </div>
+    <div class="gd-others">
+      <a href="{{ '/#miss-m' | relative_url }}" style="--a:{{ mm.color }}"><img src="{{ mm.image | relative_url }}" alt="" width="64" height="64"><span><b>{{ mm.name }}</b>すべてを見ていたという、保健室の天才ハッカー。</span></a>
+      <a href="{{ '/#basement' | relative_url }}" style="--a:{{ base.color }}"><span class="gd-av">{{ base.avatar }}</span><span><b>{{ base.name }}</b>地下室にまつわる噂の少女。</span></a>
+    </div>
+    <p class="gd-more"><a href="{{ '/#characters' | relative_url }}">キャラクターをくわしく →</a> <a href="{{ '/#relations' | relative_url }}">相関図 →</a></p>
+  </section>
+
+  <section class="gd-sec wrap" aria-labelledby="gd3">
+    <p class="gd-no">03</p><h2 id="gd3">どんな物語?</h2>
+    <p class="gd-p">キャラクターごとに、生きている「まんがの世界」がちがう。同じ街で、ちがうジャンルの物語がぶつかり合う。</p>
+    <div class="gd-3">{% for w in site.data.story.worlds %}
+      <div class="gd-card gd-world" style="--a:{{ w.color }}"><h3>{{ w.name }}</h3><p>{{ w.text }}</p></div>{% endfor %}
+    </div>
+    <blockquote class="gd-quote">不器用なあいつらと、幸せになってほしい。<cite><a href="https://x.com/norainu_unt/status/2135717875457704156" target="_blank" rel="noopener">原作者「#25楽園 によせて」↗</a></cite></blockquote>
+  </section>
+
+  <section class="gd-sec wrap" aria-labelledby="gd4">
+    <p class="gd-no">04</p><h2 id="gd4">どう楽しむ?</h2>
+    <ol class="gd-steps">
+      <li><span class="gd-step">読む</span><h3>プロローグから</h3><p>コミックのプロローグが、pixivで公開されています。全年齢のナーフ版と、R-18G指定のオリジン版があります。</p>
+        <p class="gd-btns"><a class="gd-btn" href="https://www.pixiv.net/artworks/153620204" target="_blank" rel="noopener">ナーフ版(全年齢)↗</a><a class="gd-btn is-r18g" href="https://www.pixiv.net/artworks/153620309" target="_blank" rel="noopener">オリジン版(R-18G)↗</a></p></li>
+      <li><span class="gd-step">集める</span><h3>散らばった断片を拾う</h3><p>設定や小説の断片は、Xやpixivにばらばらに置かれています。この資料集は、それをまとめたものです。検索は「好物」「お菓子」のような、ざっくりした言葉でも探せます。</p>
+        <p class="gd-btns"><a class="gd-btn" href="{{ '/#sources' | relative_url }}">公開資料の一覧 →</a><a class="gd-btn" href="{{ '/' | relative_url }}">資料集で照会する →</a></p></li>
+      <li><span class="gd-step">幻覚する</span><h3>空白を想像で埋める</h3><p>物語には、あえて空白が残されています。語られていない関係や場面を想像して、#25楽園_編纂 のタグで遊べます。それが「編纂」です。</p>
+        <p class="gd-btns"><a class="gd-btn" href="{{ '/#play' | relative_url }}">資料集で遊ぶ →</a><a class="gd-btn" href="{{ '/#fanworks' | relative_url }}">編纂者の幻覚 →</a></p></li>
+    </ol>
+  </section>
+
+  <section class="gd-sec wrap" aria-labelledby="gd5">
+    <p class="gd-no">05</p><h2 id="gd5">物語はいまどこ?</h2>
+    <ol class="gd-line">
+      <li class="is-now"><b>2026.12.24</b><span>コミックのプロローグ【雨と血と死体】を公開</span></li>
+      <li><b>第一部</b><span>不立川特区を舞台にした物語</span></li>
+      <li><b>第二部</b><span>山田ゼロが主人公の物語。悪意の化身マリスや、ドッグマンの少女アイクが現れる</span></li>
+    </ol>
+    <p class="gd-more"><a href="{{ '/#story' | relative_url }}">物語の構成 →</a> <a href="{{ '/#sources' | relative_url }}">今後の予定 →</a></p>
+  </section>
+
+  <p class="gd-end wrap"><a class="gd-btn is-main" href="{{ '/' | relative_url }}">資料集のトップへ →</a></p>
+  <p class="gd-note wrap">このページは、原作者がX・pixiv・BOOTHで公開している情報をもとに、資料集がまとめたものです。</p>
+</main>

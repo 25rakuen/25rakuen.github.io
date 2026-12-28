@@ -1,26 +1,34 @@
 {% comment %}
   記録照会端末(サイト内検索)。home.html の最後で読み込みます。
-  検索の対象は、このページに表示されている年表・用語・キャラクター・世界観・予定・公開資料です。
+  検索の対象は、このページに表示されている年表・用語・キャラクター(好きなもの・嫌いなもの、プロフィール、折りたたみの中身も)・世界観・相関図・予定・公開資料・編纂者の幻覚です。
+  「高度な検索」をオンにすると、公開資料の desc(投稿や画像に書かれていることの説明)と words(探してほしい言葉)も探し、
+  「好物」で「好きなもの」が見つかるような言葉のなかま(_data/search_words.yml)や、「サクラの好物」のような続けて書いた照会の切り分けも使います。
+  オフのときは、これまでどおり、書いた言葉がそのまま含まれる記録だけを探します。
   文言は _data/ui.yml の search_ で始まる項目にあります。
 {% endcomment %}{% assign cl = "((" %}{% assign cr = "))" %}<script type="application/json" id="srchData">[
 {% unless L == 'en' and world_fb %}{% for p in world.places %}{% unless p.sensitive %}{"k":{{ ui.search_k_world | jsonify }},"t":{{ p.title | jsonify }},"s":{{ p.text | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"world"},
 {% endunless %}{% endfor %}{% for c in world.classes %}{"k":{{ ui.search_k_world | jsonify }},"t":{{ c.name | jsonify }},"s":{{ c.text | append: ' ' | append: c.sub | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"world"},
 {% endfor %}{% for r in world.rules %}{"k":{{ ui.search_k_rule | jsonify }},"t":{{ r | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"s":"","a":"world"},
 {% endfor %}{% endunless %}{% unless L == 'en' and timeline_fb %}{% for era in timeline %}{% for e in era.events %}{% unless e.sensitive %}{"k":{{ ui.search_k_tl | jsonify }},"t":{{ e.year | append: '' | jsonify }},"s":{{ e.text | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"timeline"},
-{% endunless %}{% endfor %}{% endfor %}{% endunless %}{% for c in D.characters %}{% assign v = c %}{% if L == 'en' %}{% assign v = E.characters.items | where: "id", c.id | first %}{% endif %}{% if v %}{% capture cs %}{{ v.line }} {{ v.points | join: ' ' }}{% endcapture %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ v.name | default: c.name | jsonify }},"s":{{ cs | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"characters"},
-{% endif %}{% endfor %}{% unless L == 'en' and subs_fb %}{% for c in D.subcharacters %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ c.name | jsonify }},"s":{{ c.points | join: ' ' | markdownify | strip_html | strip | jsonify }},"a":"characters"},
+{% endunless %}{% endfor %}{% endfor %}{% endunless %}{% for c in D.characters %}{% assign v = c %}{% if L == 'en' %}{% assign v = E.characters.items | where: "id", c.id | first %}{% endif %}{% if v %}{% capture cs %}{{ v.line }} {% for st in v.stats %}{{ st.label }}:{{ st.value }} {% endfor %}{{ v.points | join: ' ' }} {% if L == 'ja' %}{% if c.likes %}{{ ui.likes }}:{{ c.likes }} {% endif %}{% if c.dislikes %}{{ ui.dislikes }}:{{ c.dislikes }} {% endif %}{{ c.details | join: ' ' }} {{ c.tags | join: ' ' }}{% endif %}{% endcapture %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ v.name | default: c.name | jsonify }},"s":{{ cs | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"characters"},
+{% endif %}{% endfor %}{% unless L == 'en' and subs_fb %}{% for c in D.subcharacters %}{% if c.members %}{% for m in c.members %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ m.name | jsonify }},"s":{{ m.points | join: ' ' | append: ' ' | append: c.name | markdownify | strip_html | strip | jsonify }},"a":"characters"},
+{% endfor %}{% endif %}{"k":{{ ui.search_k_char | jsonify }},"t":{{ c.name | jsonify }},"s":{{ c.romaji | append: ' ' | append: c.role | append: ' ' | append: c.points | join: ' ' | markdownify | strip_html | strip | jsonify }},"a":"characters"},
 {% endfor %}{% endunless %}{% unless L == 'en' and glossary_fb %}{% for g in glossary.in_world %}{% unless g.sensitive %}{"k":{{ ui.search_k_gloss | jsonify }},"t":{{ g.term | replace: cl, ' ' | replace: cr, '' | strip | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"a":"glossary"},
 {% endunless %}{% endfor %}{% for g in glossary.meta %}{"k":{{ ui.search_k_gloss | jsonify }},"t":{{ g.term | replace: cl, ' ' | replace: cr, '' | strip | jsonify }},"s":{{ g.desc | markdownify | strip_html | strip | jsonify }},"a":"glossary"},
 {% endfor %}{% endunless %}{% unless L == 'en' and schedule_fb %}{% for s in schedule %}{"k":{{ ui.search_k_sched | jsonify }},"t":{{ s.when | jsonify }},"s":{{ s.text | markdownify | strip_html | strip | jsonify }},"a":"sources"},
-{% endfor %}{% endunless %}{% unless L == 'en' and sources_fb %}{% for d in sources %}{"k":{{ ui.search_k_src | jsonify }},"t":{{ d.title | jsonify }},"s":{{ d.date | append: ' ' | append: d.where | jsonify }},"a":"sources","u":{{ d.url | jsonify }}},
+{% endfor %}{% endunless %}{% unless L == 'en' and relations_fb %}{% for r in relations %}{% unless r.sensitive %}{"k":{% if L == 'en' %}"Relations"{% else %}"相関図"{% endif %},"t":{{ r.who | jsonify }},"s":{{ r.text | markdownify | strip_html | strip | replace: cl, '' | replace: cr, '' | jsonify }},"a":"relations"},
+{% endunless %}{% endfor %}{% endunless %}{% for w in site.data.fanworks %}{"k":{% if L == 'en' %}"Fan work"{% else %}"編纂者の幻覚"{% endif %},"t":{{ w.title | jsonify }},"s":{{ w.author | append: ' @' | append: w.handle | append: ' ' | append: w.kind | append: ' ' | append: w.date | jsonify }},"w":"幻覚 二次創作 ファンアート 編纂者","a":"fanworks","u":{{ w.url | jsonify }}},
+{% endfor %}{% unless L == 'en' and sources_fb %}{% for d in sources %}{"k":{{ ui.search_k_src | jsonify }},"t":{{ d.title | jsonify }},"s":{{ d.date | append: ' ' | append: d.where | jsonify }},"x":{{ d.type | append: ' ' | append: d.desc | jsonify }},"w":{{ d.words | default: '' | jsonify }},"a":"sources","u":{{ d.url | jsonify }}},
 {% endfor %}{% endunless %}{"k":"","t":"","s":"","a":""}
 ]</script>
+<script type="application/json" id="srchWords">{{ site.data.search_words | jsonify }}</script>
 <div class="srch" id="srch" role="dialog" aria-modal="true" aria-labelledby="srchTitle" hidden>
   <div class="srch-back" data-close></div>
   <div class="srch-term">
     <div class="term-bar"><span class="dot" aria-hidden="true"></span><span id="srchTitle">{{ ui.search_title }}</span><button type="button" class="srch-x" data-close aria-label="{{ ui.search_close }}">×</button></div>
     <div class="srch-body">
       <label class="srch-in"><span class="srch-prompt" aria-hidden="true">&gt;</span><input id="srchQ" type="search" autocomplete="off" spellcheck="false" placeholder="{{ ui.search_ph }}" aria-label="{{ ui.search_ph }}"></label>
+      <label class="srch-adv"><input type="checkbox" id="srchAdv"><span class="srch-sw" aria-hidden="true"></span><span>{{ ui.search_adv }}</span><small>{{ ui.search_adv_sub }}</small></label>
       <p class="srch-meta" id="srchMeta">{{ ui.search_hint }}</p>
       <p class="srch-out srch-boot" id="srchBoot" hidden><b>CONNECT · 住民登録システム</b>住民登録システムへの接続を要求しています。Enter を押すと、住民課の端末を起動します。</p>
       <p class="srch-out" id="srchOut" hidden><b>WARNING · RESTRICTED</b>⚠ 特区外の情報を含む照会です。Enter を押すと照会を続けます。</p>
@@ -29,6 +37,7 @@
         <p class="srch-code">ERROR 404 · NO RECORD</p>
         <p class="srch-msg">{{ ui.search_none }}</p>
         <p class="srch-sub">{{ ui.search_none2 }}</p>
+        <button type="button" class="srch-try" id="srchTry" hidden>{{ ui.search_try_adv }}</button>
         <a class="srch-post" id="srchPost" href="#" target="_blank" rel="noopener">{{ ui.search_post }}</a>
       </div>
       <p class="srch-log" id="srchLog"></p>
@@ -95,7 +104,7 @@
     });
   }
   var BOOT_W={% if L == 'ja' %}['住民登録','住民票','転入届','住民課','住民証','じゅうみんひょう','じゅうみんとうろく']{% else %}[]{% endif %}, bootHit=false;
-  var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},log:{{ ui.search_log | jsonify }}};
+  var T={hint:{{ ui.search_hint | jsonify }},hits:{{ ui.search_hits | jsonify }},near:{{ ui.search_near | jsonify }},primary:{{ ui.search_primary | jsonify }},w_title:{{ ui.search_w_title | jsonify }},w_text:{{ ui.search_w_text | jsonify }},w_img:{{ ui.search_w_img | jsonify }},w_desc:{{ ui.search_w_desc | jsonify }},log:{{ ui.search_log | jsonify }}};
   var data=null, last=null;
   /* 「本日N回目の照会」:Enter で照会するたびに1つ増える。この端末のブラウザにだけ、その日の回数を覚えておく(保存できない環境では、ページを開いている間だけ数える)。 */
   var day=new Date().toDateString(), cnt=0;
@@ -104,24 +113,90 @@
   function count(){ if(!q.value.trim()) return; cnt++; try{ localStorage.setItem('25r-lookups',JSON.stringify({d:day,n:cnt})); }catch(e){} stamp(cnt); }
   function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('srchData').textContent).filter(function(d){return d.t;}); }catch(e){ data=[]; } return data; }
   function norm(s){ s=(s||'').normalize('NFKC').toLowerCase(); return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}); }
+  /* 高度な検索のスイッチ。オン・オフはこの端末に覚えておく */
+  var advBox=document.getElementById('srchAdv');
+  try{ advBox.checked=localStorage.getItem('25r-search-adv')==='1'; }catch(e){}
+  function advOn(){ return advBox.checked; }
+  advBox.addEventListener('change',function(){ try{ localStorage.setItem('25r-search-adv',advBox.checked?'1':'0'); }catch(e){} run(); q.focus(); });
+  document.getElementById('srchTry').addEventListener('click',function(){ advBox.checked=true; try{ localStorage.setItem('25r-search-adv','1'); }catch(e){} run(); q.focus(); });
+  /* 言葉のなかま(_data/search_words.yml)。same で探すと same と more の全部を、more の言葉で探すとその言葉だけを探す */
+  var GROUPS=null;
+  function groups(){ if(GROUPS) return GROUPS; var g=[]; try{ g=JSON.parse(document.getElementById('srchWords').textContent)||[]; }catch(e){}
+    GROUPS=g.map(function(x){ var same=Array.isArray(x)?x:(x.same||[]), more=Array.isArray(x)?[]:(x.more||[]); return {same:same.map(norm),more:more.map(norm)}; }); return GROUPS; }
+  function expand(t){ var a=[t]; groups().forEach(function(g){ if(g.same.indexOf(t)>=0) g.same.concat(g.more).forEach(function(x){ if(a.indexOf(x)<0) a.push(x); }); }); return a; }
+  /* 「サクラの好物」のように続けて書かれた照会を、知っている言葉で区切る */
+  function split(raw){ var known=[]; groups().forEach(function(g){ g.same.concat(g.more).forEach(function(x){ if(x.length>=2&&known.indexOf(x)<0) known.push(x); }); }); known.sort(function(a,b){ return b.length-a.length; });
+    /* 「〜の話」「どこだっけ」のような、探す手がかりにならない言葉 */
+    var STOP=/^(話|はなし|お話|場面|シーン|とき|時|こと|やつ|ところ|どこ|どれ|だっけ|どこだっけ|一次資料|元ネタ|ソース|投稿|ポスト|ツイート|原作者|資料|内容|もの)+|(話|はなし|お話|場面|シーン|とき|時|こと|やつ|ところ|どこ|どれ|だっけ|どこだっけ|一次資料|元ネタ|ソース|投稿|ポスト|ツイート|原作者|資料|内容|って何|ってなに|とは|について|みたいな|っぽい)+$/g;
+    var out=[]; norm(raw).split(/\s+/).filter(Boolean).forEach(function(chunk){
+      if(chunk.length<=2||load().some(function(d){ return norm(d.t+' '+d.s+' '+(d.x||'')+' '+(d.w||'')).indexOf(chunk)>=0; })&&!known.some(function(k){ return k!==chunk&&chunk.indexOf(k)>=0; })){ out.push(chunk); return; }
+      var rest=chunk, found=[];
+      known.forEach(function(k){ var i=rest.indexOf(k); while(i>=0){ if(found.indexOf(k)<0) found.push(k); rest=rest.slice(0,i)+' '+rest.slice(i+k.length); i=rest.indexOf(k); } });
+      rest.split(/\s+|の|が|を|に|で|と|は|も|って|から|まで|へ|や|、|。|!|\?/).forEach(function(r){ r=(r||'').replace(STOP,'').replace(STOP,'');
+        if(!r) return; if(/[\u4e00-\u9fff\u30a0-\u30ff々a-z0-9]/.test(r)||r.length>=4) found.push(r); });
+      if(!found.length&&chunk.replace(STOP,'').replace(STOP,'')) found.push(chunk); found.forEach(function(f){ if(out.indexOf(f)<0) out.push(f); }); });
+    return out; }
+  /* ゆるい一致:言葉を2文字ずつに区切り、ひらがなだけの組(送りがな・語尾)を除いて、どれだけ含まれているかを見る */
+  function grams(t){ var a=Array.from(t), g=[], H=/^[\u3040-\u309f]$/; if(a.length===1) return H.test(t)?[]:[t];
+    for(var i=0;i<a.length-1;i++){ var x=a[i], y=a[i+1];
+      if(H.test(x)&&H.test(y)) continue;            /* ひらがなだけの組(語尾)は見ない */
+      if(!H.test(x)&&H.test(y)){ if(g.indexOf(x)<0) g.push(x); continue; }   /* 漢字+送りがなは漢字だけ(怒る→怒) */
+      if(H.test(x)) continue;
+      g.push(x+y); }
+    return g; }
+  function cover(t,hay){ var g=grams(t); if(!g.length) return 0; var n=0; g.forEach(function(x){ if(hay.indexOf(x)>=0) n++; }); return n/g.length; }
+  /* 一次資料のどこで見つかったか(公開資料の説明は「本文:」「画像:」で書き分けている) */
+  function where(d,words){ if(!d.x) return ''; var x=norm(d.x), t=norm(d.t), pos=-1, inT=false;
+    words.forEach(function(w){ if(t.indexOf(w)>=0){ inT=true; return; } var i=x.indexOf(w); if(i>=0&&(pos<0||i<pos)) pos=i; });
+    if(pos<0) return inT?T.w_title:''; var head=x.slice(0,pos), a=head.lastIndexOf('本文:'), b=head.lastIndexOf('画像:'); return b>a?T.w_img:(a>=0?T.w_text:T.w_desc); }
   function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function mark(s,words){ var h=esc(s); words.forEach(function(w){ if(!w) return; var i=norm(s).indexOf(w); if(i<0) return; var o=s.substr(i,w.length); h=h.split(esc(o)).join('<mark>'+esc(o)+'</mark>'); }); return h; }
+  /* 印を付ける。表記ゆれをそろえた文字列と、もとの文字の位置を対応させてから印を付ける */
+  function mark(s,words){ var a=Array.from(s), n='', at=[]; a.forEach(function(c,i){ var x=norm(c); for(var k=0;k<x.length;k++){ n+=x[k]; at.push(i); } });
+    var on=new Array(a.length).fill(false);
+    words.forEach(function(w){ if(!w) return; var i=n.indexOf(w); while(i>=0){ for(var k=i;k<i+w.length;k++) on[at[k]]=true; i=n.indexOf(w,i+w.length); } });
+    var h='', open=false; a.forEach(function(c,i){ if(on[i]&&!open){ h+='<mark>'; open=true; } if(!on[i]&&open){ h+='</mark>'; open=false; } h+=esc(c); }); if(open) h+='</mark>'; return h; }
   function snip(s,w){ if(s.length<=90) return s; var i=Math.max(0,norm(s).indexOf(w)-30); return (i>0?'⋯':'')+s.substr(i,90)+(i+90<s.length?'⋯':''); }
   function run(){
     var raw=q.value.trim(); res.innerHTML=''; none.hidden=true; outHit=false; bootHit=false; document.getElementById('srchBoot').hidden=true;
     if(!raw){ meta.textContent=T.hint; return; }
-    var words=norm(raw).split(/\s+/).filter(Boolean), out=[];
-    load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
+    var adv=advOn(), words=[], out=[], near=false;
+    if(!adv){
+      /* ふつうの検索:書いた言葉がそのまま含まれる記録だけ */
+      words=norm(raw).split(/\s+/).filter(Boolean);
+      load().forEach(function(d){ var hay=norm(d.t+' '+d.s+' '+d.k); if(words.every(function(w){return hay.indexOf(w)>=0;})) out.push(d); });
+    } else {
+    /* 高度な検索:言葉のなかま・続けて書いた照会の切り分け・投稿や画像の説明(x, w)も使い、近い記録も出す */
+    var terms=split(raw); if(!terms.length) terms=[norm(raw).replace(/\s+/g,'')];
+    terms.forEach(function(t){ expand(t).concat(grams(t).filter(function(g){ return Array.from(g).length>1||/[\u4e00-\u9fff]/.test(g); })).forEach(function(a){ if(words.indexOf(a)<0) words.push(a); }); });
+    /* どこかの記録にそのまま(または言い換えで)見つかる言葉は、ゆるい一致を使わない */
+    var exactAny={}; terms.forEach(function(t){ var al=expand(t); exactAny[t]=load().some(function(d){ var h=norm(d.t+' '+d.s+' '+d.k+' '+(d.x||'')+' '+(d.w||'')); return al.some(function(a){ return h.indexOf(a)>=0; }); }); });
+    var docs=load().map(function(d){ var ht=norm(d.t), hs=norm(d.s+' '+d.k+' '+(d.x||'')), hw=norm(d.w||''), sc=0, got=0;
+      terms.forEach(function(t){ var alts=expand(t), best=0;
+        /* 1つの言葉につき、いちばん強い一致だけを数える(言い換えがたくさん当たっても点が膨らまないように) */
+        if(ht.indexOf(t)>=0) best=6; else if(hs.indexOf(t)>=0||hw.indexOf(t)>=0) best=3;
+        if(best<3) alts.forEach(function(a){ if(a===t) return; if(ht.indexOf(a)>=0) best=Math.max(best,2.5); else if(hs.indexOf(a)>=0||hw.indexOf(a)>=0) best=Math.max(best,2); });
+        if(!best&&!exactAny[t]&&Array.from(t).length>=2){ var cv=cover(t,ht+' '+hs+' '+hw); if(cv>=(grams(t).length>=3?0.75:0.6)) best=cv*1.5; }
+        if(best){ got++; sc+=best; } });
+      if(d.x&&got===terms.length&&terms.length>1) sc+=2;
+      return {d:d,sc:sc,got:got}; });
+    out=docs.filter(function(x){ return x.got===terms.length; });
+    if(!out.length&&terms.length>1){ near=true; var need=Math.max(1,Math.ceil(terms.length/2)); out=docs.filter(function(x){ return x.got>=need; }); }
+    out.sort(function(a,b){ return b.got-a.got||b.sc-a.sc; }); out=out.map(function(x){ return x.d; });
+    }
     if(SEAL&&words.some(function(w){return SEAL_W.indexOf(w)>=0;})) out.unshift(SEAL);
-    meta.textContent=T.hits.replace('N',out.length);
+    meta.textContent=(near?T.near:T.hits).replace('N',out.length);
     outHit=OUT_W.some(function(w){ return norm(raw).indexOf(w)>=0; }); document.getElementById('srchOut').hidden=!outHit;
     bootHit=!outHit&&BOOT_W.some(function(w){ return norm(raw).indexOf(w)>=0; }); document.getElementById('srchBoot').hidden=!bootHit;
-    if(!out.length){ none.hidden=false; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
+    document.getElementById('srchTry').hidden=true;
+    if(!out.length){ none.hidden=false; document.getElementById('srchTry').hidden=adv; post.href='https://x.com/intent/post?text='+encodeURIComponent('#25楽園_編纂 「'+raw+'」\n'); return; }
     out.slice(0,40).forEach(function(d){
       var li=document.createElement('li'), b=document.createElement(d.u?'a':'button');
       if(d.u){ b.href=d.u; b.target='_blank'; b.rel='noopener'; if(d.seal) b.setAttribute('data-observe',''); } else { b.type='button'; }
       if(d.seal) li.className='srch-seal';
-      b.innerHTML='<span class="srch-k">'+esc(d.k)+'</span><span class="srch-t">'+mark(d.t,words)+'</span>'+(d.s?'<span class="srch-s">'+mark(snip(d.s,words[0]),words)+'</span>':'');
+      var body=d.s; if(adv&&d.x&&words.some(function(w){ return norm(d.x).indexOf(w)>=0; })) body=(d.s?d.s+' ':'')+d.x;
+      var fw=words.filter(function(w){ return norm(body).indexOf(w)>=0; })[0]||words[0];
+      var wh=adv?where(d,words):'', src=(adv&&d.x)?'<span class="srch-src">'+esc(T.primary)+' · '+esc(d.s)+(wh?' · '+esc(wh):'')+'</span>':'';
+      b.innerHTML='<span class="srch-k">'+esc(d.k)+'</span><span class="srch-t">'+mark(d.t,words)+'</span>'+src+(body?'<span class="srch-s">'+mark(snip((adv&&d.x)?body.replace(/^\S+ \S+ /,''):body,fw),words)+'</span>':'');
       if(!d.u) b.addEventListener('click',function(){ jump(d); });
       li.appendChild(b); res.appendChild(li);
     });
