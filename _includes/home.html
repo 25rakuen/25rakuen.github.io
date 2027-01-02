@@ -285,7 +285,7 @@
     <h3 style="margin-top:0">{{ ui.sched_h }}</h3>
     {% if schedule_fb %}{% include untr.html id="sources" %}{% else %}
     <ul class="sched">
-      {% for s in schedule %}<li{% if s.sensitive %} class="sens"{% endif %}><span class="when">{{ s.when }}</span><span>{{ s.text }}{% if s.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</span></li>
+      {% for s in schedule %}<li{% if s.sensitive %} class="sens"{% endif %}><span class="when">{{ s.when }}</span><span>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if s.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</span></li>
       {% endfor %}
     </ul>{% endif %}
     <h3>{{ ui.docs_h }}</h3>
