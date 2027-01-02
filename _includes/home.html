@@ -296,9 +296,10 @@
       <button class="filter" data-t="all" aria-pressed="true">{{ ui.docs_all }}</button>
       {% for t in doc_types %}<button class="filter" data-t="{{ t }}" aria-pressed="false">{{ ui.doc_types[forloop.index0] }}</button>{% endfor %}
     </div>
-    {% assign docs = sources | sort: "date" | reverse %}
+    {% comment %}日付は「月/日」なので、年をまたいだ資料(year: "2027")を先に、それ以外を後に並べる{% endcomment %}
+    {% assign docs_new = sources | where: "year", "2027" | sort: "date" | reverse %}{% assign docs = sources | sort: "date" | reverse %}
     <ul class="docs" data-fold="10">
-      {% for d in docs %}{% assign tlabel = d.type %}{% for t in doc_types %}{% if t == d.type %}{% assign tlabel = ui.doc_types[forloop.index0] %}{% endif %}{% endfor %}<li data-t="{{ d.type }}"{% if d.sensitive %} class="sens"{% endif %}><a href="{{ d.url }}" target="_blank" rel="noopener"><span class="d">{{ d.date }}</span><span class="ty">{{ tlabel }}</span><span class="t">{{ d.title }}{% if d.sensitive %}<span class="sens-badge">R-18G</span>{% endif %}</span><span class="w">{{ d.where }} ↗</span></a></li>
+      {% for d in docs_new %}{% include doc-li.html %}{% endfor %}{% for d in docs %}{% unless d.year %}{% include doc-li.html %}{% endunless %}
       {% endfor %}
     </ul>{% endif %}
   </div>

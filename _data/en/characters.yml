@@ -20,6 +20,7 @@ items:
     points:
       - "Fluffy blonde hair with pink tips, and blue eyes."
       - "People fall for her on their own, and she has no idea why."
+      - "The author's one-line take on her: “The one thing she wants most is the one thing she can't have” ([Jan 1](https://x.com/norainu_unt/status/2138792648047825284))."
 
   - id: zero
     name: "Yamada Zero"
@@ -41,19 +42,24 @@ items:
       - "Long, braided black hair, yellow eyes, and a scar across her face."
       - "Loves food and is always hungry. Bleeds a lot."
       - "Turns red to the tips of her ears when embarrassed. Skinny, but hot-blooded."
+      - "The author's one-line take on her: “An idiot, and the reason why. Room to grow” ([Jan 1](https://x.com/norainu_unt/status/2138792648047825284))."
 
   - id: hakujitsu
     name: "Wase Hakujitsu"
     role: "Disciplinary Committee"
     cast: "Disciplinary committee member who practices kendo"
     stats:
+      - label: "Age"
+        value: "16"
       - label: "Height"
         value: "168 cm"
       - label: "Affiliation"
         value: "Disciplinary Committee, Kendo"
     points:
       - "Navy bob and orange eyes. A power-type fighter."
-      - "Sakura's childhood friend and girlfriend."
+      - "Sakura's childhood friend and girlfriend. The two depend on each other so strongly that they probably could not bear to be separated ([Jan 2](https://x.com/norainu_unt/status/2139322870253924713))."
+      - "Of the main cast, she may have the most fortunate family background. She believes in Santa Claus: “Of course Santa's real!” ([Dec 30](https://x.com/norainu_unt/status/2138233035489436138))."
+      - "The author's one-line take on her: “Keeps a monster in her heart” ([Jan 1](https://x.com/norainu_unt/status/2138792648047825284))."
 
   - id: sakura
     name: "Akemutsu Sakura"
@@ -70,6 +76,8 @@ items:
       - "Long orange hair with a ribbon, and blue eyes."
       - "Speaks like a refined young lady. Her father is a powerful government official."
       - "She is the only one who wears a petticoat (pannier) under her uniform skirt, because she is “a young lady of a good family” (お嬢様)."
+      - "Her school of ikebana is modeled on Ikenobō: finding beauty in nature as it is, including withered branches and insect-eaten leaves. Her arrangements can be surprisingly bold ([Jan 2](https://x.com/norainu_unt/status/2139306486937665765))."
+      - "The author's one-line take on her: “A lonely charisma” ([Jan 1](https://x.com/norainu_unt/status/2138792648047825284))."
 
   - id: miss-m
     name: "Miss M"
